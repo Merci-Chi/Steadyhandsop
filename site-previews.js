@@ -18,7 +18,7 @@
   );
   const validFolder = name => typeof name === 'string' &&
     /^[a-z0-9][a-z0-9._-]*$/i.test(name) && name !== '.' && name !== '..';
-  const urlFor = name => new URL('sites/' + encodeURIComponent(name) + '/', window.location.href).href;
+  const urlFor = name => new URL('sites/preview.html?site=' + encodeURIComponent(name), window.location.href).href;
 
   function addSite(name) {
     if (!validFolder(name) || sites.has(name.toLowerCase())) return;
