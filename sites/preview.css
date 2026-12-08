@@ -18,5 +18,19 @@ body{display:flex;flex-direction:column;font:14px/1.4 -apple-system,BlinkMacSyst
 #approve svg,#developer-contact svg{width:17px;height:17px;flex:0 0 17px}
 #approve:focus-visible,#developer-contact:focus-visible{outline:2px solid #b58c45;outline-offset:3px}
 [hidden]{display:none!important}main{position:relative;flex:1;min-height:0}iframe{display:block;border:0;width:100%;height:100%}#status{position:absolute;inset:0;display:grid;place-items:center;padding:25px;text-align:center}
-@media(max-width:680px){#preview-bar{padding:8px 12px;gap:8px;flex-wrap:wrap}.preview-brand img{width:32px;height:32px}.brand-copy strong{font-size:13px}.brand-copy small{font-size:10px}.preview-actions{gap:7px;margin-left:auto}#approve{font-size:11px;padding:9px 10px;gap:5px}#developer-contact{padding:6px 8px;gap:5px}.developer-copy small{font-size:9px}.developer-copy strong{font-size:12px}#approve svg,#developer-contact svg{width:14px;height:14px;flex-basis:14px}}
-@media(max-width:410px){.preview-actions{width:100%;justify-content:space-between;margin:0}#approve{flex:1}#preview-bar{gap:8px}}
+
+/* Match the Steady Hands branded gradient and keep all controls in a single row. */
+#preview-bar{flex-wrap:nowrap;gap:clamp(6px,1.6vw,24px);padding:9px clamp(8px,2vw,28px);background:linear-gradient(105deg,#081d48 0%,#11366f 35%,#437ebd 72%,#91bce5 100%);border-bottom:1px solid #a9c9e8;box-shadow:inset 0 1px 0 #ffffff20,0 3px 12px #03184938}
+.preview-brand{flex:0 1 auto;gap:9px;min-width:0}
+.brand-copy strong{color:#fff;white-space:nowrap}
+.brand-copy small{color:#d9e9fa}
+.preview-actions{flex:0 0 auto;flex-wrap:nowrap;gap:clamp(5px,1vw,13px);margin-left:auto}
+#developer-contact{background:#ffffff1c;border-color:#ffffff65;color:#fff;white-space:nowrap}
+#developer-contact:hover{background:#ffffff32;border-color:#ffffffa0}
+.developer-copy small{color:#eaf4ff}
+.developer-copy strong{color:#fff}
+#approve{background:#0b3266;border-color:#ffffff55;white-space:nowrap;color:white}
+#approve:hover{background:#164b86;border-color:#fff}
+@media(max-width:680px){#preview-bar{padding:8px 10px;gap:7px}.preview-brand{gap:6px}.preview-brand img{width:31px;height:31px}.brand-copy strong{font-size:12px}.brand-copy small{font-size:9px}#developer-contact{padding:7px;gap:5px}#approve{font-size:11px;padding:10px 8px;gap:5px}#approve svg,#developer-contact svg{width:14px;height:14px;flex-basis:14px}.developer-copy small{font-size:9px}.developer-copy strong{font-size:11px}}
+@media(max-width:520px){.brand-copy{display:none}.preview-brand img{width:32px;height:32px}.preview-actions{gap:6px;flex:1;justify-content:flex-end}#developer-contact{padding:7px 8px}#approve{font-size:10.5px;white-space:normal;max-width:160px;line-height:1.15}.developer-copy small{font-size:9px}}
+@media(max-width:340px){#preview-bar{padding:6px;gap:4px}.preview-brand img{width:25px;height:25px}#developer-contact{padding:6px;gap:4px}#approve{padding:8px 6px}#approve svg{display:none}}
