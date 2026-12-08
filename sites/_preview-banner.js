@@ -17,7 +17,7 @@ body.sh-custom-preview>.site-header,body.sh-custom-preview>header.topbar,body.sh
 `;
 const bar=document.createElement('aside');bar.id='sh-site-preview-bar';bar.setAttribute('aria-label','Website preview');
 const text=document.createElement('span');text.textContent='WEBSITE PREVIEW';
-const link=document.createElement('a');link.href='https://portal.steadyhandsop.com/index.html?preview='+encodeURIComponent(site);link.textContent='Approve preview & continue ↗';
+const link=document.createElement('a');link.href='https://portal.steadyhandsop.com/login.html?approve=1&preview='+encodeURIComponent(site);link.target='_blank';link.rel='noopener noreferrer';link.textContent='Approve preview & continue ↗';
 bar.append(text,link);
 const insert=()=>{if(document.getElementById('sh-site-preview-bar'))return;document.head.append(style);document.body.classList.add('sh-custom-preview');document.body.prepend(bar);
 if(window.self!==window.top)bar.hidden=true;
