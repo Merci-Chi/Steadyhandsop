@@ -1,7 +1,7 @@
 (()=>{'use strict';const p=new URLSearchParams(location.search),site=p.get('site')||'',status=document.getElementById('status'),frame=document.getElementById('site-frame'),approve=document.getElementById('approve');if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$/.test(site)){status.textContent='Invalid preview link. Please contact Steady Hands.';return}if(p.get('portal_embed')==='1')document.getElementById('preview-bar').hidden=true;const known={greenhousewaterheaters:'SHS-GHWH26M9R7Q2'};const login=new URL('https://portal.steadyhandsop.com/login.html');login.searchParams.set('approve','1');login.searchParams.set('preview',known[site]||site.toUpperCase());approve.href=login.href;
- const developerProfiles={default:{name:'Kiara',email:'kiara@steadyhandsop.com'}};
+ const developerProfiles={default:{name:'Kiara'}};
  const developer=developerProfiles[site.toLowerCase()]||developerProfiles.default;
- const contact=document.getElementById('developer-contact');document.getElementById('developer-name').textContent=developer.name;contact.href='mailto:'+developer.email+'?subject='+encodeURIComponent('Website preview: '+site);
+ const contact=document.getElementById('developer-contact');document.getElementById('developer-name').textContent=developer.name;contact.dataset.developerName=developer.name;
 
  // Same-origin preview cursor boundary. Do not alter the published site's files.
  const bar=document.getElementById('preview-bar');
