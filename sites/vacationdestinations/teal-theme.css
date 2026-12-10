@@ -501,3 +501,19 @@ body .reference-grid>.reference-card.reference-card:nth-child(even) .tile-body::
   background:linear-gradient(var(--vd-white-paper),transparent);
 }
 body .guest-review:nth-child(even):hover {background:var(--vd-white-paper)!important;}
+
+/* White handmade-paper feature banner: no dark outline, just soft dimensional shading. */
+body.vd-home .intro-features.vd-feature-bar {
+  background:var(--vd-white-paper)!important;
+  border:1px solid transparent!important;
+  box-shadow:0 4px 12px rgba(7,56,68,.10),0 1px 3px rgba(7,56,68,.05)!important;
+}
+body.vd-home .intro-features.vd-feature-bar::before {
+  background-image:url("images/paper-white-grain.webp")!important;
+  opacity:.90;
+}
+body.vd-home .intro-features.vd-feature-bar::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,transparent 45%,rgba(7,56,68,.035) 100%);
+}
+body .vd-feature-bar .feature-item+.feature-item {border-left-color:#d8ddda;}
