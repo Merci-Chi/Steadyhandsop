@@ -124,7 +124,7 @@ body .reference-grid>.reference-card.reference-card .tile-price,
 body .reference-grid>.reference-card.reference-card .tile-price:hover {
   background:var(--vd-cream)!important;color:var(--vd-teal-dark)!important;
   border:1.5px solid var(--vd-gold)!important;border-radius:12px!important;
-  box-shadow:0 3px 8px #07384420!important;transform:none!important;
+  box-shadow:0 5px 12px rgba(7,56,68,.18),0 1px 3px rgba(7,56,68,.07)!important;transform:none!important;
   min-height:66px!important;padding:9px 10px!important;width:116px!important;min-width:116px!important;max-width:116px!important;
 }
 body .reference-grid>.reference-card.reference-card .tile-price::after {content:none!important;display:none!important;}
@@ -481,10 +481,10 @@ body .reference-grid>.reference-card.reference-card:nth-child(even) .tile-body::
 }
 
 
-/* Clean white feature banner with soft shading; paper is reserved for resort cards. */
+/* Feature banner matches the cream-and-gold price badges; paper stays on resort cards. */
 body.vd-home .intro-features.vd-feature-bar {
-  background:linear-gradient(180deg,#fffdf9,#fff)!important;
-  border:1px solid transparent!important;
+  background:var(--vd-cream)!important;
+  border:1.5px solid var(--vd-gold)!important;
   box-shadow:0 4px 12px rgba(7,56,68,.10),0 1px 3px rgba(7,56,68,.05)!important;
 }
 body .vd-feature-bar .feature-item+.feature-item {border-left-color:#d8ddda;}
