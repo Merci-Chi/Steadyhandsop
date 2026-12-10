@@ -421,7 +421,7 @@ body .vd-feature-bar .fi svg {stroke:currentColor!important;stroke-width:1.8!imp
 @media(prefers-reduced-motion:reduce){.vd-menu-lines i{transition:none!important;}}
 
 /* Subtle paper accents: a single lightweight texture, rotated and cropped on select cards. */
-:root{--vd-parchment:#f1dfc2;}
+:root{--vd-parchment:#eee2c9;}
 body .reference-grid>.reference-card.reference-card:nth-child(odd) .tile-body {
   position:relative;isolation:isolate;overflow:hidden;
   background:var(--vd-parchment)!important;
@@ -431,10 +431,10 @@ body .reference-grid>.reference-card.reference-card:nth-child(odd) .tile-body::b
   content:""!important;display:block!important;position:absolute!important;
   inset:auto!important;top:50%!important;left:50%!important;
   width:max(155%,650px);height:auto;aspect-ratio:1/1;
-  background:url("images/paper-grain.webp") var(--paper-x) var(--paper-y)/125% auto no-repeat!important;
+  background:url("images/crumpled-paper.webp") var(--paper-x) var(--paper-y)/100% auto no-repeat!important;
   border:0!important;border-radius:0!important;
   transform:translate(-50%,-50%) rotate(var(--paper-angle))!important;
-  z-index:-1!important;opacity:.80;pointer-events:none;transition:none!important;
+  z-index:-1!important;opacity:.72;filter:brightness(1.22) saturate(.70);pointer-events:none;transition:none!important;
 }
 /* Six stable orientations and crops, not randomized or changed on hover. */
 body .reference-grid>.reference-card.reference-card.ref-1 .tile-body {--paper-angle:-12deg;--paper-x:15%;--paper-y:20%;}
@@ -451,8 +451,8 @@ body .reference-grid>.reference-card.reference-card:nth-child(odd) .tile-body::a
   background:linear-gradient(var(--vd-parchment),transparent);
 }
 
-/* White handmade paper alternates with the warm parchment; neither texture moves on hover. */
-:root{--vd-white-paper:#f4f4f3;}
+/* Slightly lightened crumpled paper alternates with the warmer version; neither texture moves on hover. */
+:root{--vd-white-paper:#f2ead9;}
 body .reference-grid>.reference-card.reference-card:nth-child(even) .tile-body {
   position:relative;isolation:isolate;overflow:hidden;
   background:var(--vd-white-paper)!important;
@@ -462,10 +462,10 @@ body .reference-grid>.reference-card.reference-card:nth-child(even) .tile-body::
   content:""!important;display:block!important;position:absolute!important;
   inset:auto!important;top:50%!important;left:50%!important;
   width:max(155%,650px);height:auto;aspect-ratio:1/1;
-  background:url("images/paper-white-grain.webp") var(--paper-x) var(--paper-y)/125% auto no-repeat!important;
+  background:url("images/crumpled-paper.webp") var(--paper-x) var(--paper-y)/100% auto no-repeat!important;
   border:0!important;border-radius:0!important;
   transform:translate(-50%,-50%) rotate(var(--paper-angle))!important;
-  z-index:-1!important;opacity:.90;pointer-events:none;transition:none!important;
+  z-index:-1!important;opacity:.72;filter:brightness(1.30) saturate(.58);pointer-events:none;transition:none!important;
 }
 body .reference-grid>.reference-card.reference-card.ref-2 .tile-body {--paper-angle:18deg;--paper-x:65%;--paper-y:18%;}
 body .reference-grid>.reference-card.reference-card.ref-4 .tile-body {--paper-angle:-46deg;--paper-x:15%;--paper-y:80%;}
