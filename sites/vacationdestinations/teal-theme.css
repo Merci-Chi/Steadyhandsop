@@ -204,9 +204,9 @@ body.vd-home .vd-hero-background img {
 }
 body.vd-home .vd-hero-background::after {
   content:""; position:absolute; inset:0;
-  background:linear-gradient(90deg,rgba(251,249,244,.96) 0%,rgba(251,249,244,.9) 25%,rgba(251,249,244,.78) 43%,rgba(251,249,244,.4) 61%,rgba(251,249,244,0) 83%);
+  background:linear-gradient(90deg,rgba(251,249,244,.73) 0%,rgba(251,249,244,.63) 25%,rgba(251,249,244,.50) 43%,rgba(251,249,244,.22) 61%,rgba(251,249,244,0) 83%);
 }
-body.vd-home .vd-hero-copy {position:relative; z-index:1;}
+body.vd-home .vd-hero-copy {position:relative; z-index:2;}
 @media(max-width:900px) {
   body.vd-home .vd-hero {min-height:240px;}
 }
@@ -214,6 +214,19 @@ body.vd-home .vd-hero-copy {position:relative; z-index:1;}
   body.vd-home .vd-hero {min-height:205px;}
   body.vd-home .vd-hero-background img {object-position:62% center;}
   body.vd-home .vd-hero-background::after {
-    background:linear-gradient(90deg,rgba(251,249,244,.96) 0%,rgba(251,249,244,.88) 39%,rgba(251,249,244,.64) 69%,rgba(251,249,244,.16) 100%);
+    background:linear-gradient(90deg,rgba(251,249,244,.76) 0%,rgba(251,249,244,.64) 39%,rgba(251,249,244,.37) 69%,rgba(251,249,244,.06) 100%);
   }
+}
+
+/* Keep the original transparent illustrated palms above the resort photograph. */
+body.vd-home .vd-hero-palm {
+  position:absolute; inset:0 0 0 auto; z-index:1;
+  width:42%; height:100%; object-fit:cover; object-position:right center;
+  pointer-events:none;
+}
+@media(max-width:900px) {
+  body.vd-home .vd-hero-palm {width:38%;}
+}
+@media(max-width:600px) {
+  body.vd-home .vd-hero-palm {width:32%; opacity:.85;}
 }
