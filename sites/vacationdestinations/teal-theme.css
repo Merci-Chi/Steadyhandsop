@@ -190,3 +190,32 @@ body :is(.primary-action,.contact-btn,.detail-cta,.btn,.tile-button,.checkout-bt
   body .reference-grid>.reference-card.reference-card .tile-photo {aspect-ratio:1.75/1;}
   body .reference-grid>.reference-card.reference-card h3 {font-size:29px!important;}
 }
+
+/* Resort hero photograph supplied by the client. The text stays readable on a soft cream fade. */
+body.vd-home .vd-hero {
+  min-height:clamp(275px,28vw,390px);
+  border-radius:0 0 16px 16px;
+  margin-bottom:12px;
+}
+body.vd-home .vd-hero::before {
+  inset:0;
+  width:100%;
+  background:
+    linear-gradient(90deg,#fbf9f4 0%,rgba(251,249,244,.97) 25%,rgba(251,249,244,.89) 43%,rgba(251,249,244,.48) 61%,rgba(251,249,244,0) 83%),
+    url("images/hero-resort.webp") center 48%/cover no-repeat;
+  opacity:1;
+  mask-image:none;
+}
+@media(max-width:900px) {
+  body.vd-home .vd-hero {min-height:240px;}
+}
+@media(max-width:600px) {
+  body.vd-home .vd-hero {min-height:205px;}
+  body.vd-home .vd-hero::before {
+    background:
+      linear-gradient(90deg,rgba(251,249,244,.98) 0%,rgba(251,249,244,.93) 39%,rgba(251,249,244,.70) 69%,rgba(251,249,244,.16) 100%),
+      url("images/hero-resort.webp") 62% center/cover no-repeat;
+    opacity:1;
+    mask-image:none;
+  }
+}
