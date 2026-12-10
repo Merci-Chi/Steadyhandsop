@@ -496,3 +496,42 @@ body .reference-header .site-brand .header-wordmark {margin-inline-start:-10px;}
   body .reference-header .site-brand .header-wordmark {margin-inline-start:-25px;}
   body.checkout-body .reference-header .site-brand .header-wordmark {margin-inline-start:-20px;}
 }
+
+/* Mobile: the transparent palm source contains its artwork on the far right.
+   Give it the whole hero canvas so cover crops only the empty left side,
+   never the artwork itself. Keep the photo and text in separate layers. */
+@media(max-width:760px) {
+  html,body {width:100%;max-width:100%;overflow-x:clip;}
+  body .reference-header.vd-menu-ready {
+    width:100%!important;max-width:100%!important;box-sizing:border-box;
+    padding-inline:12px!important;margin-inline:0!important;
+  }
+  body .reference-header.vd-menu-ready .site-brand {
+    margin-inline:0!important;transform:none!important;overflow:visible;
+  }
+  body .reference-header.vd-menu-ready .site-brand .header-logo {
+    object-fit:contain!important;object-position:center!important;min-width:0;
+  }
+  body.vd-home #home,body.vd-home .destinations {
+    width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    margin-inline:0!important;
+  }
+  body.vd-home .vd-hero {
+    width:100%;max-width:100%;min-width:0;margin-inline:0!important;
+    box-sizing:border-box;overflow:hidden!important;
+  }
+  body.vd-home .vd-hero-palm {
+    inset:0!important;width:100%!important;height:100%!important;
+    max-width:none!important;object-fit:cover!important;
+    object-position:right center!important;
+  }
+  body.vd-home .vd-hero-copy {
+    width:100%!important;max-width:100%;min-width:0;
+  }
+  body.vd-home .vd-hero-copy h1 img {
+    width:100%!important;max-width:100%!important;height:auto!important;
+  }
+}
+@supports not (overflow:clip) {
+  @media(max-width:760px) {html,body {overflow-x:hidden;}}
+}
