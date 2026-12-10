@@ -606,3 +606,14 @@ body .cta-panel {
   background-position:center,center 25%!important;
   background-repeat:no-repeat!important;
 }
+
+/* Price badges share the exact flat cream/teal surface of View Details. */
+body .reference-grid>.reference-card.reference-card .tile-price,
+body .reference-grid>.reference-card.reference-card .tile-price:hover {
+  background:var(--vd-paper)!important;
+  background-image:none!important;
+  color:var(--vd-teal-dark)!important;
+  border:1.5px solid var(--vd-teal)!important;
+  border-radius:10px!important;
+  box-shadow:none!important;text-shadow:none!important;transform:none!important;filter:none!important;
+}
