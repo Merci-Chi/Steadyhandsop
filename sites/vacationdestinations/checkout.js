@@ -3,7 +3,13 @@ const q=new URLSearchParams(location.search);
 const slugByOriginal={
 'pkg-orlando-florida-std':['Summer Bay Orlando · 1-Bedroom Condo',149,'5 days · 4 nights','images/summer-bay/resort-01.webp'],
 'pkg-orlando-fl-ste':['Summer Bay Orlando · 2-Bedroom Condo',199,'5 days · 4 nights','images/summer-bay/resort-01.webp'],
-'pkg-daytona-beach-fl':['Daytona Beach Getaway',null,'4 days · 3 nights','images/daytona/resort-01.webp']};
+"pkg-daytona-beach-fl":["Daytona Beach Getaway",99,"4 days · 3 nights","images/daytona/resort-01.webp"],
+"pkg-virginia-beach":["Myrtle Beach Getaway",99,"4 days · 3 nights","images/packages/virginia/photo-01.webp"],
+"pkg-las-vegas-nv":["Las Vegas Resort Getaway",99,"4 days · 3 nights","images/packages/vegas/photo-01.webp"],
+"pkg-westgate-town-center-1br":["Westgate Town Center Resort · 1-bedroom condo",99,"4 days · 3 nights · 1-bedroom condo","images/packages/westgate-town-center.webp"],
+"pkg-westgate-town-center-2br":["Westgate Town Center Resort · 2-bedroom condo",199,"4 days · 3 nights · 2-bedroom condo","images/packages/westgate-town-center.webp"],
+"pkg-westgate-cocoa-beach":["Westgate Cocoa Beach Resort · 2-bedroom condo",99,"3 days · 2 nights · 2-bedroom condo","images/packages/westgate-cocoa-beach.webp"],
+"pkg-villa-del-palmar-cancun":["Villa del Palmar Cancún · All-inclusive · 2 adults + 2 children under 11",399,"5 days · 4 nights · All-inclusive · 2 adults + 2 children under 11","images/packages/villa-del-palmar-cancun.webp"]};
 const allowedPrice=Object.freeze({'pkg-orlando-florida-std':149,'pkg-orlando-fl-ste':199});
 const storageKey='vd_selected_vacation_v2';
 const safeImage=/^images\/[a-zA-Z0-9_/-]+\.(?:webp|png|jpe?g)$/i;
@@ -57,7 +63,7 @@ const price=known?.[1]??(directSelection?safePrice:(remembered?.slug===slug?reme
 const stay=known?.[2]||(remembered?.slug===slug?remembered.stay:'')||'Vacation package';
 const imageArg=(q.get('image')||'').trim();
 const rememberedImage=remembered?.slug===slug&&isSafeImage(remembered.image||'')?remembered.image:'';
-const cover=isSafeImage(imageArg)?imageArg:(mappedPhotos[slug]||rememberedImage||known?.[3]||'');
+const cover=isSafeImage(imageArg)?imageArg:(known?.[3]||mappedPhotos[slug]||rememberedImage||'');
 const hasPackage=Boolean(slug||named);
 document.getElementById('filled').hidden=!hasPackage;
 document.getElementById('empty').hidden=hasPackage;
