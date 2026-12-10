@@ -20,11 +20,7 @@ body.vd-home .vd-hero {
   padding:clamp(20px,2.8vw,42px) clamp(12px,3vw,48px) 28px!important;
   margin:0 -1px; background:transparent!important;
 }
-.vd-hero::before {
-  content:""; position:absolute; inset:0 0 0 auto; width:44%;
-  background:url("images/palm-corner.png") right center/cover no-repeat;
-  z-index:-1; pointer-events:none; mask-image:linear-gradient(90deg,transparent,#000 18%);
-}
+
 .vd-hero-copy { width:70%; max-width:920px; min-width:0; }
 .vd-hero-copy h1 { margin:0; line-height:1; font-size:inherit; }
 .vd-hero-copy h1 img {display:block;width:min(100%,760px);height:auto;object-fit:contain;}
@@ -172,7 +168,7 @@ body :is(.primary-action,.contact-btn,.detail-cta,.btn,.tile-button,.checkout-bt
 @media(max-width:900px) {
   body.vd-home .vd-hero {min-height:180px;padding-block:18px 22px!important;}
   .vd-hero-copy {width:76%;}
-  .vd-hero::before {width:38%;}
+  
   body .vd-feature-bar .feature-item{gap:7px!important;padding-inline:6px;}
   body .vd-feature-bar .feature-item:nth-child(n) .fi{width:37px!important;height:37px!important;flex-basis:37px;}
   body .vd-feature-bar .fi svg{width:36px!important;height:36px!important;}
@@ -180,7 +176,7 @@ body :is(.primary-action,.contact-btn,.detail-cta,.btn,.tile-button,.checkout-bt
 @media(max-width:600px) {
   body.vd-home .vd-hero {min-height:145px;padding:17px 2px 16px!important;}
   .vd-hero-copy {width:80%;}
-  .vd-hero::before {width:36%;background-size:cover;opacity:.65;mask-image:linear-gradient(90deg,transparent,#000 38%);}
+  
   body.vd-home .vd-hero-copy p {font-size:12px!important;max-width:92%;}
   body.vd-home .intro-features.vd-feature-bar {grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 6px;margin-bottom:18px!important;}
   body .vd-feature-bar .feature-item {justify-content:flex-start;padding:8px 7px;gap:7px!important;}
@@ -191,31 +187,33 @@ body :is(.primary-action,.contact-btn,.detail-cta,.btn,.tile-button,.checkout-bt
   body .reference-grid>.reference-card.reference-card h3 {font-size:29px!important;}
 }
 
-/* Resort hero photograph supplied by the client. The text stays readable on a soft cream fade. */
+
+/* Actual hero image element: avoids Safari's stale pseudo-element and mask rendering. */
 body.vd-home .vd-hero {
   min-height:clamp(275px,28vw,390px);
   border-radius:0 0 16px 16px;
   margin-bottom:12px;
+  background:#fbf9f4!important;
 }
-body.vd-home .vd-hero::before {
-  inset:0;
-  width:100%;
-  background:
-    linear-gradient(90deg,#fbf9f4 0%,rgba(251,249,244,.97) 25%,rgba(251,249,244,.89) 43%,rgba(251,249,244,.48) 61%,rgba(251,249,244,0) 83%),
-    url("images/hero-resort.webp") center 48%/cover no-repeat;
-  opacity:1;
-  mask-image:none;
+body.vd-home .vd-hero::before {content:none!important;display:none!important;}
+body.vd-home .vd-hero-background {
+  position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
 }
+body.vd-home .vd-hero-background img {
+  display:block; width:100%; height:100%; object-fit:cover; object-position:center 48%;
+}
+body.vd-home .vd-hero-background::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,rgba(251,249,244,.96) 0%,rgba(251,249,244,.9) 25%,rgba(251,249,244,.78) 43%,rgba(251,249,244,.4) 61%,rgba(251,249,244,0) 83%);
+}
+body.vd-home .vd-hero-copy {position:relative; z-index:1;}
 @media(max-width:900px) {
   body.vd-home .vd-hero {min-height:240px;}
 }
 @media(max-width:600px) {
   body.vd-home .vd-hero {min-height:205px;}
-  body.vd-home .vd-hero::before {
-    background:
-      linear-gradient(90deg,rgba(251,249,244,.98) 0%,rgba(251,249,244,.93) 39%,rgba(251,249,244,.70) 69%,rgba(251,249,244,.16) 100%),
-      url("images/hero-resort.webp") 62% center/cover no-repeat;
-    opacity:1;
-    mask-image:none;
+  body.vd-home .vd-hero-background img {object-position:62% center;}
+  body.vd-home .vd-hero-background::after {
+    background:linear-gradient(90deg,rgba(251,249,244,.96) 0%,rgba(251,249,244,.88) 39%,rgba(251,249,244,.64) 69%,rgba(251,249,244,.16) 100%);
   }
 }
