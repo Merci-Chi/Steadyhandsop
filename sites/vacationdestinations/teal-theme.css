@@ -488,3 +488,11 @@ body.vd-home .intro-features.vd-feature-bar {
   box-shadow:0 4px 12px rgba(7,56,68,.10),0 1px 3px rgba(7,56,68,.05)!important;
 }
 body .vd-feature-bar .feature-item+.feature-item {border-left-color:#d8ddda;}
+
+/* Tighten the visible logo/wordmark spacing without modifying the source artwork. */
+body .reference-header .site-brand .header-wordmark {margin-inline-start:-10px;}
+@media(min-width:1001px) {
+  body .reference-header .site-brand {transform:translateX(clamp(-34px,-2.4vw,-24px));}
+  body .reference-header .site-brand .header-wordmark {margin-inline-start:-25px;}
+  body.checkout-body .reference-header .site-brand .header-wordmark {margin-inline-start:-20px;}
+}
