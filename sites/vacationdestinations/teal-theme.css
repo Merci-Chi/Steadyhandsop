@@ -243,3 +243,29 @@ body.vd-home .intro-features.vd-feature-bar {background:#fff9ed!important;border
 body .vd-feature-bar .feature-item+.feature-item {border-left-color:#c8d6d0;}
 body .vd-feature-bar .feature-label {color:#073844!important;}
 body .cta-panel {background:#e8f3ee!important;}
+
+/* Each card has an individually drawn wave anchored to the photo, not the moving image. */
+body .reference-grid>.reference-card.reference-card .tile-photo {position:relative!important;overflow:hidden!important;}
+body .reference-grid>.reference-card.reference-card .tile-photo .tile-wave {
+  display:block!important;position:absolute;left:0;right:0;bottom:-1px;
+  width:100%;height:clamp(28px,3.6vw,48px);
+  z-index:2;pointer-events:none;transform:none!important;transition:none!important;
+}
+body .reference-grid>.reference-card.reference-card .tile-wave path {fill:var(--vd-paper);stroke:none;}
+/* Disable the old rotated pseudo-element; it caused inconsistent curved edges. */
+body .reference-grid>.reference-card.reference-card .tile-body::before {
+  content:none!important;display:none!important;transform:none!important;
+}
+body .reference-grid>.reference-card.reference-card .tile-body {
+  border-radius:0!important;position:relative!important;background:var(--vd-paper)!important;
+}
+body .reference-grid>.reference-card.reference-card .tile-photo>img {
+  transform:scale(1)!important;transition:transform .45s ease!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  body .reference-grid>.reference-card.reference-card:hover .tile-photo>img {transform:scale(1.06)!important;}
+}
+@media (prefers-reduced-motion:reduce) {
+  body .reference-grid>.reference-card.reference-card .tile-photo>img {transition:none!important;transform:none!important;}
+  body .reference-grid>.reference-card.reference-card:hover .tile-photo>img {transform:none!important;}
+}
