@@ -1,10 +1,10 @@
 /* Vacation Destinations: approved D — floating feature bar.
    Shared flat tropical teal palette; package content and booking logic stay unchanged. */
 :root {
-  --vd-teal:#006b70;
-  --vd-teal-dark:#005256;
+  --vd-teal:#006058;
+  --vd-teal-dark:#004a44;
   --vd-ink:#073844;
-  --vd-gold:#f5b51b;
+  --vd-gold:#ffc83d;
   --vd-paper:#fffdf8;
   --vd-cream:#fff9ed;
   --vd-line:#e4d9c5;
@@ -204,7 +204,7 @@ body.vd-home .vd-hero-background img {
 }
 body.vd-home .vd-hero-background::after {
   content:""; position:absolute; inset:0;
-  background:linear-gradient(90deg,rgba(251,249,244,.73) 0%,rgba(251,249,244,.63) 25%,rgba(251,249,244,.50) 43%,rgba(251,249,244,.22) 61%,rgba(251,249,244,0) 83%);
+  background:linear-gradient(90deg,rgba(0,65,58,.97) 0%,rgba(0,65,58,.92) 27%,rgba(0,65,58,.83) 46%,rgba(0,65,58,.64) 61%,rgba(0,65,58,.18) 83%,rgba(0,65,58,0) 100%);
 }
 body.vd-home .vd-hero-copy {position:relative; z-index:2;}
 @media(max-width:900px) {
@@ -214,7 +214,7 @@ body.vd-home .vd-hero-copy {position:relative; z-index:2;}
   body.vd-home .vd-hero {min-height:205px;}
   body.vd-home .vd-hero-background img {object-position:62% center;}
   body.vd-home .vd-hero-background::after {
-    background:linear-gradient(90deg,rgba(251,249,244,.76) 0%,rgba(251,249,244,.64) 39%,rgba(251,249,244,.37) 69%,rgba(251,249,244,.06) 100%);
+    background:linear-gradient(90deg,rgba(0,65,58,.97) 0%,rgba(0,65,58,.91) 39%,rgba(0,65,58,.77) 69%,rgba(0,65,58,.32) 100%);
   }
 }
 
@@ -230,3 +230,16 @@ body.vd-home .vd-hero-palm {
 @media(max-width:600px) {
   body.vd-home .vd-hero-palm {width:32%; opacity:.85;}
 }
+
+/* E — Deep Tropical: emerald, cream and gold. */
+body.vd-home .vd-hero {background:#004a44!important;}
+.vd-headline-filter {position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+body.vd-home .vd-hero-copy h1 img {
+  /* Transform the navy lettering to white while retaining the gold underline. */
+  filter:url(#vd-headline-white) drop-shadow(0 2px 2px #002f2c70);
+}
+body.vd-home .vd-hero-copy p {color:#fffdf8!important;text-shadow:0 1px 3px #003b39;}
+body.vd-home .intro-features.vd-feature-bar {background:#fff9ed!important;border-color:var(--vd-teal)!important;}
+body .vd-feature-bar .feature-item+.feature-item {border-left-color:#c8d6d0;}
+body .vd-feature-bar .feature-label {color:#073844!important;}
+body .cta-panel {background:#e8f3ee!important;}
