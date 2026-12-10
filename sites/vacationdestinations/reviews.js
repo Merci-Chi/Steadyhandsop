@@ -33,6 +33,7 @@ function show(index){
  document.getElementById('vd-review-modal-quote').textContent=r.text;
  document.getElementById('vd-review-modal-count').textContent=(active+1)+' of '+reviews.length;
  dialog.scrollTop=0;
+ document.getElementById('vd-review-modal-quote').scrollTop=0;
 }
 function open(index){
  if(!dialog)return;
