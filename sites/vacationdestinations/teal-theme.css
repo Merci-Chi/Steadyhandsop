@@ -577,3 +577,32 @@ body .reference-grid>.reference-card.reference-card.ref-11 {--vd-wave-rim:url("d
 body .reference-grid>.reference-card.reference-card.ref-12 {--vd-wave-rim:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22soft%22%20filterUnits%3D%22userSpaceOnUse%22%20x%3D%22-40%22%20y%3D%22-30%22%20width%3D%221080%22%20height%3D%22160%22%3E%3CfeGaussianBlur%20stdDeviation%3D%225%205%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2020%20C200%2055%20350%2018%20560%2038%20S820%2074%201000%2022%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%2215%22%20filter%3D%22url(%23soft)%22%2F%3E%3C%2Fsvg%3E");}
 body .reference-grid>.reference-card.reference-card.ref-13 {--vd-wave-rim:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22soft%22%20filterUnits%3D%22userSpaceOnUse%22%20x%3D%22-40%22%20y%3D%22-30%22%20width%3D%221080%22%20height%3D%22160%22%3E%3CfeGaussianBlur%20stdDeviation%3D%225%205%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2044%20C140%207%20260%208%20425%2034%20S733%2060%201000%2049%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%2215%22%20filter%3D%22url(%23soft)%22%2F%3E%3C%2Fsvg%3E");}
 body .reference-grid>.reference-card.reference-card.ref-14 {--vd-wave-rim:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22soft%22%20filterUnits%3D%22userSpaceOnUse%22%20x%3D%22-40%22%20y%3D%22-30%22%20width%3D%221080%22%20height%3D%22160%22%3E%3CfeGaussianBlur%20stdDeviation%3D%225%205%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2057%20C175%2070%20365%2033%20525%2022%20S800%209%201000%2056%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%2215%22%20filter%3D%22url(%23soft)%22%2F%3E%3C%2Fsvg%3E");}
+
+/* Light crumpled-paper accents on the other surfaces. The stronger texture
+   remains exclusive to the resort card bodies; existing color and borders stay. */
+body.vd-home .intro-features.vd-feature-bar,
+body .reference-grid>.reference-card.reference-card .tile-price,
+body .reference-grid>.reference-card.reference-card .tile-price:hover,
+body.detail-page .detail-hero .detail-price[class],
+body.detail-page .package-fact-price {
+  background-image:linear-gradient(rgba(255,249,237,.87),rgba(255,249,237,.87)),url("images/crumpled-paper.webp")!important;
+  background-size:cover,cover!important;
+  background-position:center,center 38%!important;
+  background-repeat:no-repeat!important;
+}
+body .guest-review,body .guest-review:nth-child(3n+2),body .guest-review:hover,
+body .checkout-page .steps,body .checkout-page .panel,body .checkout-page .summarycard,body .checkout-page .support {
+  background-image:linear-gradient(rgba(255,253,248,.89),rgba(255,253,248,.89)),url("images/crumpled-paper.webp")!important;
+  background-size:cover,cover!important;
+  background-position:center,center 45%!important;
+  background-repeat:no-repeat!important;
+}
+body .guest-review:nth-child(2n),body .reference-grid>.reference-card.reference-card:nth-child(even) .tile-price {
+  background-position:center,center 72%!important;
+}
+body .cta-panel {
+  background-image:linear-gradient(rgba(232,243,238,.91),rgba(232,243,238,.91)),url("images/crumpled-paper.webp")!important;
+  background-size:cover,cover!important;
+  background-position:center,center 25%!important;
+  background-repeat:no-repeat!important;
+}
