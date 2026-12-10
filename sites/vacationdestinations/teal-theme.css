@@ -1,0 +1,192 @@
+/* Vacation Destinations: approved D — floating feature bar.
+   Shared flat tropical teal palette; package content and booking logic stay unchanged. */
+:root {
+  --vd-teal:#006b70;
+  --vd-teal-dark:#005256;
+  --vd-ink:#073844;
+  --vd-gold:#f5b51b;
+  --vd-paper:#fffdf8;
+  --vd-cream:#fff9ed;
+  --vd-line:#e4d9c5;
+}
+body.vd-home::before { display:none!important; }
+body.vd-home {background:#fbf9f4!important;}
+body.vd-home .destinations {padding-top:0!important;}
+/* The logo is shown only in the header; the hero uses the approved transparent artwork. */
+body.vd-home .vd-hero {
+  position:relative; isolation:isolate; overflow:hidden;
+  display:flex; align-items:center;
+  min-height:clamp(205px,22vw,340px);
+  padding:clamp(20px,2.8vw,42px) clamp(12px,3vw,48px) 28px!important;
+  margin:0 -1px; background:transparent!important;
+}
+.vd-hero::before {
+  content:""; position:absolute; inset:0 0 0 auto; width:44%;
+  background:url("images/palm-corner.png") right center/cover no-repeat;
+  z-index:-1; pointer-events:none; mask-image:linear-gradient(90deg,transparent,#000 18%);
+}
+.vd-hero-copy { width:70%; max-width:920px; min-width:0; }
+.vd-hero-copy h1 { margin:0; line-height:1; font-size:inherit; }
+.vd-hero-copy h1 img {display:block;width:min(100%,760px);height:auto;object-fit:contain;}
+body.vd-home .vd-hero-copy p {margin:9px 0 0!important;transform:none!important;text-align:left!important;color:#365d68;font-weight:600;font-size:clamp(13px,1.3vw,19px);line-height:1.55;max-width:95%;}
+/* Floating, horizontal four-feature banner. */
+body.vd-home .intro-features.vd-feature-bar {
+  position:relative; z-index:2; display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr)); align-items:center!important;
+  width:100%!important; max-width:none!important; gap:0!important;
+  margin:0 0 clamp(20px,2.6vw,38px)!important;
+  padding:15px 12px; transform:none!important;
+  background:var(--vd-cream); border:1.5px solid var(--vd-gold);
+  border-radius:18px; box-shadow:0 5px 12px #183e3e14;
+}
+body .vd-feature-bar .feature-item {
+  display:flex!important;flex-direction:row!important;justify-content:center;
+  align-items:center;gap:12px!important;padding:5px 12px;min-width:0!important;text-align:left!important;
+}
+body .vd-feature-bar .feature-item+.feature-item {border-left:1px solid var(--vd-line);}
+body .vd-feature-bar .feature-item:nth-child(n) .fi,
+body .vd-feature-bar .feature-item:nth-child(n):hover .fi {
+  display:flex!important;align-items:center;justify-content:center;
+  width:48px!important;height:48px!important;flex:0 0 48px;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;transform:none!important;margin:0!important;
+}
+body .vd-feature-bar .feature-item .fi::after {content:none!important;display:none!important;}
+body .vd-feature-bar .fi svg {width:44px!important;height:44px!important;filter:none!important;}
+body .vd-feature-bar .feature-label {color:var(--vd-ink)!important;font-size:clamp(12px,1.2vw,16px)!important;line-height:1.2!important;font-weight:800!important;text-shadow:none!important;}
+/* Header: clean flat CTA, gold active navigation line. */
+body .reference-header {box-shadow:0 2px 10px #07384413!important;border-bottom:1px solid #e6e1d6!important;}
+body .main-nav a::after {background:var(--vd-gold)!important;}
+body .main-nav .nav-active {border-bottom-color:var(--vd-gold)!important;}
+body .reference-header .site-brand {gap:0;}
+@media(min-width:1001px) {
+  body .reference-header {height:91px!important;padding-top:8px!important;padding-bottom:8px!important;}
+  body .reference-header .site-brand .header-logo,
+  body .reference-header .site-brand .header-wordmark {max-height:70px!important;}
+  body .reference-header>.primary-action {min-height:48px!important;}
+}
+/* Primary actions and checkout. */
+body .primary-action,body .reference-footer .contact-btn,body .detail-cta,
+body .btn,body .btn.primary,body .btn.dark,body .nav-cta,
+body .checkout-page .checkout-btn,body .checkout-modal .checkout-btn {
+  background:var(--vd-teal)!important;color:#fff!important;
+  border:1px solid var(--vd-teal)!important;border-radius:10px!important;
+  box-shadow:none!important;text-shadow:none!important;transform:none!important;filter:none!important;
+  text-decoration:none!important;font-weight:800!important;
+}
+body .primary-action::after,body .reference-footer .contact-btn::after,
+body .detail-cta::after,body .btn::after,
+body .checkout-page .checkout-btn::after,body .checkout-modal .checkout-btn::after {content:none!important;display:none!important;}
+body .primary-action:hover,body .reference-footer .contact-btn:hover,
+body .detail-cta:hover,body .btn:hover,body .btn.dark:hover,body .nav-cta:hover,
+body .checkout-page .checkout-btn:hover,body .checkout-modal .checkout-btn:hover {
+  background:var(--vd-teal-dark)!important;border-color:var(--vd-teal-dark)!important;box-shadow:none!important;transform:none!important;filter:none!important;
+}
+body .primary-action:active,body .reference-footer .contact-btn:active,body .detail-cta:active,
+body .btn:active,body .checkout-page .checkout-btn:active,body .checkout-modal .checkout-btn:active {transform:none!important;box-shadow:none!important;}
+body .checkout-modal .checkout-btn:disabled,body .checkout-page .checkout-btn:disabled {opacity:.6;cursor:wait;}
+/* Destination cards: straight photo edge and light, coherent card face. */
+body .reference-grid>.reference-card.reference-card {
+  display:flex!important;flex-direction:column!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  background:var(--vd-paper)!important;border:1px solid var(--vd-line)!important;
+  border-radius:16px!important;box-shadow:0 4px 12px #07384412!important;
+  overflow:hidden!important;transform:none!important;
+}
+body .reference-grid>.reference-card.reference-card .tile-photo {
+  position:relative!important;inset:auto!important;width:100%!important;
+  height:auto!important;aspect-ratio:1.85/1;overflow:hidden!important;flex:none;z-index:0!important;
+}
+body .reference-grid>.reference-card.reference-card .tile-photo img {
+  display:block;width:100%!important;height:100%!important;object-fit:cover!important;
+}
+body .reference-grid>.reference-card.reference-card .tile-body {
+  position:relative!important;inset:auto!important;min-height:118px!important;
+  height:auto!important;flex:1;display:flex!important;flex-direction:column;
+  justify-content:space-between;gap:9px;padding:15px 16px!important;
+  border-radius:0!important;background:var(--vd-paper)!important;color:var(--vd-ink)!important;
+}
+body .reference-grid>.reference-card.reference-card .tile-copy {width:100%!important;max-width:none!important;}
+body .reference-grid>.reference-card.reference-card h3 {color:var(--vd-ink)!important;font-size:clamp(25px,2.7vw,36px)!important;line-height:1.12!important;text-shadow:none!important;overflow-wrap:anywhere;}
+body .reference-grid>.reference-card.reference-card .tile-subhead {
+  color:#365e67!important;font-size:11px!important;letter-spacing:.025em!important;text-transform:none!important;max-height:none!important;overflow:visible!important;
+}
+body .reference-grid>.reference-card.reference-card .tile-lower {display:flex!important;justify-content:space-between;align-items:center!important;gap:8px!important;min-height:0!important;}
+body .reference-grid>.reference-card.reference-card .tile-info,
+body .reference-grid>.reference-card.reference-card .tile-info b {color:#315b65!important;font-size:11px!important;}
+body .reference-grid>.reference-card.reference-card .tile-button {
+  background:var(--vd-paper)!important;color:var(--vd-teal-dark)!important;
+  border:1.5px solid var(--vd-teal)!important;border-radius:10px!important;
+  box-shadow:none!important;text-shadow:none!important;transform:none!important;filter:none!important;
+  min-height:36px!important;height:auto!important;padding:8px 10px!important;
+  width:auto!important;min-width:118px!important;flex:0 0 auto!important;
+}
+body .reference-grid>.reference-card.reference-card .tile-button::after {content:none!important;display:none!important;}
+body .reference-grid>.reference-card.reference-card .tile-button:hover {background:#e8f5f2!important;color:var(--vd-teal-dark)!important;box-shadow:none!important;transform:none!important;}
+/* Cream price panels, golden outline, teal figures. */
+body .reference-grid>.reference-card.reference-card .tile-price,
+body .reference-grid>.reference-card.reference-card .tile-price:hover {
+  background:var(--vd-cream)!important;color:var(--vd-teal-dark)!important;
+  border:1.5px solid var(--vd-gold)!important;border-radius:12px!important;
+  box-shadow:0 3px 8px #07384420!important;transform:none!important;
+  min-height:66px!important;padding:9px 10px!important;width:116px!important;min-width:116px!important;max-width:116px!important;
+}
+body .reference-grid>.reference-card.reference-card .tile-price::after {content:none!important;display:none!important;}
+body .reference-grid>.reference-card.reference-card .tile-price strong {color:var(--vd-teal-dark)!important;font-size:27px!important;}
+body .reference-grid>.reference-card.reference-card .tile-price span {color:var(--vd-ink)!important;font-size:9px!important;}
+body .reference-grid>.reference-card.reference-card .tile-location {max-width:calc(100% - 154px)!important;line-height:1.25!important;}
+body .reference-grid>.reference-card.reference-card.summer-bay-card .tile-price {width:158px!important;min-width:158px!important;max-width:158px!important;min-height:100px!important;}
+body .reference-grid>.reference-card.reference-card.summer-bay-card .tile-location {max-width:calc(100% - 188px)!important;}
+body .reference-grid>.reference-card.reference-card.summer-bay-card .summer-price-line strong {font-size:24px!important;}
+/* Same visual language on detail and booking pages. */
+body.detail-page .detail-price,
+body.detail-page .detail-hero .detail-price[class] {
+  background:var(--vd-cream)!important;color:var(--vd-teal-dark)!important;
+  border:1.5px solid var(--vd-gold)!important;border-radius:13px!important;
+  box-shadow:none!important;text-shadow:none!important;
+}
+body.detail-page .detail-price::after {content:none!important;display:none!important;}
+body.detail-page .package-fact-price {background:var(--vd-cream)!important;border:1px solid var(--vd-gold)!important;box-shadow:none!important;}
+body.detail-page .package-fact-price>strong {color:var(--vd-teal-dark)!important;}
+body .checkout-page .quietbtn,body .checkout-modal .quietbtn,body .checkout-page .add-traveler {
+  background:var(--vd-paper)!important;color:var(--vd-teal-dark)!important;border:1px solid var(--vd-teal)!important;border-radius:9px!important;box-shadow:none!important;
+}
+body .checkout-page .quietbtn:hover,body .checkout-modal .quietbtn:hover,body .checkout-page .add-traveler:hover {background:#e8f5f2!important;}
+body .checkout-page .step.active .number,body .checkout-page .panelhead .symbol {
+  background:var(--vd-teal)!important;color:#fff!important;border-color:var(--vd-teal)!important;box-shadow:none!important;
+}
+body .checkout-page .panelhead .symbol::after {display:none!important;content:none!important;}
+body .checkout-page .step .number {box-shadow:none!important;}
+body .checkout-page .steps,body .checkout-page .panel,body .checkout-page .summarycard,body .checkout-page .support {
+  background:var(--vd-paper)!important;box-shadow:0 3px 12px #07384410!important;border:1px solid var(--vd-line)!important;
+}
+body .checkout-page .formgrid input,body .checkout-page .formgrid select,body .checkout-page .formgrid textarea {box-shadow:none!important;}
+body .checkout-page .terms input,body .checkout-modal .modal-terms input,body .checkout-page .checkbox-field input[type=checkbox] {accent-color:var(--vd-teal)!important;}
+body .checkout-page .payment-notice {border-left-color:var(--vd-teal)!important;background:#e8f5f2!important;}
+body .guest-review-controls button,body .summer-lightbox button {background:var(--vd-teal)!important;color:#fff!important;border:1px solid var(--vd-teal)!important;box-shadow:none!important;transform:none!important;}
+body .guest-review-controls button:hover,body .summer-lightbox button:hover {background:var(--vd-teal-dark)!important;}
+body .guest-review,body .guest-review:nth-child(3n+2),body .guest-review:hover {background:var(--vd-paper)!important;box-shadow:0 4px 14px #07384412!important;transform:none!important;border:1px solid var(--vd-line)!important;}
+body .guest-review::after {display:none!important;content:none!important;}
+body .cta-panel {background:#eaf5f0!important;}
+body :is(.primary-action,.contact-btn,.detail-cta,.btn,.tile-button,.checkout-btn,.quietbtn,.add-traveler):focus-visible {outline:3px solid var(--vd-gold)!important;outline-offset:3px!important;}
+@media(max-width:900px) {
+  body.vd-home .vd-hero {min-height:180px;padding-block:18px 22px!important;}
+  .vd-hero-copy {width:76%;}
+  .vd-hero::before {width:38%;}
+  body .vd-feature-bar .feature-item{gap:7px!important;padding-inline:6px;}
+  body .vd-feature-bar .feature-item:nth-child(n) .fi{width:37px!important;height:37px!important;flex-basis:37px;}
+  body .vd-feature-bar .fi svg{width:36px!important;height:36px!important;}
+}
+@media(max-width:600px) {
+  body.vd-home .vd-hero {min-height:145px;padding:17px 2px 16px!important;}
+  .vd-hero-copy {width:80%;}
+  .vd-hero::before {width:36%;background-size:cover;opacity:.65;mask-image:linear-gradient(90deg,transparent,#000 38%);}
+  body.vd-home .vd-hero-copy p {font-size:12px!important;max-width:92%;}
+  body.vd-home .intro-features.vd-feature-bar {grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 6px;margin-bottom:18px!important;}
+  body .vd-feature-bar .feature-item {justify-content:flex-start;padding:8px 7px;gap:7px!important;}
+  body .vd-feature-bar .feature-item:nth-child(3) {border-left:0;}
+  body .vd-feature-bar .feature-item:nth-child(n+3) {border-top:1px solid var(--vd-line);}
+  body .vd-feature-bar .feature-label {font-size:11px!important;}
+  body .reference-grid>.reference-card.reference-card .tile-photo {aspect-ratio:1.75/1;}
+  body .reference-grid>.reference-card.reference-card h3 {font-size:29px!important;}
+}
