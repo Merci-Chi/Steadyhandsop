@@ -269,3 +269,153 @@ body .reference-grid>.reference-card.reference-card .tile-photo>img {
   body .reference-grid>.reference-card.reference-card .tile-photo>img {transition:none!important;transform:none!important;}
   body .reference-grid>.reference-card.reference-card:hover .tile-photo>img {transform:none!important;}
 }
+
+/* Open-source Lucide feature icons: https://lucide.dev/license */
+body .vd-feature-bar .feature-item:nth-child(n) .fi {color:#b37a04!important;}
+body .vd-feature-bar .fi svg {stroke:currentColor!important;stroke-width:1.8!important;}
+/* Mobile menu is progressively enhanced; links stay available when JS is disabled. */
+.vd-menu-toggle {display:none;}
+@media(max-width:760px) {
+  body .reference-header.vd-menu-ready {
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;justify-content:space-between;gap:8px 12px!important;
+    height:auto!important;min-height:0!important;padding:9px 16px!important;
+    position:sticky!important;top:0;z-index:100;overflow:visible!important;
+  }
+  body .reference-header.vd-menu-ready .site-brand {
+    grid-column:1;grid-row:1;width:min(205px,100%)!important;
+    min-width:0;max-width:100%;height:auto!important;justify-self:start;
+  }
+  body .reference-header.vd-menu-ready .site-brand .header-logo {width:40%!important;max-height:54px!important;}
+  body .reference-header.vd-menu-ready .site-brand .header-wordmark {width:60%!important;max-height:54px!important;}
+  body .reference-header.vd-menu-ready .vd-menu-toggle {
+    grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;
+    gap:7px;min-height:44px;min-width:44px;padding:9px 12px;white-space:nowrap;
+    border:1px solid #d8e2de;border-radius:9px;background:var(--vd-paper);
+    color:var(--vd-ink);font:800 13px/1 'Nunito Sans',sans-serif;cursor:pointer;
+  }
+  .vd-menu-lines{display:flex;flex-direction:column;gap:4px;width:18px;flex:none;}
+  .vd-menu-lines i{display:block;width:100%;height:2px;border-radius:2px;background:currentColor;}
+  .vd-menu-toggle[aria-expanded="true"] .vd-menu-lines i:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .vd-menu-toggle[aria-expanded="true"] .vd-menu-lines i:nth-child(2){opacity:0;}
+  .vd-menu-toggle[aria-expanded="true"] .vd-menu-lines i:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+  .vd-menu-toggle:focus-visible{outline:3px solid var(--vd-gold);outline-offset:3px;}
+  body .reference-header.vd-menu-ready:not(.vd-menu-open)>.main-nav,
+  body .reference-header.vd-menu-ready:not(.vd-menu-open)>.primary-action{display:none!important;}
+  body .reference-header.vd-menu-ready.vd-menu-open>.main-nav{
+    display:flex!important;grid-column:1/-1;grid-row:2;flex-direction:column;
+    align-items:stretch;justify-content:flex-start;gap:0!important;width:100%!important;margin:0!important;
+    border-top:1px solid #e1e7e3;padding-top:4px;
+  }
+  body .reference-header.vd-menu-ready.vd-menu-open>.main-nav a{
+    display:flex;align-items:center;min-height:44px;padding:10px 9px!important;
+    font-size:15px!important;line-height:1.4;text-align:left;border-bottom:1px solid #e6eae7;
+  }
+  body .reference-header.vd-menu-ready.vd-menu-open>.main-nav a::after{display:none;}
+  body .reference-header.vd-menu-ready.vd-menu-open>.main-nav .nav-active{color:var(--vd-teal)!important;}
+  body .reference-header.vd-menu-ready.vd-menu-open>.primary-action{
+    grid-column:1/-1;grid-row:3;display:flex!important;width:100%;margin:0!important;min-height:46px!important;
+    padding:11px 16px!important;font-size:15px!important;
+  }
+  body .destinations,body .guest-reviews,body .detail-container,body .policy-page,body .checkout-page{max-width:100%;min-width:0;}
+  body .destinations,body .guest-reviews,body .detail-container,body .policy-page{scroll-margin-top:85px;}
+  body .policy-page .policy-document,body .policy-page .policy-subsection,
+  body.summer-bay-page .summer-section{scroll-margin-top:85px;}
+  body .reference-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important;}
+  body .reference-grid>.reference-card.reference-card .tile-body{padding:13px!important;}
+  body .reference-grid>.reference-card.reference-card .tile-button{min-height:44px!important;font-size:13px!important;}
+  body .reference-grid>.reference-card.reference-card .tile-info{min-width:0;overflow-wrap:anywhere;}
+  body .checkout-page .columns,body .checkout-page .columns>*{min-width:0;max-width:100%;}
+  body .checkout-page .sidebar,body .checkout-page .summarycard{position:static!important;top:auto!important;}
+  body .checkout-page .reviewrow strong,body .checkout-page .summarycard,body .checkout-modal .reviewrow strong{overflow-wrap:anywhere;}
+  body .checkout-page .formgrid input,body .checkout-page .formgrid select,body .checkout-page .formgrid textarea{font-size:16px!important;min-height:44px!important;max-width:100%;}
+  body .checkout-page .formgrid input:focus,body .checkout-page .formgrid select:focus,body .checkout-page .formgrid textarea:focus{outline:2px solid var(--vd-teal)!important;outline-offset:2px;}
+  body .checkout-page .add-traveler,body .checkout-page .checkout-btn,body .checkout-modal .checkout-btn,body .checkout-modal .quietbtn{min-height:44px!important;}
+  body .checkout-modal .modal-close{width:44px;height:44px;}
+  body .checkout-modal{max-height:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;}
+}
+@media(max-width:600px) {
+  body.vd-home .destinations{padding-inline:12px!important;}
+  body.vd-home .vd-hero{min-height:235px!important;margin-inline:0;padding:22px 11px!important;border-radius:0 0 12px 12px;}
+  body.vd-home .vd-hero-copy{width:93%;max-width:100%;}
+  body.vd-home .vd-hero-copy h1 img{width:100%;max-width:100%;}
+  body.vd-home .vd-hero-copy p{font-size:13.5px!important;line-height:1.55;max-width:90%;}
+  body.vd-home .vd-hero-palm{width:28%;opacity:.8;}
+  body.vd-home .intro-features.vd-feature-bar{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px!important;}
+  body .vd-feature-bar .feature-item{padding:12px 7px!important;gap:7px!important;}
+  body .vd-feature-bar .feature-item:nth-child(n) .fi{width:34px!important;height:34px!important;flex-basis:34px;}
+  body .vd-feature-bar .fi svg{width:31px!important;height:31px!important;}
+  body .vd-feature-bar .feature-label{font-size:12px!important;line-height:1.25!important;overflow-wrap:anywhere;}
+  body .reference-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;}
+  body .reference-grid>.reference-card.reference-card .tile-photo{aspect-ratio:1.65/1;}
+  body .reference-grid>.reference-card.reference-card .tile-body{padding:14px 15px!important;}
+  body .reference-grid>.reference-card.reference-card h3{font-size:clamp(25px,7.2vw,34px)!important;}
+  body .reference-grid>.reference-card.reference-card .tile-subhead{font-size:12px!important;line-height:1.4!important;overflow-wrap:anywhere;}
+  body .reference-grid>.reference-card.reference-card .tile-info b{font-size:12px!important;line-height:1.4;}
+  body .reference-grid>.reference-card.reference-card .tile-price{top:11px!important;right:11px!important;width:112px!important;min-width:112px!important;max-width:112px!important;}
+  body .reference-grid>.reference-card.reference-card.summer-bay-card .tile-price{width:146px!important;min-width:146px!important;max-width:146px!important;}
+  body .reference-grid>.reference-card.reference-card .tile-location{left:12px;top:14px;max-width:calc(100% - 145px)!important;font-size:10px!important;}
+  body .reference-grid>.reference-card.reference-card.summer-bay-card .tile-location{max-width:calc(100% - 174px)!important;}
+  body .guest-reviews{padding:34px 14px!important;}
+  body .guest-reviews-grid>.guest-review{flex-basis:88%;padding:21px 17px;}
+  body .guest-review-controls button{min-width:44px;min-height:44px;}
+  body .cta-panel{margin-inline:12px;padding:24px 14px 36px;}
+  body .cta-panel .primary-action{min-height:44px;max-width:100%;}
+  body .reference-footer{padding-inline:18px!important;}
+  body .reference-footer .footer-layout{grid-template-columns:1fr 1fr;gap:24px 18px;}
+  body .reference-footer .footer-brand,body .reference-footer .footer-layout>div:nth-child(2){grid-column:1/-1;}
+  body .reference-footer .footer-two-col{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;}
+  body .reference-footer .footer-layout>*{min-width:0;overflow-wrap:anywhere;}
+  body .reference-footer a{display:inline-flex;align-items:center;min-height:35px;line-height:1.35;}
+  body.detail-page .detail-container{padding:18px 12px 40px!important;}
+  body.detail-page .detail-hero{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:15px;}
+  body.detail-page .detail-hero-photo{min-height:0;aspect-ratio:1.6/1;}
+  body.detail-page .detail-hero-copy{padding:22px 17px!important;}
+  body.detail-page .detail-hero h1{font-size:clamp(30px,8vw,40px);overflow-wrap:anywhere;}
+  body.detail-page .detail-hero .detail-price{font-size:clamp(38px,10vw,58px)!important;max-width:100%;overflow-wrap:anywhere;}
+  body.detail-page .detail-cta{display:flex;width:100%;margin-right:0;min-height:46px;white-space:normal;}
+  body.detail-page .detail-panels,body.detail-page .package-description-grid,body.detail-page .package-stay-summary,body.detail-page .summer-options{grid-template-columns:minmax(0,1fr)!important;}
+  body.detail-page .detail-panel,body.detail-page .package-info-card,body.detail-page .summer-option{min-width:0;padding:18px 15px!important;overflow-wrap:anywhere;}
+  body.detail-page .package-fact{min-width:0;overflow-wrap:anywhere;}
+  body.detail-page .package-fact-price>strong{font-size:clamp(34px,10vw,52px);}
+  body.detail-page .summer-gallery-all.category-stacks-enabled{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 8px;}
+  body.detail-page .category-stack-label strong{font-size:16px;overflow-wrap:anywhere;}
+  body .summer-lightbox{width:calc(100% - 16px);padding:10px;max-height:calc(100dvh - 16px);overflow:auto;}
+  body .summer-lightbox button:not(.summer-lightbox-thumbnail){min-height:44px;min-width:44px;padding-inline:10px;}
+  body .summer-lightbox-bar,body .summer-lightbox-bottom{gap:8px;}
+  body .policy-page{padding:25px 12px 45px;}
+  body .policy-page .policy-document,body .policy-page .policy-toc,body .policy-page .policy-notice{padding:16px 13px;min-width:0;}
+  body .policy-page p,body .policy-page li{font-size:15px;}
+  body .policy-page .policy-table-wrap,body .package-source-details{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;}
+  body .checkout-page{padding-inline:12px!important;}
+  body .checkout-page .steps{gap:4px!important;padding:10px 6px!important;}
+  body .checkout-page .step{flex:1;min-width:0;flex-direction:column;text-align:center;gap:4px!important;}
+  body .checkout-page .step b{font-size:11px!important;line-height:1.25;overflow-wrap:anywhere;}
+  body .checkout-page .steps .line{min-width:0;flex:0 1 12px;margin:0!important;}
+  body .checkout-page .panel{padding:17px 14px!important;min-width:0;}
+  body .checkout-page .reviewrow{flex-wrap:wrap;gap:6px;padding:10px 12px;}
+  body .checkout-page .reviewrow strong{text-align:left;}
+  body .checkout-page .package-overview{grid-template-columns:minmax(82px,30%) minmax(0,1fr)!important;}
+  body .checkout-page .package-overview>*{min-width:0;overflow-wrap:anywhere;}
+  body .checkout-page .summarycard{max-width:100%;}
+  body .checkout-page .traveler-card{min-width:0;padding-inline:12px;}
+  body .checkout-page .traveler-card .remove-traveler{min-width:44px;min-height:44px;}
+  body .checkout-modal{width:calc(100% - 20px);border-radius:12px;}
+  body .checkout-modal .modal-head h2{font-size:27px!important;padding-right:38px;}
+  body .header{display:flex;flex-wrap:wrap;gap:12px;padding:12px;}
+  body .header .brand{width:180px;max-width:100%;}
+  body .header nav{display:flex;flex-wrap:wrap;gap:12px;width:100%;}
+  body .header nav a{padding:10px 0;}
+  body .shell{width:100%;padding:16px;overflow-wrap:anywhere;}
+}
+@media(max-width:360px) {
+  body .reference-header.vd-menu-ready{padding-inline:10px!important;}
+  body .reference-header.vd-menu-ready .site-brand{width:175px!important;}
+  body .vd-feature-bar .feature-label{font-size:11px!important;}
+  body .reference-grid>.reference-card.reference-card .tile-lower{flex-wrap:wrap;}
+  body .reference-grid>.reference-card.reference-card .tile-info{max-width:100%!important;}
+  body .reference-grid>.reference-card.reference-card .tile-button{width:100%!important;}
+  body .reference-footer .footer-layout{grid-template-columns:1fr;}
+  body .reference-footer .footer-two-col{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(prefers-reduced-motion:reduce){.vd-menu-lines i{transition:none!important;}}
