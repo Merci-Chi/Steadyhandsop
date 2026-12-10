@@ -444,12 +444,6 @@ body .reference-grid>.reference-card.reference-card.ref-7 .tile-body {--paper-an
 body .reference-grid>.reference-card.reference-card.ref-9 .tile-body {--paper-angle:-32deg;--paper-x:5%;--paper-y:90%;}
 body .reference-grid>.reference-card.reference-card.ref-11 .tile-body {--paper-angle:135deg;--paper-x:95%;--paper-y:5%;}
 body .reference-grid>.reference-card.reference-card.ref-13 .tile-body {--paper-angle:52deg;--paper-x:60%;--paper-y:15%;}
-/* Same light beige at the wave-to-card seam, with a soft fade into the grain. */
-body .reference-grid>.reference-card.reference-card:nth-child(odd) .tile-wave path {fill:var(--vd-parchment);}
-body .reference-grid>.reference-card.reference-card:nth-child(odd) .tile-body::after {
-  content:"";position:absolute;inset:0 0 auto;height:18px;z-index:-1;pointer-events:none;
-  background:linear-gradient(var(--vd-parchment),transparent);
-}
 
 /* Slightly lightened crumpled paper alternates with the warmer version; neither texture moves on hover. */
 :root{--vd-white-paper:#f2ead9;}
@@ -474,11 +468,6 @@ body .reference-grid>.reference-card.reference-card.ref-8 .tile-body {--paper-an
 body .reference-grid>.reference-card.reference-card.ref-10 .tile-body {--paper-angle:32deg;--paper-x:90%;--paper-y:15%;}
 body .reference-grid>.reference-card.reference-card.ref-12 .tile-body {--paper-angle:135deg;--paper-x:45%;--paper-y:90%;}
 body .reference-grid>.reference-card.reference-card.ref-14 .tile-body {--paper-angle:-18deg;--paper-x:5%;--paper-y:50%;}
-body .reference-grid>.reference-card.reference-card:nth-child(even) .tile-wave path {fill:var(--vd-white-paper);}
-body .reference-grid>.reference-card.reference-card:nth-child(even) .tile-body::after {
-  content:"";position:absolute;inset:0 0 auto;height:15px;z-index:-1;pointer-events:none;
-  background:linear-gradient(var(--vd-white-paper),transparent);
-}
 
 
 /* Feature banner matches the cream-and-gold price badges; paper stays on resort cards. */
@@ -536,17 +525,33 @@ body .reference-header .site-brand .header-wordmark {margin-inline-start:-10px;}
   @media(max-width:760px) {html,body {overflow-x:hidden;}}
 }
 
-/* White translucent paper waves: fixed curves with a soft white wash over real grain. */
-body .reference-grid>.reference-card.reference-card .tile-wave .tile-wave-paper {
-  opacity:.72;filter:brightness(1.22) saturate(.70);
+
+/* A single paper surface: its top edge overlaps the photo, with the original
+   14 wave silhouettes masking the same continuous background as the text. */
+body .reference-grid>.reference-card.reference-card {
+  --vd-wave-height:clamp(28px,3.6vw,48px);
 }
-body .reference-grid>.reference-card.reference-card:nth-child(even) .tile-wave .tile-wave-paper {
-  filter:brightness(1.30) saturate(.58);
+body .reference-grid>.reference-card.reference-card .tile-body {
+  margin-top:calc(-1 * var(--vd-wave-height))!important;
+  padding-top:calc(15px + var(--vd-wave-height))!important;
+  min-height:calc(118px + var(--vd-wave-height))!important;
+  box-sizing:border-box;
+  -webkit-mask:var(--vd-wave-mask) top center / 100% var(--vd-wave-height) no-repeat, linear-gradient(#fff,#fff) bottom center / 100% calc(100% - var(--vd-wave-height) + 1px) no-repeat;
+  mask:var(--vd-wave-mask) top center / 100% var(--vd-wave-height) no-repeat, linear-gradient(#fff,#fff) bottom center / 100% calc(100% - var(--vd-wave-height) + 1px) no-repeat;
+  mask-mode:alpha;
 }
-body .reference-grid>.reference-card.reference-card .tile-wave .tile-wave-overlay {
-  fill:rgba(255,255,255,.76)!important;
-}
-body .reference-grid>.reference-card.reference-card:nth-child(n) .tile-body::after {
-  height:32px;
-  background:linear-gradient(to bottom,rgba(255,255,255,.76),rgba(255,255,255,0));
-}
+body .reference-grid>.reference-card.reference-card .tile-body::after {content:none!important;display:none!important;}
+body .reference-grid>.reference-card.reference-card.ref-1 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2043%20C190%204%20320%208%20500%2038%20S825%2069%201000%2023%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-2 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2018%20C240%2068%20390%2070%20580%2028%20S820%202%201000%2042%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-3 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2055%20C230%2050%20340%205%20540%2013%20S800%2063%201000%2038%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-4 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2022%20C310%206%20450%2069%20710%2049%20S900%2010%201000%2016%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-5 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2061%20C230%208%20330%2010%20520%2043%20S780%2052%201000%2014%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-6 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2025%20C175%2057%20350%2065%20515%2030%20S800%2012%201000%2049%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-7 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2046%20C190%2062%20350%2012%20515%2010%20S808%2052%201000%2062%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-8 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2014%20C180%208%20290%2048%20500%2055%20S850%2028%201000%2017%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-9 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2058%20C220%2016%20320%2043%20505%2036%20S790%205%201000%2049%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-10 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2033%20C230%204%20385%2064%20610%2049%20S810%2011%201000%2029%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-11 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2052%20C175%2043%20310%201%20485%2022%20S755%2072%201000%2028%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-12 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2020%20C200%2055%20350%2018%20560%2038%20S820%2074%201000%2022%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-13 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2044%20C140%207%20260%208%20425%2034%20S733%2060%201000%2049%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
+body .reference-grid>.reference-card.reference-card.ref-14 {--vd-wave-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2057%20C175%2070%20365%2033%20525%2022%20S800%209%201000%2056%20L1000%2080%20L0%2080%20Z%22%2F%3E%3C%2Fsvg%3E");}
