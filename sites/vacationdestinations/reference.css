@@ -225,3 +225,12 @@ body .reference-grid>.reference-card .tile-price:hover{transform:translateY(-2px
 .guest-review-controls svg{width:21px;height:21px}
 @media(max-width:600px){.guest-reviews-grid>.guest-review{flex-basis:88%;min-width:0}.guest-review-controls{justify-content:space-between}.guest-review-controls p{margin-right:auto}}
 @media(prefers-reduced-motion:reduce){.guest-review-controls button{transition:none}}
+
+/* Separate supplied logo and wordmark, preserving their original colors and transparency. */
+.reference-header .site-brand{display:flex;align-items:center;gap:0;flex:0 0 auto;width:278px;max-width:100%}
+.reference-header .site-brand .header-logo{width:40%;height:auto;max-height:92px;object-fit:contain;flex:0 0 40%}
+.reference-header .site-brand .header-wordmark{width:60%;height:auto;max-height:92px;object-fit:contain;flex:0 0 60%}
+.checkout-body .reference-header .site-brand{width:218px}
+.reference-footer .footer-brand .footer-original-logo{box-sizing:border-box;background:#fffdfa;border-radius:12px;padding:8px;gap:4px}
+@media(max-width:1000px){.reference-header .site-brand{width:215px}.checkout-body .reference-header .site-brand{width:185px}}
+@media(max-width:600px){.reference-header .site-brand{width:160px}.checkout-body .reference-header .site-brand{width:150px}}
