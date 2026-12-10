@@ -535,3 +535,18 @@ body .reference-header .site-brand .header-wordmark {margin-inline-start:-10px;}
 @supports not (overflow:clip) {
   @media(max-width:760px) {html,body {overflow-x:hidden;}}
 }
+
+/* White translucent paper waves: fixed curves with a soft white wash over real grain. */
+body .reference-grid>.reference-card.reference-card .tile-wave .tile-wave-paper {
+  opacity:.72;filter:brightness(1.22) saturate(.70);
+}
+body .reference-grid>.reference-card.reference-card:nth-child(even) .tile-wave .tile-wave-paper {
+  filter:brightness(1.30) saturate(.58);
+}
+body .reference-grid>.reference-card.reference-card .tile-wave .tile-wave-overlay {
+  fill:rgba(255,255,255,.76)!important;
+}
+body .reference-grid>.reference-card.reference-card:nth-child(n) .tile-body::after {
+  height:32px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.76),rgba(255,255,255,0));
+}
