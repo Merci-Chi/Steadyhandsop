@@ -15,294 +15,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Aladin&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link rel="canonical" href="https://steadyhandsop.com/make-site.html">
 <link rel="icon" href="images/logo.png">
-<link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="translate.css">
 <link rel="stylesheet" href="service-review.css">
 <link rel="stylesheet" href="cookie-consent.css">
 <link rel="stylesheet" href="terms-popup.css">
-<style>
-    body.questionnaire-page{background:#102a56;color:var(--ink);min-height:100vh}
-    .questionnaire-page .make-site-wrap{position:relative;isolation:isolate;min-height:100vh;padding:54px 0 90px;overflow:hidden}
-    .questionnaire-page .make-site-wrap:before{
-      content:"";position:absolute;inset:0;z-index:-2;
-      background:
-        linear-gradient(180deg,rgba(6,26,53,.15),rgba(6,26,53,.42)),
-        url("images/background.jpg") center top/cover no-repeat fixed;
-    }
-    .questionnaire-page .make-site-wrap:after{
-      content:"";position:absolute;inset:0;z-index:-1;
-      background:linear-gradient(180deg,rgba(16,42,86,.12),rgba(16,42,86,.35));
-      pointer-events:none;
-    }
-    .questionnaire-page .page{width:min(980px,calc(100% - 42px));margin:0 auto}
-    .questionnaire-page .hero{
-      min-height:0;overflow:visible;color:white;background:linear-gradient(135deg,rgba(8,31,67,.68),rgba(15,53,105,.46));
-      border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:34px 36px;margin:0 0 24px;
-      box-shadow:0 20px 50px rgba(4,20,45,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
-    }
-    .questionnaire-page .hero:before,.questionnaire-page .hero:after{display:none!important}
-    .questionnaire-page .hero .eyebrow{margin:0 0 13px;color:#eaf5ff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
-    .questionnaire-page .hero h1{font-size:clamp(38px,5vw,62px);color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.45);margin:0 0 14px}
-    .questionnaire-page .hero p{font-size:17px;line-height:1.7;color:#edf6ff;max-width:760px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.32)}
-    .questionnaire-page .questionnaire{display:grid;gap:18px}
-    .questionnaire-page .section{
-      background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(243,249,255,.80));
-      border:1px solid rgba(255,255,255,.72);border-radius:22px;padding:28px;
-      box-shadow:0 18px 42px rgba(7,26,52,.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)
-    }
-    .questionnaire-page .section-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
-    .questionnaire-page .step{
-      width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
-      background:linear-gradient(145deg,#dbeaf7,#c6dcef);color:var(--navy);font-weight:900;
-      box-shadow:inset 0 0 0 1px rgba(73,113,149,.12)
-    }
-    .questionnaire-page .section h2{font-family:"Bricolage Grotesque",Manrope,sans-serif;font-size:25px;line-height:1.05;margin:2px 0 5px;color:var(--navy)}
-    .questionnaire-page .section-head p{margin:0;color:var(--text);font-size:14px}
-    .questionnaire-page .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .questionnaire-page .grid.three{grid-template-columns:repeat(3,1fr)}
-    .questionnaire-page .field{display:grid;gap:7px}
-    .questionnaire-page .field.full{grid-column:1/-1}
-    .questionnaire-page label span.label{font-size:13px;font-weight:800;color:var(--ink)}
-    .questionnaire-page .optional{font-weight:600;color:#7b8fa6}
-    .questionnaire-page input,.questionnaire-page select,.questionnaire-page textarea{
-      width:100%;border:1px solid rgba(95,129,160,.32);border-radius:13px;background:rgba(255,255,255,.9);
-      color:var(--ink);font:inherit;padding:13px 14px;outline:none;transition:.18s;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)
-    }
-    .questionnaire-page input:focus,.questionnaire-page select:focus,.questionnaire-page textarea:focus{
-      border-color:#7ea9d4;box-shadow:0 0 0 4px rgba(126,169,212,.18)
-    }
-    .questionnaire-page textarea{resize:vertical;min-height:112px}
-    .questionnaire-page .service-list{display:grid;gap:12px}
-    .questionnaire-page .service-card{
-      display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;padding:14px;
-      border:1px solid rgba(95,129,160,.22);background:rgba(248,251,255,.74);border-radius:15px
-    }
-    .questionnaire-page .remove-service{
-      width:44px;height:44px;border:1px solid rgba(95,129,160,.28);border-radius:12px;background:#fff;color:#6b3750;
-      font-size:1.3rem;font-weight:800;cursor:pointer
-    }
-    .questionnaire-page .remove-service[hidden]{display:none}
-    .questionnaire-page .add-service{
-      margin-top:12px;width:100%;min-height:48px;border:1px dashed rgba(83,125,166,.55);border-radius:999px;
-      background:linear-gradient(135deg,rgba(234,245,255,.95),rgba(217,233,246,.92));color:var(--navy);
-      font-weight:850;padding:12px 18px;cursor:pointer;transition:.18s
-    }
-    .questionnaire-page .add-service:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(11,34,58,.10)}
-    .questionnaire-page .color-card{
-      border:1px solid rgba(95,129,160,.22);border-radius:15px;padding:16px;background:rgba(248,251,255,.74)
-    }
-    .questionnaire-page .color-card-title{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:12px}
-    .questionnaire-page .color-stage[hidden]{display:none}
-    .questionnaire-page .optional-text{font-weight:600;color:#7287a1;font-size:12px}
-    .questionnaire-page .category-picker-toggle{
-      min-height:50px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;
-      border:1px solid rgba(95,129,160,.32);border-radius:13px;background:rgba(255,255,255,.9);
-      color:var(--ink);padding:13px 14px;text-align:left;font:inherit;cursor:pointer
-    }
-    .questionnaire-page .category-picker-toggle:hover{border-color:#7ea9d4}
-    .questionnaire-page .category-picker-value{color:#526780}
-    .questionnaire-page .category-picker-value.has-value{color:var(--ink);font-weight:700}
-    .questionnaire-page .category-picker-overlay{
-      position:fixed;inset:0;z-index:9999;background:rgba(3,19,38,.78);padding:24px;
-      display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)
-    }
-    .questionnaire-page .category-picker-overlay[hidden]{display:none}
-    .questionnaire-page .category-picker-popup{
-      position:relative;z-index:10000;width:min(820px,100%);max-height:min(760px,calc(100vh - 48px));display:flex;flex-direction:column;overflow:hidden;
-      background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,247,255,.97));
-      border:1px solid rgba(202,232,255,.72);border-radius:24px;box-shadow:0 30px 90px rgba(2,16,34,.4)
-    }
-    .questionnaire-page .category-picker-head{
-      display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px 16px
-    }
-    .questionnaire-page .category-picker-head strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;color:var(--navy)}
-    .questionnaire-page .category-picker-head span{display:block;margin-top:3px;font-size:13px;color:var(--text)}
-    .questionnaire-page .category-picker-close{
-      width:42px;height:42px;border-radius:50%;border:1px solid rgba(95,129,160,.26);background:#fff;color:var(--navy);
-      display:grid;place-items:center;font-size:18px;cursor:pointer
-    }
-    .questionnaire-page .category-picker-search-wrap{position:relative;padding:0 24px 16px}
-    .questionnaire-page .category-picker-search-wrap i{position:absolute;left:39px;top:50%;transform:translateY(-72%);color:#6e829a}
-    .questionnaire-page .category-picker-search-wrap input{padding-left:42px}
-    .questionnaire-page .category-picker-content{overflow:auto;padding:4px 24px 24px}
-    .questionnaire-page .category-section-title{
-      margin:10px 0 12px;font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:850;color:#68809a
-    }
-    .questionnaire-page .category-industry-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .questionnaire-page .category-industry-card{
-      border:1px solid rgba(95,129,160,.22);border-radius:16px;background:rgba(255,255,255,.86);
-      display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:13px;padding:15px;text-align:left;color:var(--ink);cursor:pointer
-    }
-    .questionnaire-page .category-industry-card:hover{border-color:#7ea9d4;box-shadow:0 9px 22px rgba(7,26,52,.08)}
-    .questionnaire-page .category-industry-icon{
-      width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
-      background:linear-gradient(145deg,#dbeaf7,#c6dcef);color:var(--navy);font-size:22px
-    }
-    .questionnaire-page .category-industry-copy strong{display:block;font-size:14px}
-    .questionnaire-page .category-industry-copy small{display:block;color:#7589a0;margin-top:2px;font-size:11px}
-    .questionnaire-page .category-industry-card>.bi-chevron-right{color:#71869e}
-    .questionnaire-page .category-back{
-      border:0;background:transparent;color:var(--navy);font-weight:850;display:inline-flex;align-items:center;gap:7px;padding:8px 0 13px;cursor:pointer
-    }
-    .questionnaire-page .category-types-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-    .questionnaire-page .category-type-option{
-      min-height:46px;border:1px solid rgba(95,129,160,.22);border-radius:13px;background:#fff;color:var(--ink);
-      display:flex;align-items:center;gap:10px;padding:11px 13px;text-align:left;font-weight:700;cursor:pointer
-    }
-    .questionnaire-page .category-type-option i{color:#5e7fa3}
-    .questionnaire-page .category-type-option:hover{border-color:#7ea9d4;background:#f6fbff}
-    .questionnaire-page .category-picker-empty{color:var(--text);padding:18px 2px}
-    @media(max-width:620px){
-      .questionnaire-page .category-picker-overlay{padding:12px}
-      .questionnaire-page .category-picker-popup{max-height:calc(100vh - 24px);border-radius:19px}
-      .questionnaire-page .category-industry-grid,.questionnaire-page .category-types-grid{grid-template-columns:1fr}
-      .questionnaire-page .category-picker-head,.questionnaire-page .category-picker-content{padding-left:17px;padding-right:17px}
-      .questionnaire-page .category-picker-search-wrap{padding-left:17px;padding-right:17px}
-      .questionnaire-page .category-picker-search-wrap i{left:32px}
-    }
-    .questionnaire-page .swatch-grid{display:flex;flex-wrap:wrap;gap:11px}
-    .questionnaire-page .color-swatch{
-      width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.96);
-      box-shadow:0 0 0 1px rgba(71,101,135,.28),0 5px 12px rgba(7,26,52,.10);
-      cursor:pointer;position:relative;transition:transform .15s ease,box-shadow .15s ease
-    }
-    .questionnaire-page .color-swatch:hover{transform:translateY(-2px)}
-    .questionnaire-page .color-swatch.selected{
-      box-shadow:0 0 0 3px #102a56,0 7px 16px rgba(7,26,52,.20);
-      transform:scale(1.05)
-    }
-    .questionnaire-page .color-swatch.selected:after{
-      content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:17px;
-      color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.72)
-    }
-    .questionnaire-page .color-swatch.light.selected:after{color:#102a56;text-shadow:none}
-    .questionnaire-page .shade-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-    .questionnaire-page .shade-name{font-size:13px;font-weight:850;color:var(--navy);text-transform:capitalize}
-    .questionnaire-page .color-back{
-      border:1px solid rgba(95,129,160,.32);border-radius:999px;background:#fff;color:var(--navy);
-      font-size:12px;font-weight:850;padding:8px 12px;cursor:pointer
-    }
-    .questionnaire-page .shade-grid{display:flex;gap:12px;flex-wrap:wrap}
-    .questionnaire-page .shade-option{
-      display:grid;justify-items:center;gap:6px;min-width:48px;color:var(--text);font-size:10px;font-weight:750
-    }
-    .questionnaire-page .shade-option .color-swatch{width:46px;height:46px}
-    .questionnaire-page .actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    .questionnaire-page .submit{
-      border:1px solid rgba(193,223,248,.34);display:inline-flex;align-items:center;justify-content:center;min-height:50px;
-      padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#163968,#102a56);color:white;
-      font:inherit;font-size:13px;font-weight:850;box-shadow:0 10px 26px rgba(6,29,52,.26);cursor:pointer
-    }
-    .questionnaire-page .submit:hover{transform:translateY(-2px)}
-    .questionnaire-page .submit:disabled{opacity:.6;cursor:wait}
-    .questionnaire-page .form-message{min-height:24px;color:var(--text);margin:0;font-weight:700}
-    @media(max-width:900px){
-      .questionnaire-page .grid.three{grid-template-columns:1fr}
-    }
-    @media(max-width:720px){
-      .questionnaire-page .make-site-wrap{padding:28px 0 64px}
-      .questionnaire-page .page{width:min(100% - 28px,980px)}
-      .questionnaire-page .hero{padding:25px 22px;border-radius:20px}
-      .questionnaire-page .section{padding:20px;border-radius:18px}
-      .questionnaire-page .grid,.questionnaire-page .grid.three{grid-template-columns:1fr}
-      .questionnaire-page .field.full{grid-column:auto}
-    }
-
-    /* Guided Make Your Site questionnaire */
-    .questionnaire-page .questionnaire-progress{
-      width:min(820px,100%);margin:0 auto 16px;padding:15px 18px;border-radius:18px;
-      background:rgba(7,29,61,.72);border:1px solid rgba(255,255,255,.18);
-      box-shadow:0 14px 34px rgba(4,20,45,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
-    }
-    .questionnaire-page .questionnaire-progress-copy{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#fff;margin-bottom:10px}
-    .questionnaire-page .questionnaire-progress-copy span{font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#cfe2f4}
-    .questionnaire-page .questionnaire-progress-copy strong{font-size:13px}
-    .questionnaire-page .questionnaire-progress-track{height:7px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
-    .questionnaire-page .questionnaire-progress-track span{display:block;width:16.666%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8cc7ff,#ffffff);transition:width .28s ease}
-    .questionnaire-page .questionnaire-wizard{width:min(820px,100%);margin:0 auto;display:block}
-    .questionnaire-page .questionnaire-wizard>.section{display:none;min-height:430px;padding:36px 38px}
-    .questionnaire-page .questionnaire-wizard>.section.wizard-active{display:block;animation:wizardIn .26s ease}
-    .questionnaire-page .questionnaire-submit-section{display:none!important}
-    @keyframes wizardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-    .questionnaire-page .wizard-question-number{
-      display:inline-flex;align-items:center;gap:7px;margin-bottom:12px;padding:7px 10px;border-radius:999px;
-      background:#e8f3fd;color:#234d76;font-size:10px;font-weight:850;letter-spacing:.06em;text-transform:uppercase
-    }
-    .questionnaire-page .wizard-controls{
-      margin-top:28px;padding-top:20px;border-top:1px solid rgba(95,129,160,.18);
-      display:flex;align-items:center;justify-content:space-between;gap:12px
-    }
-    .questionnaire-page .wizard-back,.questionnaire-page .wizard-next{
-      min-height:48px;border-radius:999px;padding:12px 20px;font:inherit;font-size:13px;font-weight:850;cursor:pointer;transition:.18s
-    }
-    .questionnaire-page .wizard-back{
-      border:1px solid rgba(95,129,160,.32);background:rgba(255,255,255,.76);color:var(--navy)
-    }
-    .questionnaire-page .wizard-next{
-      border:1px solid rgba(193,223,248,.34);background:linear-gradient(135deg,#163968,#102a56);
-      color:#fff;box-shadow:0 10px 24px rgba(6,29,52,.20);margin-left:auto
-    }
-    .questionnaire-page .wizard-next:hover,.questionnaire-page .wizard-back:hover{transform:translateY(-1px)}
-    .questionnaire-page .wizard-error{
-      display:none;margin:16px 0 0;padding:11px 13px;border-radius:11px;background:#fff3f1;color:#a13a32;
-      font-size:12px;font-weight:750;border:1px solid #f2d0cc
-    }
-    .questionnaire-page .wizard-error.show{display:block}
-    .questionnaire-page .wizard-complete{
-      max-width:620px;margin:10px auto 0;text-align:center;padding:26px 24px 12px
-    }
-    .questionnaire-page .wizard-complete-icon{
-      width:58px;height:58px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;
-      background:linear-gradient(145deg,#dff6ea,#c8edd8);color:#147c49;font-size:28px;
-      box-shadow:0 10px 24px rgba(20,124,73,.12)
-    }
-    .questionnaire-page .wizard-complete h2{font-size:30px!important;margin:0 0 8px!important}
-    .questionnaire-page .wizard-complete>p{max-width:510px;margin:0 auto 20px!important;line-height:1.6;color:#52657c}
-    .questionnaire-page .wizard-next-steps{
-      display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;text-align:left
-    }
-    .questionnaire-page .wizard-next-step{
-      border:1px solid rgba(95,129,160,.18);background:rgba(248,251,255,.8);border-radius:14px;padding:14px
-    }
-    .questionnaire-page .wizard-next-step i{font-size:18px;color:#245d96}
-    .questionnaire-page .wizard-next-step strong{display:block;margin:7px 0 4px;font-size:12px;color:var(--navy)}
-    .questionnaire-page .wizard-next-step span{display:block;font-size:10px;line-height:1.45;color:#74869a}
-    .questionnaire-page .wizard-home-link{
-      display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:11px 17px;border-radius:999px;
-      background:linear-gradient(135deg,#163968,#102a56);color:#fff;font-size:12px;font-weight:850;text-decoration:none
-    }
-    .questionnaire-page footer{margin-top:0}
-    @media(max-width:720px){
-      .questionnaire-page .wizard-next-steps{grid-template-columns:1fr}
-    }
-    @media(max-width:720px){
-      .questionnaire-page .questionnaire-progress{border-radius:15px;padding:13px 14px}
-      .questionnaire-page .questionnaire-wizard>.section{min-height:0;padding:25px 20px}
-      .questionnaire-page .wizard-controls{position:sticky;bottom:10px;background:rgba(248,251,255,.92);backdrop-filter:blur(8px);padding:13px;border-radius:15px;margin:24px -6px -7px}
-      .questionnaire-page .wizard-back,.questionnaire-page .wizard-next{padding:11px 16px}
-    }
-  </style>
 <script src="config.js"></script>
-<link rel="stylesheet" href="public-shell.css?v=1">
-<script defer src="public-shell.js?v=1"></script>
+<link rel="stylesheet" href="public-shell.css?v=2">
+<link rel="stylesheet" href="website-request.css?v=1">
+<script defer src="public-shell.js?v=2"></script>
 <script defer src="translate.js"></script>
 <script defer src="services-data.js"></script>
 <script defer src="booking-config.js"></script>
 <script defer src="service-review.js"></script>
-<script defer src="site-questionnaire.js"></script>
+<script defer src="site-questionnaire.js?v=2"></script>
 </head>
 <body class="questionnaire-page">
 <header id="sh-mast"><div class="language-picker notranslate" translate="no">
 <button aria-controls="language-menu" aria-expanded="false" aria-label="Choose website language" class="language-toggle" title="Translate website" type="button"><svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="21"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9M12 3c-3 3-4 6-4 9s1 6 4 9"></path></svg></button>
 <div class="language-panel" hidden="" id="language-menu"><div class="language-heading"><span>Translate this page</span><button aria-label="Close language menu" class="language-close" type="button">×</button></div><div class="language-options" id="primary-languages"></div><button aria-expanded="false" class="language-more" type="button">More languages <span aria-hidden="true">⌄</span></button><div class="language-extra" hidden="" id="extra-languages"></div><div class="language-credit">Translations provided by Google Translate</div></div>
 </div><noscript><a href="index.html">Home</a> · <a href="products-services.html">Products &amp; Services</a> · <a href="contact.html">Contact</a></noscript></header>
-<main class="make-site-wrap"><div class="page">
-  <div class="hero">
-    <div class="eyebrow">Make Your Site</div>
-    <h1>Let’s build your website together.</h1><div id="plan-note"></div>
-    <p>We’ll walk you through it one step at a time. Most people finish in just a few minutes.</p>
-  </div>
-
+<main class="make-site-wrap">
+  <section class="sh-intro request-intro">
+    <div><h1>Make Your Website</h1><p>Tell us about your business and what you’d like your website to do. We’ll guide you through six quick steps.</p></div>
+  </section>
+  <div class="request-layout">
+    <aside class="request-sidebar" aria-label="Website request progress">
+      <h2>Your website request</h2>
+      <ol id="request-steps" class="request-steps">
+        <li aria-current="step">Your business</li><li>Contact details</li><li>Online presence</li><li>Your services</li><li>Website style</li><li>Final details</li>
+      </ol>
+      <div class="request-help"><strong>Need help?</strong><p>We can help you complete your website request.</p><a href="contact.html">Contact Steady Hands <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+    </aside>
+    <div class="page">
   <div class="questionnaire-progress" aria-live="polite">
     <div class="questionnaire-progress-copy">
       <span id="questionnaire-step-label">Step 1 of 6</span>
@@ -311,16 +55,17 @@
     <div class="questionnaire-progress-track"><span id="questionnaire-progress-bar"></span></div>
   </div>
 
+  <div id="plan-note" role="status"></div>
   <div id="draft-info"><span id="draft-status">Drafts stay in this tab.</span> <button type="button" id="clear-draft">Start over</button></div>
   <form id="website-questionnaire" class="questionnaire questionnaire-wizard">
     <section class="section">
-      <div class="section-head"><div class="step">1</div><div><h2>First, tell us about your business.</h2><p>What should we call your company, and what kind of business is it?</p></div></div>
+      <div class="section-head"><div><h2>Tell us about your business</h2><p>What should we call your company, and what kind of business is it?</p></div></div>
       <div class="grid">
         <label class="field"><span class="label">Company name *</span><input name="businessName" required autocomplete="organization"></label>
         <div class="field custom-category-field">
-          <span class="label">Business category *</span>
+          <span id="business-category-label" class="label">Business category *</span>
           <input type="hidden" name="category" id="business-category-value">
-          <button class="category-picker-toggle" id="business-category-toggle" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <button class="category-picker-toggle" id="business-category-toggle" aria-describedby="business-category-label" type="button" aria-haspopup="dialog" aria-expanded="false">
             <span class="category-picker-value">Choose a business type</span>
             <i class="bi bi-chevron-down" aria-hidden="true"></i>
           </button>
@@ -346,7 +91,7 @@
     </section>
 
     <section class="section">
-      <div class="section-head"><div class="step">2</div><div><h2>How should customers reach you?</h2><p>These details can be used on your website’s contact section.</p></div></div>
+      <div class="section-head"><div><h2>How should customers reach you?</h2><p>These details can be used on your website’s contact section.</p></div></div>
       <div class="grid">
         <label class="field"><span class="label">Contact name *</span><input name="contactName" required autocomplete="name"></label>
         <label class="field"><span class="label">Email *</span><input name="email" type="email" required autocomplete="email"></label>
@@ -357,7 +102,7 @@
     </section>
 
     <section class="section">
-      <div class="section-head"><div class="step">3</div><div><h2>Where else can people find you?</h2><p>Add any social or business pages you want connected. You can skip anything you don’t use.</p></div></div>
+      <div class="section-head"><div><h2>Your online presence</h2><p>Add any social or business pages you want connected. You can skip anything you don’t use.</p></div></div>
       <div class="grid">
         <label class="field"><span class="label">Instagram</span><input name="instagram" type="url" placeholder="https://instagram.com/..."></label>
         <label class="field"><span class="label">Facebook</span><input name="facebook" type="url" placeholder="https://facebook.com/..."></label>
@@ -367,7 +112,7 @@
     </section>
 
     <section class="section">
-      <div class="section-head"><div class="step">4</div><div><h2>What do you want customers to hire you for?</h2><p>Add your services one at a time. You can add as many as you need.</p></div></div>
+      <div class="section-head"><div><h2>What services do you offer?</h2><p>Add your services one at a time. You can add as many as you need.</p></div></div>
       <div id="service-list" class="service-list">
         <div class="service-card">
           <label class="field"><span class="label">Service 1 *</span><input name="service" required placeholder="Example: Lawn maintenance"></label>
@@ -378,7 +123,7 @@
     </section>
 
     <section class="section">
-      <div class="section-head"><div class="step">5</div><div><h2>What should your website feel like?</h2><p>Start with your main color, then choose the shade that feels right for your brand.</p></div></div>
+      <div class="section-head"><div><h2>Choose your website colors</h2><p>Start with your main color, then choose the shade that feels right for your brand.</p></div></div>
       <div class="grid three">
 
         <div class="color-card" data-color-picker="primary">
@@ -495,7 +240,7 @@
       </div>
     </section>
     <section class="section">
-      <div class="section-head"><div class="step">6</div><div><h2>Anything else you want us to know?</h2><p>This is your space for style ideas, special features, examples you like, or anything important to your vision.</p></div></div>
+      <div class="section-head"><div><h2>Final details</h2><p>This is your space for style ideas, special features, examples you like, or anything important to your vision.</p></div></div>
       <label class="field"><span class="label">Notes</span><textarea name="notes" rows="6" placeholder="Example: I want a dark luxury style, a gallery on the home page, and a contact button that stays visible on mobile."></textarea></label>
     </section>
 
@@ -506,7 +251,7 @@
       </div>
     </section>
   </form>
-</div></main>
+</div></div></main>
 <footer id="sh-foot"><div class="sh-legal"><span>© 2026 Steady Hands LLC · Las Vegas, Nevada</span>
       <button class="sh-wave-footer__legal-button" type="button" data-sh-open-settings aria-controls="sh-consent-settings" aria-label="Open cookie settings">Cookie Settings</button>
       <button class="sh-wave-footer__legal-button" type="button" data-sh-privacy-open aria-haspopup="dialog" aria-controls="sh-privacy-overlay">Privacy Policy</button>

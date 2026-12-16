@@ -49,14 +49,6 @@ function renderWizard(move=true){
     section.classList.toggle('wizard-active',index===wizardStep);
     section.setAttribute('aria-hidden',String(index!==wizardStep));
 
-    let badge=section.querySelector('.wizard-question-number');
-    if(!badge){
-      badge=document.createElement('div');
-      badge.className='wizard-question-number';
-      badge.innerHTML='<i class="bi bi-stars"></i><span>Question '+(index+1)+'</span>';
-      section.prepend(badge);
-    }
-
     let error=section.querySelector('.wizard-error');
     if(!error){
       error=document.createElement('p');
@@ -104,6 +96,10 @@ function renderWizard(move=true){
   wizardStepLabel.textContent='Step '+(wizardStep+1)+' of '+wizardSections.length;
   wizardStepTitle.textContent=wizardTitles[wizardStep]||'Your website';
   wizardProgressBar.style.width=(((wizardStep+1)/wizardSections.length)*100)+'%';
+  document.querySelectorAll('#request-steps li').forEach((item,index)=>{
+    item.classList.toggle('complete',index<wizardStep);
+    if(index===wizardStep)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
+  });
   if(!move)return;
   document.querySelector('.questionnaire-progress').scrollIntoView({behavior:'smooth',block:'start'});
   requestAnimationFrame(()=>wizardSections[wizardStep]?.querySelector('input:not([type="hidden"]),textarea,button')?.focus({preventScroll:true}));
@@ -361,14 +357,10 @@ if(originatingSiteKey){
   overlay.className='preview-request-context';
   overlay.innerHTML='<div class="preview-request-backdrop"></div><section class="preview-request-dialog" role="dialog" aria-modal="true" aria-labelledby="preview-request-title"><p class="preview-request-kicker">STEADY HANDS · FROM YOUR PREVIEW</p><h2 id="preview-request-title">Let’s make this site yours.</h2><p>Your preview code has been carried over. It will be included with your website request so our team knows which preview you started from.</p><div class="preview-request-key"><span>Preview site key</span><code></code></div><button class="preview-request-continue" type="button">Continue to questionnaire</button></section>';
   overlay.querySelector('.preview-request-key code').textContent=originatingSiteKey;
-  const style=document.createElement('style');
-  style.textContent='.preview-request-context{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:20px}.preview-request-backdrop{position:absolute;inset:0;background:rgba(4,19,39,.78);backdrop-filter:blur(7px)}.preview-request-dialog{position:relative;width:min(520px,100%);padding:32px;background:#fff;border:1px solid rgba(255,255,255,.7);border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.36);color:#173348}.preview-request-kicker{font-size:11px;font-weight:900;letter-spacing:.15em;color:#99702e}.preview-request-dialog h2{font-size:clamp(26px,5vw,38px);line-height:1.08;letter-spacing:-.04em;margin:12px 0}.preview-request-dialog>p:not(.preview-request-kicker){color:#5c6c77;line-height:1.6}.preview-request-key{margin:20px 0;padding:13px 15px;border-radius:10px;background:#f1f5f8;border:1px solid #dce5ea}.preview-request-key span{display:block;font-size:11px;color:#617382;margin-bottom:5px}.preview-request-key code{font-size:15px;font-weight:900;color:#102b4c;overflow-wrap:anywhere}.preview-request-continue{width:100%;min-height:48px;border:0;border-radius:999px;background:linear-gradient(135deg,#163968,#102a56);color:#fff;font:inherit;font-weight:850;cursor:pointer;margin-top:8px}body.preview-request-open{overflow:hidden}';
-  document.head.appendChild(style);
   document.body.appendChild(overlay);
   document.body.classList.add('preview-request-open');
   overlay.querySelector('.preview-request-continue').addEventListener('click',()=>{
     overlay.remove();
-    style.remove();
     document.body.classList.remove('preview-request-open');
     document.getElementById('website-questionnaire')?.scrollIntoView({behavior:'smooth',block:'start'});
   });
@@ -412,6 +404,11 @@ async function submitWebsiteRequest(record){
 }
 form.addEventListener('submit',async event=>{
   event.preventDefault();
+  if(form.dataset.sending)return;
+  if(wizardStep!==wizardSections.length-1){
+    wizardSections[wizardStep].querySelector('.wizard-next')?.click();
+    return;
+  }
   message.textContent='';
   const data=new FormData(form);
   const services=[...form.querySelectorAll('input[name="service"]')].map(input=>input.value.trim()).filter(Boolean);
@@ -462,15 +459,17 @@ form.addEventListener('submit',async event=>{
   };
   if(preferredPlan) record.notes=('Requested hosting plan: '+preferredPlan+'\n'+(record.notes||'')).trim();
   submitButton.disabled=true;
+  const nextButton=wizardSections[wizardStep].querySelector('.wizard-next');
+  if(nextButton){nextButton.disabled=true;nextButton.textContent='Submitting…'}
   submitButton.textContent='Submitting…';
   message.textContent='Submitting your website request…';
-  if(form.dataset.sending)return;form.dataset.sending='1';
+  form.dataset.sending='1';
   try{
     await submitWebsiteRequest(record);
     draftComplete=true;
     try { sessionStorage.removeItem(draftKey); } catch {}
     document.getElementById('draft-info').hidden=true;
-    message.textContent='Your website request was submitted successfully. We’ll review it and contact you soon.';
+    message.textContent='';
     submitButton.textContent='Request Submitted ✓';
     form.querySelectorAll('input,textarea,button').forEach(el=>{
       if(el!==submitButton) el.disabled=true;
@@ -480,6 +479,7 @@ form.addEventListener('submit',async event=>{
     wizardStepLabel.textContent='Complete';
     wizardStepTitle.textContent='Request submitted';
     wizardProgressBar.style.width='100%';
+    document.querySelectorAll('#request-steps li').forEach(item=>{item.classList.add('complete');item.removeAttribute('aria-current')});
     finalSection.scrollIntoView({behavior:'smooth',block:'center'});
     window.lucide?.createIcons?.();
   }catch(error){
@@ -487,6 +487,7 @@ form.addEventListener('submit',async event=>{
     console.error(error);
     message.textContent=error?.message||'We could not submit your request. Please try again.';
     submitButton.disabled=false;
+    if(nextButton){nextButton.disabled=false;nextButton.innerHTML='Submit Website Request <i class="bi bi-arrow-right" aria-hidden="true"></i>'}
     submitButton.textContent='Submit Website Request →';
   }
 });
