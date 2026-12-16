@@ -11,18 +11,20 @@ function go(url) {
 function modal(heading, body) { previousFocus = document.activeElement; title.textContent = heading; content.innerHTML = body; dialog.showModal(); document.body.classList.add('modal-open'); }
 function contactButton(label, subject) { return `<a class="button primary" href="mailto:${encodeURIComponent(config.email)}?subject=${encodeURIComponent(subject)}">${escapeHTML(label)}</a>`; }
 function close() { dialog.close(); }
-document.querySelector('.close').addEventListener('click', close);
-dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); previousFocus?.focus(); });
-dialog.addEventListener('click', e => { if(e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); } });
+document.querySelector('.close')?.addEventListener('click', close);
+dialog?.addEventListener('close', () => { document.body.classList.remove('modal-open'); previousFocus?.focus(); });
+dialog?.addEventListener('click', e => { if(e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); } });
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#nav');
 function setMenu(open) { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); }
+if(toggle && nav){
 toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.querySelectorAll('a,button').forEach(el => el.addEventListener('click', () => setMenu(false)));
 document.addEventListener('click', e => { if (window.innerWidth <= 820 && nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 window.addEventListener('resize', () => { if (window.innerWidth > 820) setMenu(false); });
-document.querySelector('#year').textContent = new Date().getFullYear();
+}
+if(document.querySelector('#year')) document.querySelector('#year').textContent = new Date().getFullYear();
 document.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => {
   switch(button.dataset.action) {
     case 'preview':

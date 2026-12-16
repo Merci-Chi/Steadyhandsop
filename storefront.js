@@ -79,7 +79,22 @@
   function renderCategories() {
     $('#shop-categories').innerHTML = categories.map(c=>'<button type="button" data-shop-action="category" data-category="'+escape(c)+'" aria-pressed="'+(c===activeCategory)+'" class="'+(c===activeCategory?'active':'')+'">'+escape(c)+'</button>').join('');
   }
+  const featured=root.classList.contains('sh-feature');
+  const params=new URLSearchParams(location.search);
+  const showCategories=document.getElementById('sh-categories');
+  if(showCategories){
+    const groups=[['Websites & Hosting','website'],['Business Setup','registration'],['Marketing & Print','business-card'],['Business Operations','calendar'],['Digital Templates','invoice'],['Nonprofit Services','donation']];
+    showCategories.innerHTML=groups.map(([name,kind])=>{
+      const p=catalog.find(x=>x.art===kind);
+      return '<a href="products-services.html?category='+encodeURIComponent(name)+'">'+preview(p)+'<strong>'+escape(name)+'</strong></a>';
+    }).join('');
+  }
   function render() {
+    window.dispatchEvent(new Event('sh-cart-change'));
+    if(featured){
+      grid.innerHTML=[priority[0],priority[2],'invoice','starter-bundle'].map(lookup).filter(Boolean).map(card).join('');
+      return;
+    }
     const query=$('#shop-search').value.trim().toLowerCase(),type=$('#shop-type').value,audience=$('#shop-audience').value,range=$('#shop-price').value,sort=$('#shop-sort').value;
     let visible=catalog.filter(p=>(!savedOnly||saved.includes(p.id))&&(activeCategory==='All'||p.category===activeCategory)&&(!type||p.type===type)&&(!audience||p.audience===audience||p.audience==='All businesses')&&(!query||query.split(/\s+/).every(word=>[p.name,p.description,p.category,p.subcategory,p.audience,p.type].join(' ').toLowerCase().includes(word)))&&(!range||(range==='quote'?p.price_cents==null:p.price_cents!=null&&(range==='under10'?p.price_cents<1000:range==='10to25'?p.price_cents>=1000&&p.price_cents<=2500:p.price_cents>2500))));
     if(sort==='az')visible.sort((a,b)=>a.name.localeCompare(b.name));
@@ -105,7 +120,7 @@
     const opts=cardOptions?'<div class="sh-shop-option-grid"><label>Quantity<select id="shop-card-quantity"><option value="100">100 cards — $50</option><option value="500">500 cards — $100</option><option value="1000">1,000 cards — $250</option></select></label><label>Finish<select id="shop-card-finish"><option value="Standard">Standard</option><option value="Glossy">Glossy (+$10)</option><option value="Matte">Matte (+$15)</option><option value="Soft touch">Soft touch (+$15)</option></select></label></div><div class="sh-shop-estimate">Estimated print price <strong id="shop-card-estimate">$50.00</strong></div><p class="sh-shop-muted">Request a quote to confirm design, delivery and final pricing.</p>':'';
     const custom=p.booking&&!cardOptions?'<label class="sh-shop-notes">Your requirements (optional)<textarea id="shop-service-notes" rows="3" maxlength="650" placeholder="Tell us what you need..."></textarea></label>':'';
     let buttons=p.digital?'<button class="sh-shop-primary" data-shop-action="'+(cart.includes(p.id)?'cart':'add')+'" data-id="'+escape(p.id)+'">'+escape(actionFor(p))+'</button>':p.portal?'<a class="sh-shop-primary" href="https://portal.steadyhandsop.com/#'+escape(p.portal)+'">Choose plan in client portal</a>':'<button class="sh-shop-primary" data-shop-action="consult" data-id="'+escape(p.id)+'">'+(cardOptions?'Request print quote':'Request a consultation')+'</button>';
-    if(p.art==='website')buttons+='<a class="sh-shop-secondary" href="https://portal.steadyhandsop.com/#website">Get started in client portal</a>';
+    if(p.art==='website')buttons+='<a class="sh-shop-secondary" href="make-site.html">Make Your Site</a>';
     const content='<div class="sh-shop-detail">'+preview(p)+'<div><span class="sh-shop-card-tag">'+escape(p.type)+'</span><p>'+escape(p.description)+'</p><div class="sh-shop-price"><strong>'+escape(labelPrice(p))+'</strong><small>'+escape(priceNote(p))+'</small></div>'+(p.digital?'<p class="sh-shop-muted">Reusable digital product. Sign in to purchase, edit supported fields, and access your templates.</p>':'')+(p.includes?.length?'<h3>Included templates</h3><ul>'+p.includes.map(id=>'<li>'+escape(lookup(id)?.name||id)+'</li>').join('')+'</ul>':'')+opts+custom+'<div class="sh-shop-detail-actions">'+buttons+'</div></div></div>';
     openDialog(p.name,content);
   }
@@ -113,7 +128,7 @@
   function add(p) {
     if(!p?.digital)return;
     if(cart.includes(p.id)){showCart();return}
-    if(cart.some(id=>included(lookup(id)).some(i=>included(p).includes(i)))){toast('This selection overlaps with a template or bundle already in your cart. Remove the overlapping selection first.');return}
+    if(cart.some(id=>included(lookup(id)).some(i=>included(p).includes(i)))){closeDialog();toast('This selection overlaps with a template or bundle already in your cart. Remove the overlapping selection first.');return}
     cart.push(p.id);write(cartKey,cart);render();closeDialog();toast(p.name+' added to your cart.');
   }
   function showCart() {
@@ -138,6 +153,11 @@
     closeDialog();window.dispatchEvent(new Event('steady-services-changed'));
     window.dispatchEvent(new CustomEvent('steady-open-review',{detail:{notes}}));
   }
+  document.querySelector('.sh-basket')?.addEventListener('click',e=>{
+    if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();
+    showCart();
+  });
   root.addEventListener('click',e=>{
     const el=e.target.closest('[data-shop-action]');if(!el)return;
     const a=el.dataset.shopAction,p=lookup(el.dataset.id);
@@ -154,7 +174,29 @@
     else if(a==='reset'){activeCategory='All';savedOnly=false;for(const id of ['shop-search','shop-type','shop-audience','shop-price'])$('#'+id).value='';$('#shop-sort').value='recommended';render()}
   });
   root.addEventListener('change',e=>{if(e.target.closest('.sh-shop-filters'))render();if(e.target.matches('#shop-card-quantity,#shop-card-finish'))updateEstimate()});
-  $('#shop-search').addEventListener('input',render);
+  $('#shop-search')?.addEventListener('input',render);
   dlg.addEventListener('click',e=>{if(e.target===dlg)closeDialog()});
-  render();
+  if(!featured){
+    if(categories.includes(params.get('category')))activeCategory=params.get('category');
+    const audience=params.get('audience');
+    if(audience&&[...$('#shop-audience').options].some(o=>o.value===audience))$('#shop-audience').value=audience;
+    const service=params.get('service');
+    if(service)$('#shop-search').value=service;
+    render();
+    if(service){
+      const p=catalog.find(x=>x.name.toLowerCase()===service.toLowerCase());
+      if(p)showDetails(p);
+    }
+    if(location.hash==='#cart'){
+      history.replaceState(null,'',location.pathname+location.search);
+      showCart();
+    }
+  }else render();
+  const sync=()=>{
+    cart=read(cartKey).filter(id=>lookup(id)?.digital);
+    saved=read(savedKey).filter(id=>lookup(id));
+    render();
+  };
+  window.addEventListener('pageshow',e=>{if(e.persisted){closeDialog();sync()}});
+  window.addEventListener('storage',e=>{if([cartKey,savedKey].includes(e.key))sync()});
 })();

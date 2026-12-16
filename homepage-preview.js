@@ -1,5 +1,9 @@
 'use strict';
 (() => {
+  if(location.hash==='#products-services'||location.hash==='#cart'){
+    location.replace('products-services.html'+location.search+(location.hash==='#cart'?'#cart':''));
+    return;
+  }
   const form = document.querySelector('#home-preview-code-form');
   if (!form) return;
   const input = document.querySelector('#home-preview-code');

@@ -1,0 +1,74 @@
+/* Public navigation is page-based. In-page scrolling never changes the active link. */
+(() => {
+  const header = document.querySelector('#sh-mast'), footer = document.querySelector('#sh-foot');
+  if (!header || !footer) return;
+  const file = location.pathname.split('/').pop() || 'index.html';
+  const portal = 'https://portal.steadyhandsop.com/';
+  const logo = '<a class="sh-id" href="index.html" aria-label="Steady Hands home"><img src="images/logo.png" alt=""><img src="images/wordmark-white.png" alt="Steady Hands Operations"></a>';
+  const groups = [
+    ['Websites', [['make-site.html','Make Your Site'],['website-preview.html','Website Previews'],['pricing.html','Website Pricing'],['references.html','Client References']]],
+    ['Resources', [['resources.html','Business Resources'],['business-license-steps.html','Business License Steps'],['resources.html#jurisdiction','Jurisdiction Lookup'],['resources.html#checklist','Application Checklist'],['faq.html','Frequently Asked Questions']]],
+    ['About', [['about.html','About Steady Hands'],['contact.html','Contact Us'],['#consultation','Book a Consultation']]]
+  ];
+  const link = ([url,label]) => url === '#consultation'
+    ? '<button type="button" data-open-review>'+label+'</button>'
+    : '<a href="'+url+'"'+(file===url?' aria-current="page"':'')+'>'+label+'</a>';
+  const menu = groups.map(([name,items],i)=>`<div class="sh-group"><button type="button" aria-expanded="false" aria-controls="sh-links-${i}" class="sh-disclose ${items.some(([url])=>file===url)?'sh-here':''}">${name}<i class="bi bi-chevron-down" aria-hidden="true"></i></button><div class="sh-links" id="sh-links-${i}" hidden>${items.map(link).join('')}</div></div>`).join('');
+  header.insertAdjacentHTML('afterbegin',`<div class="sh-bar">${logo}
+    <div class="sh-nav" role="navigation" aria-label="Main navigation" id="sh-nav">
+      ${link(['index.html','Home'])}${link(['products-services.html','Products &amp; Services'])}${menu}
+      <a class="sh-mobile-portal" href="${portal}">Client Portal</a>
+    </div>
+    <div class="sh-tools"><a class="sh-basket" aria-label="Shopping cart" href="products-services.html#cart"><i class="bi bi-cart3" aria-hidden="true"></i><span hidden></span></a>
+      <a href="${portal}" class="sh-client">Client Portal</a>
+      <button class="sh-hamb" aria-label="Open navigation" aria-expanded="false" aria-controls="sh-nav"><i class="bi bi-list" aria-hidden="true"></i></button>
+    </div></div>`);
+  const tools=header.querySelector('.sh-tools');
+  tools.prepend(header.querySelector('.language-picker'));
+  footer.insertAdjacentHTML('afterbegin',`<div class="sh-footgrid"><div>${logo}<a href="tel:+17023726399">(702) 372-6399</a><a href="mailto:support@steadyhandsop.com">support@steadyhandsop.com</a></div>
+   <div><strong>Products &amp; Services</strong>${link(['products-services.html','All products &amp; services'])}${['Business Setup','Digital Templates','Marketing & Print','Bundles & Packages'].map(c=>link(['products-services.html?category='+encodeURIComponent(c),c])).join('')}</div>
+   <div><strong>Websites</strong>${groups[0][1].map(link).join('')}</div>
+   <div><strong>Company</strong>${groups[2][1].map(link).join('')}</div>
+   <div><strong>Support</strong>${link([portal,'Client Portal'])}${link(['faq.html','FAQ'])}${link(['resources.html','Business Resources'])}${link([portal+'#support','Help &amp; Support'])}</div></div>`);
+  const nav=header.querySelector('.sh-nav'),toggle=header.querySelector('.sh-hamb');
+  function collapse(){
+    header.querySelectorAll('.sh-disclose').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true});
+  }
+  function mobile(open){
+    nav.classList.toggle('sh-open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+    toggle.firstElementChild.className=open?'bi bi-x-lg':'bi bi-list';
+    collapse();
+  }
+  toggle.onclick=()=>mobile(!nav.classList.contains('sh-open'));
+  nav.addEventListener('click',e=>{
+    const b=e.target.closest('.sh-disclose');
+    if(!b){if(e.target.closest('a,button'))mobile(false);return}
+    const opening=b.nextElementSibling.hidden;collapse();
+    if(opening){b.nextElementSibling.hidden=false;b.setAttribute('aria-expanded','true')}
+  });
+  document.addEventListener('click',e=>{if(!header.contains(e.target)||e.target.closest('.language-picker'))mobile(false)});
+  header.addEventListener('focusout',e=>{if(e.relatedTarget&&!header.contains(e.relatedTarget))mobile(false)});
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    const active=header.querySelector('.sh-disclose[aria-expanded="true"]');
+    if(active){collapse();active.focus()}else if(nav.classList.contains('sh-open')){mobile(false);toggle.focus()}
+  });
+  matchMedia('(max-width: 1120px)').addEventListener('change',()=>mobile(false));
+  const basket=header.querySelector('.sh-basket'),count=basket.querySelector('span');
+  function update(){
+    let n=0;try{const arr=JSON.parse(localStorage.getItem('steadyhands.storefront.pending-resources.v1'));if(Array.isArray(arr))n=arr.length}catch{}
+    count.textContent=n;count.hidden=!n;basket.setAttribute('aria-label','Shopping cart, '+n+(n===1?' item':' items'));
+  }
+  basket.addEventListener('click',()=>mobile(false));
+  for(const type of ['pageshow','storage','sh-cart-change'])window.addEventListener(type,update);
+  update();
+})();
+for(const clip of document.querySelectorAll('.sh-work .ref-iframe-clip')){
+ const frame=clip.querySelector('iframe');
+ new ResizeObserver(()=>{
+   const scale=clip.clientWidth/1200;
+   if(scale>0){frame.style.transform='scale('+scale+')';frame.style.height=Math.ceil(clip.clientHeight/scale)+'px'}
+ }).observe(clip);
+}
