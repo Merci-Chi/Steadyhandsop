@@ -1,8 +1,23 @@
 (() => {
   'use strict';
-  const menus = [...document.querySelectorAll('#services-menu, #mobile-services-menu, #resources-menu, #mobile-resources-menu')];
-  if (!menus.length) return;
-  for (const menu of menus) {
+  // Shared navigation: the unified catalog replaces the old industry chooser.
+  // Keep old landing-page URLs available for existing bookmarks and search results.
+  for (const [id, cls] of [['services-menu','nav-link'],['mobile-services-menu','mobile-nav-link']]) {
+    const panel = document.getElementById(id);
+    if (!panel) continue;
+    const wrapper = panel.closest('.nav-dropdown,.mobile-nav-dropdown');
+    if (!wrapper) continue;
+    const link = document.createElement('a');
+    link.className = cls;
+    link.href = 'index.html#products-services';
+    link.textContent = 'Products & Services';
+    wrapper.replaceWith(link);
+  }
+  for (const id of ['industries-menu','mobile-industries-menu']) {
+    document.getElementById(id)?.closest('.nav-dropdown,.mobile-nav-dropdown')?.remove();
+  }
+  // Retain nested resource disclosures.
+  for (const menu of document.querySelectorAll('#resources-menu,#mobile-resources-menu')) {
     const toggles = [...menu.querySelectorAll('.services-group-trigger')];
     const closeAll = () => toggles.forEach(toggle => {
       toggle.setAttribute('aria-expanded', 'false');
@@ -15,16 +30,13 @@
       closeAll();
       if (opening) {
         toggle.setAttribute('aria-expanded', 'true');
-        document.getElementById(toggle.getAttribute('aria-controls')).hidden = false;
+        const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+        if (panel) panel.hidden = false;
       }
     }));
-    // Whenever the entire services menu closes, reset nested disclosure state.
-    const rootId = menu.id;
-    const outer = document.querySelector(`[aria-controls="${rootId}"]`);
-    if (outer) {
-      new MutationObserver(() => {
-        if (outer.getAttribute('aria-expanded') !== 'true') closeAll();
-      }).observe(outer, {attributes:true, attributeFilter:['aria-expanded']});
-    }
+    const outer = document.querySelector('[aria-controls="'+menu.id+'"]');
+    if (outer) new MutationObserver(() => {
+      if (outer.getAttribute('aria-expanded') !== 'true') closeAll();
+    }).observe(outer, {attributes:true,attributeFilter:['aria-expanded']});
   }
 })();
