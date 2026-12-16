@@ -407,7 +407,8 @@
   root.querySelectorAll('[data-sb-close]').forEach(el=>el.addEventListener('click',close));
   document.addEventListener('keydown',e=>{if(root.hidden)return;if(e.key==='Escape'){e.preventDefault();close()}});
   document.querySelectorAll('[data-open-review]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();open()}));
-  window.addEventListener('steady-open-review',open);
+  window.addEventListener('steady-open-review', event => { if (typeof event.detail?.notes === 'string') data.notes = event.detail.notes.slice(0,1000); open(); });
   function syncCount(){const n=read().length;document.querySelectorAll('[data-service-count]').forEach(el=>el.textContent=n);document.querySelectorAll('.selection-dock').forEach(el=>el.classList.toggle('has-items',n>0));}
   window.addEventListener('steady-services-changed',syncCount);window.addEventListener('storage',syncCount);syncCount();
 })();
+
