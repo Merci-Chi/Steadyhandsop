@@ -38,13 +38,13 @@
     },
     resources: {
       eyebrow: 'RESOURCE CENTER', title: 'Business resources',
-      description: 'Explore the three paths in the hero to find a starting point suited to your organization.',
+      description: 'Browse all products and services, then filter by your business needs.',
       list: ['New business foundations', 'Existing business growth', 'Non-profit operations']
     },
     faq: {
       eyebrow: 'COMMON QUESTIONS', title: 'Where do I start?',
-      description: 'Select the card that best describes your organization. The page will show a focused overview of how an operations agency may help.',
-      list: ['New Business — for organizations just getting started', 'Existing Business — for established companies', 'Non-Profit — for mission-led organizations']
+      description: 'Browse Products & Services to compare offerings, view prices, and request a consultation or purchase digital templates.',
+      list: ['Use search and category filters to find what you need', 'Purchase digital templates through your client portal', 'Request a quote for customized products and professional services']
     },
     about: {
       eyebrow: 'ABOUT STEADY HANDS', title: 'Business operations, with room to grow.',
@@ -100,33 +100,8 @@
     showDialog();
   }
   function showBooking() {
-    eyebrow.textContent = 'LET’S CONNECT';
-    title.textContent = 'Book a Consultation';
-    description.textContent = 'Share a little about your organization. This design preview does not send or store form submissions; connect your own booking service to enable live scheduling.';
-    content.replaceChildren();
-    footer.replaceChildren();
-    const form = document.createElement('form');
-    form.id = 'consultation-form';
-    form.innerHTML = `
-      <label>Your name <input name="name" required autocomplete="name" placeholder="Full name"></label>
-      <label>Email address <input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
-      <label>Organization type <select name="type"><option>New Business</option><option>Existing Business</option><option>Non-Profit</option></select></label>
-      <label>What are you looking for? <textarea name="message" placeholder="Tell us what you are working on..."></textarea></label>
-      <button type="submit" class="primary-btn">Review My Request <i class="bi bi-arrow-right action-arrow-icon" aria-hidden="true"></i></button>
-      <p class="small-note">Demo interaction only — no details are transmitted.</p>`;
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const values = new FormData(form);
-      const note = document.createElement('p');
-      note.className = 'form-note';
-      note.textContent = `Request prepared for ${values.get('name')} (${values.get('type')}). Connect a booking provider or form endpoint to receive requests.`;
-      const existing = form.querySelector('.form-note');
-      if (existing) existing.remove();
-      form.appendChild(note);
-    });
-    content.appendChild(form);
-    if (overlay.hidden) showDialog();
-    else dialog.focus();
+    if (!overlay.hidden) closeDialog();
+    window.dispatchEvent(new Event('steady-open-review'));
   }
 
   document.querySelectorAll('[data-get-started], [data-get-started-mobile]').forEach(button => button.addEventListener('click', () => { closeMobileMenu(); window.dispatchEvent(new Event('steady-open-review')); }));
@@ -214,3 +189,4 @@
   });
   window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMobileMenu(); });
 })();
+
