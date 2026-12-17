@@ -221,3 +221,53 @@ body{margin:0;overflow-x:clip}
 
 /* Filled icon for the consultation modal. */
 .sb-logo>.fa-solid{font-size:24px;line-height:1}
+
+/* Refined, larger typography without changing the logo or icon family. */
+@media(min-width:1101px){
+ :root{--header-h:102px}
+ .sh-bar{width:min(96%,1680px);gap:clamp(12px,1.35vw,23px)}
+ .sh-brand-name{font-size:clamp(49px,4.22vw,70px)}
+ .sh-brand img{width:clamp(47px,4.45vw,68px)}
+ .sh-nav{gap:clamp(7px,.88vw,15px)}
+ .sh-nav>a,.sh-nav .sh-disclose,.sh-tools>a{font-size:clamp(16px,1.24vw,18px);font-weight:700}
+ .sh-nav .sh-disclose i{font-size:12px}
+ .sh-tools .sh-client{padding:15px 23px}
+ .sh-client i{font-size:25px}
+ .sh-tools .sh-basket{font-size:27px}
+ .sh-tools .language-toggle{width:47px;min-width:47px;height:47px;min-height:47px}
+ .sh-tools .language-toggle svg{width:23px;height:23px}
+}
+@media(min-width:1101px) and (max-width:1320px){
+ .sh-bar{gap:11px}
+ .sh-brand-name{font-size:clamp(47px,4.05vw,54px)}
+ .sh-nav{gap:5px}
+ .sh-nav>a,.sh-nav .sh-disclose{padding-inline:4px}
+ .sh-tools{gap:10px}
+ .sh-tools .sh-client{padding:14px 15px;gap:8px}
+}
+.sh-links a,.sh-links button{font-size:16px;font-weight:700}
+.sh-home .hero .sh-welcome h1{font:400 clamp(44px,5.12vw,85px)/1.02 Aladin,Georgia,serif;letter-spacing:-.01em;text-shadow:none;-webkit-text-stroke:0;color:#102b59}
+.sh-welcome .hero-copy p{font-size:clamp(17px,1.38vw,23px);font-weight:600;max-width:540px;line-height:1.48}
+.sh-welcome .choice-card.choice-css .choice-label{font-size:clamp(19px,2.28vw,38px);font-weight:700}
+@media(max-width:1100px){
+ .sh-nav>a,.sh-nav .sh-disclose{font-size:18px;font-weight:700}
+ .sh-tools .sh-client{font-size:17px;font-weight:700}
+}
+@media(max-width:820px){
+ .sh-home .hero .sh-welcome h1{font-size:clamp(40px,9.45vw,59px)}
+ .sh-welcome .hero-copy p{font-size:17px;max-width:94%}
+ .sh-welcome .choice-card.choice-css .choice-label{font-size:clamp(17px,4.6vw,25px)}
+}
+@media(max-width:690px){
+ .sh-tools{gap:10px}
+ .sh-brand-name{font-size:clamp(27px,8.3vw,44px)}
+ .sh-tools .sh-basket{font-size:22px}
+ .sh-tools .sh-hamb{font-size:25px}
+}
+@media(max-width:365px){
+ .sh-brand-name{font-size:clamp(25px,7.8vw,29px)}
+ .sh-brand img{width:35px}
+ .sh-tools{gap:8px}
+ .sh-home .hero .sh-welcome h1{font-size:clamp(34px,10.3vw,40px)}
+ .sh-welcome .choice-card.choice-css .choice-label{font-size:clamp(15px,4.7vw,17px)}
+}
