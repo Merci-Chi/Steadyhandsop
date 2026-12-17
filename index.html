@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="shared-hero-image.css">
 <link rel="stylesheet" href="homepage-preview.css">
 <link rel="stylesheet" href="storefront.css">
-<link rel="stylesheet" href="public-shell.css?v=2">
-<script defer src="public-shell.js?v=2"></script>
+<link rel="stylesheet" href="public-shell.css?v=3">
+<script defer src="public-shell.js?v=3"></script>
 <script defer src="translate.js"></script>
 <script defer src="services-data.js"></script>
 <script defer src="booking-config.js"></script>
@@ -56,15 +56,16 @@
 </div>
 <div class="sh-welcome"><div class="hero-copy"><h1 id="hero-heading">We run the site.<br>You run the show.</h1><div aria-hidden="true" class="title-underline"></div>
 <p>Website design, business support, and reusable templates for small businesses.</p></div>
-<div class="choices" id="options"><a class="choice-card choice-link choice-css choice-new" href="make-site.html"><div class="choice-surface"><span aria-hidden="true" class="choice-icon"><i class="bi bi-laptop"></i></span><span class="choice-label">Make Your Website</span></div><span aria-hidden="true" class="choice-arrow"><i class="bi bi-arrow-right"></i></span></a>
-<a class="choice-card choice-link choice-css choice-existing" href="products-services.html"><div class="choice-surface"><span aria-hidden="true" class="choice-icon"><i class="bi bi-bag"></i></span><span class="choice-label">Products &amp; Services</span></div><span aria-hidden="true" class="choice-arrow"><i class="bi bi-arrow-right"></i></span></a>
-<a class="choice-card choice-link choice-css choice-nonprofit" href="website-preview.html"><div class="choice-surface"><span aria-hidden="true" class="choice-icon"><i class="bi bi-window-stack"></i></span><span class="choice-label">Preview Your Website</span></div><span aria-hidden="true" class="choice-arrow"><i class="bi bi-arrow-right"></i></span></a>
+<div class="choices" id="options"><a class="choice-card choice-link choice-css choice-new" href="make-site.html"><div class="choice-surface"><span aria-hidden="true" class="choice-icon"><i class="bi bi-display"></i></span><span class="choice-label">Make Your Website</span></div><span aria-hidden="true" class="choice-arrow"><i class="bi bi-arrow-right"></i></span></a>
+<a class="choice-card choice-link choice-css choice-existing" href="products-services.html"><div class="choice-surface"><span aria-hidden="true" class="choice-icon"><i class="bi bi-basket"></i></span><span class="choice-label">Products &amp; Services</span></div><span aria-hidden="true" class="choice-arrow"><i class="bi bi-arrow-right"></i></span></a>
+<a class="choice-card choice-link choice-css choice-nonprofit" href="website-preview.html"><div class="choice-surface"><span aria-hidden="true" class="choice-icon"><i class="bi bi-window"></i></span><span class="choice-label">Preview Your Website</span></div><span aria-hidden="true" class="choice-arrow"><i class="bi bi-arrow-right"></i></span></a>
 </div><a class="sh-rate" href="pricing.html">Websites from $100 · Hosting from $20/month</a></div></section>
+<section class="sh-client-feedback" aria-label="Client feedback"><div class="sh-feedback-inner"><span class="sh-feedback-label">Client<br> feedback</span><blockquote>“Kiara has been very helpful and extremely knowledgeable as to what she’s doing. This has been a fantastic and fun experience!!!”</blockquote></div></section>
 <section class="sh-section "><div class="sh-inner"><div class="sh-title"><h2>What we offer</h2><a href="products-services.html">All products &amp; services</a></div><div id="sh-categories"></div></div></section>
 <section class="sh-preview-entry" id="website-preview" aria-labelledby="sh-preview-heading">
   <div class="sh-preview-entry__inner">
     <div class="sh-preview-entry__intro">
-      <span class="sh-preview-entry__eyebrow"><i class="bi bi-window-stack" aria-hidden="true"></i> CLIENT WEBSITE PREVIEWS</span>
+      <span class="sh-preview-entry__eyebrow"><i class="bi bi-window" aria-hidden="true"></i> CLIENT WEBSITE PREVIEWS</span>
       <h2 id="sh-preview-heading">Preview Your Website</h2>
       <p>Already working with Steady Hands? Enter your preview code or choose a custom website made especially for you.</p>
     </div>
@@ -76,7 +77,7 @@
         <p id="home-preview-code-message" class="sh-preview-entry__message" role="status"></p>
       </form>
       <form id="custom-preview-form" class="sh-preview-entry__option">
-        <h3><i class="bi bi-stars" aria-hidden="true"></i> Especially made for you</h3>
+        <h3><i class="bi bi-magic" aria-hidden="true"></i> Especially made for you</h3>
         <label for="custom-preview-site">Choose your business</label>
         <div class="sh-preview-entry__field"><select id="custom-preview-site" name="site" required><option value="">Choose your site</option></select><button type="submit" disabled>Open Preview <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
         <p id="custom-preview-message" class="sh-preview-entry__message" role="status"></p>
@@ -86,17 +87,30 @@
   </div>
 </section><section class="sh-section "><div class="sh-inner"><div class="sh-title"><h2>Featured products</h2><a href="products-services.html">Browse all</a></div><div class="sh-shop sh-feature"><div class="sh-shop-grid" id="shop-grid"></div><dialog class="sh-shop-dialog" id="shop-dialog" aria-labelledby="shop-dialog-title"><div class="sh-shop-dialog-head"><h2 id="shop-dialog-title"></h2><button data-shop-action="close" type="button" aria-label="Close dialog"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div><div id="shop-dialog-content"></div></dialog>
   <div class="sh-shop-toast" id="shop-toast" role="status" aria-live="polite" hidden></div></div></div></section>
-<section class="sh-section "><div class="sh-inner"><div class="sh-title"><h2>How it works</h2></div><div class="sh-trio"><article><i class="bi bi-chat-left-text" aria-hidden="true"></i><h3>Tell us what you need</h3><p>Choose a product, describe your website, or request a consultation.</p></article><article><i class="bi bi-pencil-square" aria-hidden="true"></i><h3>Review your design</h3><p>For custom work, review the details with us and request adjustments before launch.</p></article><article><i class="bi bi-window-sidebar" aria-hidden="true"></i><h3>Manage your account</h3><p>Find your templates, check billing, and send service requests in the client portal.</p></article></div></div></section>
-<section class="sh-section "><div class="sh-inner"><div class="sh-title"><h2>Our work</h2><a href="references.html">All client references</a></div><div class="sh-work"><article class="ref-card">
-<div class="ref-info"><span aria-hidden="true" class="ref-icon"><i class="bi bi-scissors"></i></span><h3>Studio 47 Hair Salon</h3><p class="ref-category">Beauty &amp; Hair Salon</p><a class="ref-visit" href="https://studio47hairsalon.com" rel="noopener noreferrer" target="_blank">Visit Website <i aria-hidden="true" class="bi bi-arrow-right"></i></a></div>
-<div class="ref-preview-shell"><div aria-hidden="true" class="ref-window-top"><span class="ref-dots"><b></b><b></b><b></b></span><span class="ref-address">studio47hairsalon.com</span></div><div class="ref-iframe-clip"><div class="sh-preview-blocked" aria-label="Live preview requires optional cookies">Enable optional cookies in Cookie Settings to view the live website preview. Use Visit Website to open it directly.</div><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" data-sh-preview-src="https://studio47hairsalon.com" tabindex="-1" title="Live website preview: Studio 47 Hair Salon"></iframe></div><a aria-label="Open Studio 47 Hair Salon website" class="ref-preview-link" href="https://studio47hairsalon.com" rel="noopener noreferrer" target="_blank"><i class="bi bi-box-arrow-up-right"></i></a></div>
-</article><article class="ref-card">
-<div class="ref-info"><span aria-hidden="true" class="ref-icon"><i class="bi bi-stars"></i></span><h3>Sheyla’s Pro Cleaning</h3><p class="ref-category">Residential &amp; Commercial Cleaning</p><a class="ref-visit" href="https://sheylasprocleaning.com" rel="noopener noreferrer" target="_blank">Visit Website <i aria-hidden="true" class="bi bi-arrow-right"></i></a></div>
-<div class="ref-preview-shell"><div aria-hidden="true" class="ref-window-top"><span class="ref-dots"><b></b><b></b><b></b></span><span class="ref-address">sheylasprocleaning.com</span></div><div class="ref-iframe-clip"><div class="sh-preview-blocked" aria-label="Live preview requires optional cookies">Enable optional cookies in Cookie Settings to view the live website preview. Use Visit Website to open it directly.</div><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" data-sh-preview-src="https://sheylasprocleaning.com" tabindex="-1" title="Live website preview: Sheyla’s Pro Cleaning"></iframe></div><a aria-label="Open Sheyla’s Pro Cleaning website" class="ref-preview-link" href="https://sheylasprocleaning.com" rel="noopener noreferrer" target="_blank"><i class="bi bi-box-arrow-up-right"></i></a></div>
-</article><article class="ref-card">
-<div class="ref-info"><span aria-hidden="true" class="ref-icon"><i class="bi bi-flower1"></i></span><h3>DF Landscape</h3><p class="ref-category">Landscaping Services</p><a class="ref-visit" href="https://dflandscape.com" rel="noopener noreferrer" target="_blank">Visit Website <i aria-hidden="true" class="bi bi-arrow-right"></i></a></div>
-<div class="ref-preview-shell"><div aria-hidden="true" class="ref-window-top"><span class="ref-dots"><b></b><b></b><b></b></span><span class="ref-address">dflandscape.com</span></div><div class="ref-iframe-clip"><div class="sh-preview-blocked" aria-label="Live preview requires optional cookies">Enable optional cookies in Cookie Settings to view the live website preview. Use Visit Website to open it directly.</div><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" data-sh-preview-src="https://dflandscape.com" tabindex="-1" title="Live website preview: DF Landscape"></iframe></div><a aria-label="Open DF Landscape website" class="ref-preview-link" href="https://dflandscape.com" rel="noopener noreferrer" target="_blank"><i class="bi bi-box-arrow-up-right"></i></a></div>
-</article></div></div></section>
+<section class="sh-section "><div class="sh-inner"><div class="sh-title"><h2>How it works</h2></div><div class="sh-trio"><article><i class="bi bi-chat-dots" aria-hidden="true"></i><h3>Tell us what you need</h3><p>Choose a product, describe your website, or request a consultation.</p></article><article><i class="bi bi-palette" aria-hidden="true"></i><h3>Review your design</h3><p>For custom work, review the details with us and request adjustments before launch.</p></article><article><i class="bi bi-grid-1x2" aria-hidden="true"></i><h3>Manage your account</h3><p>Find your templates, check billing, and send service requests in the client portal.</p></article></div></div></section>
+<section class="sh-section sh-pale sh-portfolio" aria-labelledby="sh-work-title"><div class="sh-inner"><div class="sh-title"><h2 id="sh-work-title">Our work</h2><a class="sh-all-projects" href="references.html">All client references <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+<div class="sh-featured-showcase"><article class="sh-project sh-project--feature">
+  <a class="sh-project-screen" href="https://iphonedoctorvegas.com" target="_blank" rel="noopener noreferrer" aria-label="Open iPhone Doctor Vegas website in a new tab">
+    <div class="sh-project-browser"><span class="sh-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sh-project-domain">iphonedoctorvegas.com</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></div>
+    <img src="images/client-references/iphone.webp" alt="iPhone Doctor Vegas homepage preview" width="1279" height="720" loading="lazy" decoding="async">
+  </a>
+  <div class="sh-project-info"><h3>iPhone Doctor Vegas</h3><p>Phone &amp; device repair</p><a class="sh-project-visit" href="https://iphonedoctorvegas.com" target="_blank" rel="noopener noreferrer" aria-label="Visit iPhone Doctor Vegas website">Visit Website <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+</article>
+<div class="sh-project-companions"><article class="sh-project">
+  <a class="sh-project-screen" href="https://magicmobilecarwash.com" target="_blank" rel="noopener noreferrer" aria-label="Open Magic Mobile Detailing website in a new tab">
+    <div class="sh-project-browser"><span class="sh-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sh-project-domain">magicmobilecarwash.com</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></div>
+    <img src="images/client-references/magic.webp" alt="Magic Mobile Detailing homepage preview" width="1279" height="720" loading="lazy" decoding="async">
+  </a>
+  <div class="sh-project-info"><h3>Magic Mobile Detailing</h3><p>Mobile car wash &amp; detailing</p><a class="sh-project-visit" href="https://magicmobilecarwash.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Magic Mobile Detailing website">Visit Website <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+</article>
+<article class="sh-project">
+  <a class="sh-project-screen" href="https://dflandscape.com" target="_blank" rel="noopener noreferrer" aria-label="Open DF Landscape website in a new tab">
+    <div class="sh-project-browser"><span class="sh-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sh-project-domain">dflandscape.com</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></div>
+    <img src="images/client-references/df.webp" alt="DF Landscape homepage preview" width="1279" height="720" loading="lazy" decoding="async">
+  </a>
+  <div class="sh-project-info"><h3>DF Landscape</h3><p>Landscaping services</p><a class="sh-project-visit" href="https://dflandscape.com" target="_blank" rel="noopener noreferrer" aria-label="Visit DF Landscape website">Visit Website <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+</article></div></div>
+</div></section>
 <section class="sh-section sh-pale"><div class="sh-inner"><div class="sh-title"><h2>Website pricing</h2><a href="pricing.html">Compare plans</a></div><div class="sh-plans">
 <article><h3>Website development</h3><strong>$100 <small>one time</small></strong><p>We design your website, adapt it for mobile, and prepare it for launch. Choose a hosting plan separately.</p><a class="sh-btn" href="make-site.html">Make Your Site</a></article>
 <article><h3>Standard hosting</h3><strong>$20 <small>per month</small></strong><p>For a business website that introduces your services and helps customers contact you.</p><ul><li>Managed hosting</li><li>Maintenance and support</li></ul><a class="sh-btn" href="make-site.html?plan=standard">Start with Standard</a></article>

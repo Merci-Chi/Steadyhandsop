@@ -66,10 +66,3 @@
   for(const type of ['pageshow','storage','sh-cart-change'])window.addEventListener(type,update);
   update();
 })();
-for(const clip of document.querySelectorAll('.sh-work .ref-iframe-clip')){
- const frame=clip.querySelector('iframe');
- new ResizeObserver(()=>{
-   const scale=clip.clientWidth/1200;
-   if(scale>0){frame.style.transform='scale('+scale+')';frame.style.height=Math.ceil(clip.clientHeight/scale)+'px'}
- }).observe(clip);
-}
