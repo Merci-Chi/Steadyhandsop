@@ -5,7 +5,7 @@ body{margin:0;overflow-x:clip}
 #sh-mast,#sh-foot,.sh-section,.sh-intro,.sh-band{font-family:Manrope,Arial,sans-serif;line-height:1.5}
 #sh-mast [hidden],#sh-foot [hidden]{display:none!important}
 /* Shared storefront header, with the original Aladin brand and blue-to-ice glass gradient. */
-#sh-mast{position:sticky;top:var(--translate-header-offset,0px);z-index:210;color:#071443;background:linear-gradient(105deg,#0a2250 0%,#204a83 24%,#719dcc 42%,#d0e5f8 70%,#f5fbff 100%);box-shadow:0 4px 18px #03183b25,inset 0 1px 0 #ffffff60;border-bottom:1px solid #e2f6ffa1;flex:none;font-family:Arial,Helvetica,sans-serif}
+#sh-mast{position:sticky;top:var(--translate-header-offset,0px);z-index:210;color:#071443;background:linear-gradient(105deg,#0a2250 0%,#204a83 24%,#719dcc 33%,#d0e5f8 51%,#f5fbff 100%);box-shadow:0 4px 18px #03183b25,inset 0 1px 0 #ffffff60;border-bottom:1px solid #e2f6ffa1;flex:none;font-family:Arial,Helvetica,sans-serif}
 .sh-bar{margin:auto;width:min(95%,1600px);min-height:calc(var(--header-h) - 1px);display:flex;align-items:center;gap:clamp(14px,1.7vw,28px)}
 .sh-brand,.sh-id,.sh-tools,.sh-nav,.sh-nav>*,.sh-nav .sh-disclose,.sh-tools .sh-basket{display:flex;align-items:center}
 .sh-brand{flex:none;gap:clamp(5px,.75vw,11px);white-space:nowrap;text-decoration:none;margin-right:auto;color:#fff;min-width:0}
@@ -45,6 +45,7 @@ body{margin:0;overflow-x:clip}
 .sh-legal span{margin-right:auto}
 @media(min-width:1101px) and (max-width:1320px){.sh-brand-divider,.sh-brand-subtitle{display:none}.sh-brand-name{font-size:50px}}
 @media(max-width:1100px){
+ #sh-mast{background:linear-gradient(105deg,#0a2250 0%,#204a83 24%,#719dcc 42%,#d0e5f8 70%,#f5fbff 100%)}
  :root{--header-h:76px}
  .sh-nav{color:white;display:none;position:absolute;left:0;right:0;top:100%;background:#0b2851;box-shadow:0 14px 25px #061a4233;max-height:calc(100dvh - var(--header-h) - 55px);overflow:auto;padding:12px 5% 22px}
  .sh-nav.sh-open,.sh-group,.sh-tools .sh-hamb{display:block}
