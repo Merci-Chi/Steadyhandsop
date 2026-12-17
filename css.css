@@ -178,7 +178,7 @@ button:disabled{cursor:not-allowed}
   transition:transform 520ms cubic-bezier(.22,.8,.3,1),box-shadow 520ms ease,background-color 520ms ease;
   cursor:pointer;z-index:3;
 }
-.choice-arrow .bi{
+.choice-arrow :is(.bi,.fa-solid){
   font-size:clamp(19px,1.95vw,29px);-webkit-text-stroke:1.55px currentColor;
   line-height:1;display:inline-flex;align-items:center;justify-content:center;
   transition:transform 520ms cubic-bezier(.22,.8,.3,1);
@@ -187,7 +187,7 @@ button:disabled{cursor:not-allowed}
   transform:translate3d(0,calc(-50% - 3px),0) scale(1.065);
   box-shadow:0 7px 0 #4cbaff,0 15px 21px rgba(0,43,119,.29),0 0 12px rgba(0,189,255,.15);
 }
-.choice-arrow:is(:hover,:focus-visible) .bi{transform:translateX(2px)}
+.choice-arrow:is(:hover,:focus-visible) :is(.bi,.fa-solid){transform:translateX(2px)}
 .choice-arrow:active{transform:translate3d(0,-50%,0) scale(.98)}
 
 /* Working modal, with no simulated backend submission. */
@@ -444,7 +444,7 @@ button:disabled{cursor:not-allowed}
   .choice-card + .choice-card{margin-top:0 !important}
   .choice-card{filter:drop-shadow(0 9px 12px rgba(8,43,106,.18))}
   .choice-arrow{right:3.9%; width:42px; border-width:1.5px}
-  .choice-arrow .bi{font-size:21px}
+  .choice-arrow :is(.bi,.fa-solid){font-size:21px}
 
   .hero-illustration{
     width:min(95vw,430px);
@@ -489,7 +489,7 @@ button:disabled{cursor:not-allowed}
   }
   .choice-card{filter:drop-shadow(0 8px 10px rgba(8,43,106,.16))}
   .choice-arrow{right:4%; width:39px}
-  .choice-arrow .bi{font-size:19px}
+  .choice-arrow :is(.bi,.fa-solid){font-size:19px}
 
   .hero-illustration{
     width:min(98vw,410px);
@@ -581,7 +581,7 @@ button:disabled{cursor:not-allowed}
   .hero-copy .title-underline { margin-top:11px; width:75px; height:5px; }
   .choices { top:172px; width:94%; gap:9px; }
   .choice-arrow { width:clamp(30px,8vw,36px); right:5.4%; }
-  .choice-arrow .bi { font-size:18px; }
+  .choice-arrow :is(.bi,.fa-solid) { font-size:18px; }
   .hero-illustration { width:min(99vw,390px); bottom:-4px; }
   .photo-side { height:24%; }
   .blue-swoop { top:15%; left:43%; width:120%; }
@@ -1464,3 +1464,7 @@ button:disabled{cursor:not-allowed}
   }
   .hero .hero-copy .title-underline {margin:17px auto 0;width:min(380px,75%);max-width:75%;height:8px;}
 }
+
+/* Solid homepage glyphs keep the existing blue gradient and button size. */
+.sh-home .choice-css .choice-icon .fa-solid{font-weight:900;font-style:normal;line-height:1;}
+.sh-home .choice-arrow .fa-solid{-webkit-text-stroke:0;}

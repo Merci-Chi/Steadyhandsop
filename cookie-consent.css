@@ -29,3 +29,5 @@
 .ref-iframe-clip{position:relative}
 .sh-preview-blocked{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:15px 22px;background:linear-gradient(140deg,#e5f4ff,#b8dcfc);color:#0c3973;font-size:13px;font-weight:650;line-height:1.5;z-index:1}
 .sh-preview-blocked[hidden]{display:none!important}
+
+.sh-consent-icon.fa-solid{display:grid;place-items:center;font-size:23px;color:#083b8c;line-height:1;}

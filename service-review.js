@@ -150,7 +150,7 @@
   let sending = false, confirmation = null;
   const root = document.createElement('div'); root.id = 'book-consultation'; root.className = 'sb-overlay'; root.hidden = true;
   root.innerHTML = `<div class="sb-backdrop" data-sb-close></div><section class="sb-dialog notranslate" translate="no" role="dialog" aria-modal="true" aria-labelledby="sb-title" tabindex="-1">
-    <header class="sb-head"><div class="sb-headline"><span class="sb-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><strong>Book a Consultation</strong></div><button type="button" class="sb-close" data-sb-close aria-label="Close booking">&times;</button></header>
+    <header class="sb-head"><div class="sb-headline"><span class="sb-logo"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><strong>Book a Consultation</strong></div><button type="button" class="sb-close" data-sb-close aria-label="Close booking">&times;</button></header>
     <div class="sb-progress" aria-label="Booking progress">${steps.map((_,i)=>`<span data-sb-progress="${i}"></span>`).join('')}</div>
     <main class="sb-main"><h2 id="sb-title"></h2><p id="sb-description" class="sb-subtitle"></p><div id="sb-stage"></div><p id="sb-notice" class="sb-notice" role="status" aria-live="polite"></p></main>
     <footer class="sb-actions"><button type="button" id="sb-back" class="sb-back">Back</button><button type="button" id="sb-next" class="sb-next">Continue <span aria-hidden="true">→</span></button></footer>

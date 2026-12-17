@@ -179,7 +179,7 @@ body{margin:0;overflow-x:clip}
 .sh-browser-dots{display:flex;gap:4px;flex:none}
 .sh-browser-dots i{display:block;width:6px;height:6px;border-radius:50%;background:#a7b9ce}
 .sh-project-domain{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;flex:1;text-align:center}
-.sh-project-browser>.bi{font-size:1.1em;flex:none}
+.sh-project-browser>:is(.bi,.fa-solid){font-size:1.1em;flex:none}
 .sh-project-screen img{display:block;width:100%;height:auto;aspect-ratio:1279/720;object-fit:contain;object-position:center;background:#edf4fb}
 .sh-project-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:clamp(16px,2vw,26px);min-width:0}
 .sh-project-info h3{font-size:clamp(18px,1.5vw,23px);font-weight:800;line-height:1.25;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
@@ -218,3 +218,8 @@ body{margin:0;overflow-x:clip}
  .sh-project-browser{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.sh-project{transition:none}}
+
+/* Stronger filled icons in the shared public-site navigation and controls. */
+#sh-mast .language-toggle .fa-solid{font-size:21px;line-height:1}
+@media(max-width:690px){#sh-mast .language-toggle .fa-solid{font-size:17px}}
+.sb-logo>.fa-solid{font-size:24px;line-height:1}

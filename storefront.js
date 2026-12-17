@@ -17,7 +17,8 @@
   let saved = read(savedKey).filter(id=>lookup(id));
   let activeCategory = 'All', savedOnly = false, toastTimer;
   const dlg = $('#shop-dialog'), grid = $('#shop-grid');
-  const icon = (name) => '<i class="bi bi-'+name+'" aria-hidden="true"></i>';
+  const iconNames = {collection:'layer-group',telephone:'phone',envelope:'envelope',globe:'globe','cloud-check':'cloud-arrow-up',search:'magnifying-glass','geo-alt-fill':'location-dot','box-seam':'box',heart:'heart','heart-fill':'heart',gift:'gift',cart3:'cart-shopping','arrow-right':'arrow-right'};
+  const icon = (name) => '<i class="fa-solid fa-'+(iconNames[name]||'circle-info')+'" aria-hidden="true"></i>';
   const included = p => p?.includes?.length?p.includes:[p?.id];
   const priority = ['new-business:Website Development','hosting-standard','new-business:Premium business cards','invoice','new-business:State entity filing assistance (LLC / Corp)','starter-bundle','new-business:Custom business domain registration','html-signature'];
   const labelPrice = p => p.price_cents == null ? 'Request a quote' : (p.price_label?p.price_label+' ':'')+money(p.price_cents)+(p.type==='Subscription'?'/mo':'');
@@ -100,7 +101,7 @@
     if(sort==='az')visible.sort((a,b)=>a.name.localeCompare(b.name));
     if(sort==='low'||sort==='high')visible.sort((a,b)=>a.price_cents==null?b.price_cents==null?0:1:b.price_cents==null?-1:sort==='low'?a.price_cents-b.price_cents:b.price_cents-a.price_cents);
     if(sort==='recommended')visible.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));
-    grid.innerHTML=visible.length?visible.map(card).join(''):'<div class="sh-shop-empty"><i class="bi bi-search" aria-hidden="true"></i><h3>No matching products</h3><p>Try a different search or clear your filters.</p><button class="sh-shop-primary" data-shop-action="reset" type="button">Clear filters</button></div>';
+    grid.innerHTML=visible.length?visible.map(card).join(''):'<div class="sh-shop-empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>No matching products</h3><p>Try a different search or clear your filters.</p><button class="sh-shop-primary" data-shop-action="reset" type="button">Clear filters</button></div>';
     $('#shop-results-title').textContent=savedOnly?'Saved products':activeCategory==='All'?'All products & services':activeCategory;
     $('#shop-results-count').textContent=visible.length+' result'+(visible.length===1?'':'s');
     root.querySelectorAll('[data-shop-count]').forEach(e=>e.textContent=cart.length);
@@ -133,7 +134,7 @@
   }
   function showCart() {
     const items=cart.map(lookup).filter(Boolean);
-    openDialog('Shopping Cart',items.length?'<div class="sh-shop-cart-list">'+items.map(p=>'<div class="sh-shop-cart-row">'+preview(p)+'<div><strong>'+escape(p.name)+'</strong><small>Digital · One-time purchase</small><button type="button" data-shop-action="remove" data-id="'+escape(p.id)+'">Remove</button></div><b>'+money(p.price_cents)+'</b></div>').join('')+'</div><div class="sh-shop-estimate">Estimated subtotal <strong>'+money(items.reduce((n,p)=>n+p.price_cents,0))+'</strong></div><p class="sh-shop-muted">Continue to your client portal to merge these selections into your account cart, check availability, apply discount codes and pay securely with Square. Final pricing and tax are confirmed there.</p><button class="sh-shop-primary sh-shop-full" type="button" data-shop-action="checkout">Continue to portal checkout '+icon('arrow-right')+'</button>':'<div class="sh-shop-empty"><i class="bi bi-cart3"></i><h3>Your selection is empty</h3><p>Browse digital products or open your existing account cart in the portal.</p><a class="sh-shop-primary" href="https://portal.steadyhandsop.com/?resource_view=cart#resources">Open portal cart</a></div>');
+    openDialog('Shopping Cart',items.length?'<div class="sh-shop-cart-list">'+items.map(p=>'<div class="sh-shop-cart-row">'+preview(p)+'<div><strong>'+escape(p.name)+'</strong><small>Digital · One-time purchase</small><button type="button" data-shop-action="remove" data-id="'+escape(p.id)+'">Remove</button></div><b>'+money(p.price_cents)+'</b></div>').join('')+'</div><div class="sh-shop-estimate">Estimated subtotal <strong>'+money(items.reduce((n,p)=>n+p.price_cents,0))+'</strong></div><p class="sh-shop-muted">Continue to your client portal to merge these selections into your account cart, check availability, apply discount codes and pay securely with Square. Final pricing and tax are confirmed there.</p><button class="sh-shop-primary sh-shop-full" type="button" data-shop-action="checkout">Continue to portal checkout '+icon('arrow-right')+'</button>':'<div class="sh-shop-empty"><i class="fa-solid fa-cart-shopping"></i><h3>Your selection is empty</h3><p>Browse digital products or open your existing account cart in the portal.</p><a class="sh-shop-primary" href="https://portal.steadyhandsop.com/?resource_view=cart#resources">Open portal cart</a></div>');
   }
   function checkout(){
     if(!cart.length)return;

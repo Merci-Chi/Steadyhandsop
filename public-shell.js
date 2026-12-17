@@ -14,15 +14,15 @@
   const link = ([url,label]) => url === '#consultation'
     ? '<button type="button" data-open-review>'+label+'</button>'
     : '<a href="'+url+'"'+(file===url?' aria-current="page"':'')+'>'+label+'</a>';
-  const menu = groups.map(([name,items],i)=>`<div class="sh-group"><button type="button" aria-expanded="false" aria-controls="sh-links-${i}" class="sh-disclose ${items.some(([url])=>file===url)?'sh-here':''}">${name}<i class="bi bi-chevron-down" aria-hidden="true"></i></button><div class="sh-links" id="sh-links-${i}" hidden>${items.map(link).join('')}</div></div>`).join('');
+  const menu = groups.map(([name,items],i)=>`<div class="sh-group"><button type="button" aria-expanded="false" aria-controls="sh-links-${i}" class="sh-disclose ${items.some(([url])=>file===url)?'sh-here':''}">${name}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="sh-links" id="sh-links-${i}" hidden>${items.map(link).join('')}</div></div>`).join('');
   header.insertAdjacentHTML('afterbegin',`<div class="sh-bar">${brand}
     <div class="sh-nav" role="navigation" aria-label="Main navigation" id="sh-nav">
       ${link(['index.html','Home'])}${link(['products-services.html','Products &amp; Services'])}${menu}
       <a class="sh-mobile-portal" href="${portal}">Client Portal</a>
     </div>
-    <div class="sh-tools"><a class="sh-basket" aria-label="Shopping cart" href="products-services.html#cart"><i class="bi bi-cart3" aria-hidden="true"></i><span hidden></span></a>
-      <a href="${portal}" class="sh-client">Client Portal <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-      <button class="sh-hamb" aria-label="Open navigation" aria-expanded="false" aria-controls="sh-nav"><i class="bi bi-list" aria-hidden="true"></i></button>
+    <div class="sh-tools"><a class="sh-basket" aria-label="Shopping cart" href="products-services.html#cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span hidden></span></a>
+      <a href="${portal}" class="sh-client">Client Portal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <button class="sh-hamb" aria-label="Open navigation" aria-expanded="false" aria-controls="sh-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     </div></div>`);
   const tools=header.querySelector('.sh-tools');
   tools.prepend(header.querySelector('.language-picker'));
@@ -39,7 +39,7 @@
     nav.classList.toggle('sh-open',open);
     toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-    toggle.firstElementChild.className=open?'bi bi-x-lg':'bi bi-list';
+    toggle.firstElementChild.className=open?'fa-solid fa-xmark':'fa-solid fa-bars';
     collapse();
   }
   toggle.onclick=()=>mobile(!nav.classList.contains('sh-open'));

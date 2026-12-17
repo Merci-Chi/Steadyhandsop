@@ -249,3 +249,8 @@
 .art-signature-label{font-size:7px;font-weight:800;color:#6885a6;letter-spacing:.3px}
 .art-signature-inner{display:flex;gap:8px;align-items:center;border-top:1px solid #d5e0ef;margin-top:8px;padding-top:8px}.art-signature-inner strong{font-size:12px;display:block}.art-signature-inner small,.art-signature-inner em{display:block;font-size:7px;margin-top:2px;font-style:normal;color:#607c9f}.art-signature-links{display:flex;gap:3px;margin-top:3px}
 .sh-shop-faq{margin-top:30px}.sh-shop-faq h2{font-size:clamp(21px,2.1vw,29px);letter-spacing:-.7px;margin:0 0 14px}.sh-shop-faq details{background:#fff;border:1px solid var(--shop-border);border-radius:10px;padding:14px 16px;margin-top:9px}.sh-shop-faq summary{cursor:pointer;color:var(--shop-navy);font-weight:800;line-height:1.5}.sh-shop-faq p{margin:12px 0 0;line-height:1.6;color:var(--shop-muted);font-size:14px}
+
+/* Solid hearts still have clearly distinct saved/unsaved states. */
+.sh-shop-heart:not(.is-saved)>.fa-heart{color:#8098b6}
+.sh-shop-heart.is-saved{color:#fff;background:#1754a0;border-color:#1754a0}
+.sh-shop-heart.is-saved>.fa-heart{color:#fff}
