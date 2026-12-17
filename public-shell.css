@@ -219,7 +219,5 @@ body{margin:0;overflow-x:clip}
 }
 @media(prefers-reduced-motion:reduce){.sh-project{transition:none}}
 
-/* Stronger filled icons in the shared public-site navigation and controls. */
-#sh-mast .language-toggle .fa-solid{font-size:21px;line-height:1}
-@media(max-width:690px){#sh-mast .language-toggle .fa-solid{font-size:17px}}
+/* Filled icon for the consultation modal. */
 .sb-logo>.fa-solid{font-size:24px;line-height:1}
