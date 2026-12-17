@@ -1,25 +1,28 @@
-/* Native background clips sit above the original photograph, below its
-   existing teal gradient, illustrated palms, headline and intro copy. */
-body.vd-home .vd-hero-background .vd-hero-video {
+/* Keep the original photo, color treatment, teal overlay and palm artwork.
+   YouTube is a separate, decorative layer beneath the existing overlay. */
+body.vd-home .vd-hero-background .vd-hero-youtube {
   position: absolute;
   inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 48%;
-  filter: brightness(1.12) saturate(1.23) contrast(1.04);
+  z-index: 0;
+  overflow: hidden;
   opacity: 0;
   transition: opacity 750ms ease;
   pointer-events: none;
+  filter: brightness(1.12) saturate(1.23) contrast(1.04);
 }
-body.vd-home .vd-hero-background .vd-hero-video.is-visible { opacity: 1; }
+body.vd-home .vd-hero-background .vd-hero-youtube.is-visible { opacity: 1; }
+body.vd-home .vd-hero-youtube iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  border: 0;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
 body.vd-home .vd-hero-background::after { z-index: 1; }
-@media (max-width: 600px) {
-  body.vd-home .vd-hero-background .vd-hero-video { object-position: 62% center; }
-}
-/* A discreet accessible motion toggle; never displays native player controls.
-   It is created only when a real clip is configured, and hidden until playback. */
+/* Independent motion toggle; it never covers the text or changes the layout. */
 body.vd-home .vd-hero-motion-toggle {
   position: absolute;
   right: 10px;
@@ -42,6 +45,6 @@ body.vd-home .vd-hero-motion-toggle:focus-visible {
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  body.vd-home .vd-hero-background .vd-hero-video { display: none; transition: none; }
+  body.vd-home .vd-hero-background .vd-hero-youtube { display: none; transition: none; }
   body.vd-home .vd-hero-motion-toggle { display: none; }
 }

@@ -1,19 +1,16 @@
-# Vacation Destinations — Hero rotation
+# Vacation Destinations — YouTube hero rotation
 
-The homepage retains images/hero-waterpark.webp as the first slide, the image between every clip, and the fallback at all times. The original desktop/mobile teal gradients, palm artwork, headline, copy, and layout remain in place. No YouTube iframe or player is used.
+The homepage uses the official YouTube IFrame Player API with these four video IDs:
 
-## Activate clips
+- xea6FqO1jCg
+- pwcRR6bQZvI — Westgate Resort
+- akE5hhl-tE4 — Westgate Myrtle
+- ZvFBY1J2NGg — Villa del Palmar Cancún
 
-The four YouTube links are retained as source references in hero-rotation.js. They are not direct media files. No video files were supplied, so all four file fields are intentionally null; no missing media requests are generated.
+No MP4 files are required. The original images/hero-waterpark.webp remains the opening slide, appears between clips, and stays behind every player as a fallback. The gradient, illustrated palms, headline, copy, layout and colors remain unchanged.
 
-For each clip, obtain an authorized copy and export a 10-second scenic segment with no audio track. Prefer H.264 MP4, 1280x720 or 1920x1080, yuv420p, fast-start metadata and a reasonable file size for mobile. Avoid logos, captions, and title cards in the chosen segment. Upload under videos/hero/ and set that source's file field to the actual relative filename.
+Each player starts at 5 seconds (adjustable; scenic boundaries have not been verified), with approximately 10 seconds of playback, and a three-second photo interval. The video layer fades in after the PLAYING event and fades out before destruction. Playback is muted through the YouTube API, inline, and uses the documented controls=0 player parameter. No attempt is made to remove YouTube branding or ads. Embedded playback availability, ads and autoplay restrictions are determined by YouTube, the uploader and the visitor's browser.
 
-Suggested filenames:
-- videos/hero/clip-01.mp4 — https://youtu.be/xea6FqO1jCg
-- videos/hero/westgate-resort.mp4 — https://youtu.be/pwcRR6bQZvI
-- videos/hero/westgate-myrtle.mp4 — https://youtu.be/akE5hhl-tE4
-- videos/hero/villa-del-palmar-cancun.mp4 — https://youtu.be/ZvFBY1J2NGg
+If a video fails to load, the photo stays and the rotation skips that clip. If all fail, a play button allows a retry. On autoplay-blocked browsers, the visitor can start playback using the play button. The script respects reduced-motion and Data Saver preferences, and pauses playback outside the viewport or in hidden tabs.
 
-The image displays for five seconds between clips. Each clip plays for up to ten seconds and fades out in 750 ms. Native playback is muted and inline, without video controls. A separate discreet pause-motion button appears only after a clip plays. Failed clips are skipped; all failures leave the original image. Playback is stopped while the hero is offscreen, the tab is hidden, or reduced motion is enabled. Data Saver users keep the photo.
-
-No changes to any other site pages, shopping cart, or package content.
+To change clip intervals or start points, edit hero-rotation.js.
