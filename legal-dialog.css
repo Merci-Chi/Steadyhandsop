@@ -1,0 +1,7 @@
+.sh-legal-window{width:min(840px,92vw);border:0;border-radius:20px;padding:0;background:#fff;color:#133664;overflow:hidden}
+.sh-legal-window::backdrop{background:#031330aa;backdrop-filter:blur(4px)}
+.sh-legal-window>div{display:flex;align-items:center;justify-content:space-between;padding:10px 5%;font:600 14px system-ui}
+.sh-legal-window a{color:#075da9}
+.sh-legal-window button{border:1px solid #c9def4;background:#fff;color:#143c70;padding:8px 16px;border-radius:20px;cursor:pointer}
+.sh-legal-window iframe{display:block;width:100%;height:min(78dvh,840px);border:0}
+body:has(.sh-legal-window[open]){overflow:hidden}
