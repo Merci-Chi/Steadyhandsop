@@ -25,7 +25,7 @@
   const menu = groups.map(([name,items],i)=>`<div class="sh-group"><button type="button" aria-expanded="false" aria-controls="sh-links-${i}" class="sh-disclose ${items.some(([url])=>file===url)?'sh-here':''}">${name}<i class="bi bi-chevron-down" aria-hidden="true"></i></button><div class="sh-links" id="sh-links-${i}" hidden>${items.map(link).join('')}</div></div>`).join('');
   header.insertAdjacentHTML('afterbegin',`<div class="sh-bar">${brand}
     <div class="sh-nav" role="navigation" aria-label="Main navigation" id="sh-nav">
-      ${productsDropdown}${menu}
+      ${link(['index.html','Home'])}${productsDropdown}${menu}
       <a class="sh-mobile-portal" href="${portal}">Client Portal</a>
     </div>
     <div class="sh-tools"><a class="sh-basket" aria-label="Shopping cart" href="products-services.html#cart"><i class="bi bi-cart3" aria-hidden="true"></i><span hidden></span></a>
@@ -37,7 +37,6 @@
     const page=params.get('page')==='home'?'shop':params.get('page')||'shop';
     const category=params.get('category')||'All';
     const items=[
-      ['Home','index.html',false],
       ['Shop All','products-services.html?page=shop',page==='shop'&&category==='All'],
       ['Print & Marketing','products-services.html?page=shop&category=Marketing%20%26%20Print',page==='shop'&&category==='Marketing & Print'],
       ['Digital Products','products-services.html?page=shop&category=Digital%20Templates',page==='shop'&&category==='Digital Templates'],
