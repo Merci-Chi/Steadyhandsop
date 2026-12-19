@@ -17,20 +17,47 @@
   const menu = groups.map(([name,items],i)=>`<div class="sh-group"><button type="button" aria-expanded="false" aria-controls="sh-links-${i}" class="sh-disclose ${items.some(([url])=>file===url)?'sh-here':''}">${name}<i class="bi bi-chevron-down" aria-hidden="true"></i></button><div class="sh-links" id="sh-links-${i}" hidden>${items.map(link).join('')}</div></div>`).join('');
   header.insertAdjacentHTML('afterbegin',`<div class="sh-bar">${brand}
     <div class="sh-nav" role="navigation" aria-label="Main navigation" id="sh-nav">
-      ${link(['index.html','Home'])}${link(['products-services.html','Products &amp; Services'])}${menu}
+      ${link(['index.html','Home'])}${link(['products-services.html','Shop'])}${menu}
       <a class="sh-mobile-portal" href="${portal}">Client Portal</a>
     </div>
     <div class="sh-tools"><a class="sh-basket" aria-label="Shopping cart" href="products-services.html#cart"><i class="bi bi-cart3" aria-hidden="true"></i><span hidden></span></a>
       <a href="${portal}" class="sh-client">Client Portal <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       <button class="sh-hamb" aria-label="Open navigation" aria-expanded="false" aria-controls="sh-nav"><i class="bi bi-list" aria-hidden="true"></i></button>
     </div></div>`);
+  if(file==='products-services.html'){
+    const params=new URLSearchParams(location.search);
+    const page=params.get('page')||((params.has('category')||params.has('audience')||params.has('service')||params.has('q'))?'shop':'home');
+    const category=params.get('category')||'All';
+    const items=[
+      ['Home','products-services.html',page==='home'],
+      ['Shop All','products-services.html?page=shop',page==='shop'&&category==='All'],
+      ['Print & Marketing','products-services.html?page=shop&category=Marketing%20%26%20Print',page==='shop'&&category==='Marketing & Print'],
+      ['Digital Products','products-services.html?page=shop&category=Digital%20Templates',page==='shop'&&category==='Digital Templates'],
+      ['Websites & Hosting','products-services.html?page=shop&category=Websites%20%26%20Hosting',page==='shop'&&category==='Websites & Hosting'],
+      ['Bundles','products-services.html?page=shop&category=Bundles%20%26%20Packages',page==='shop'&&category==='Bundles & Packages'],
+      ['Custom Orders','products-services.html?page=custom',page==='custom'],
+      ['Track Order','products-services.html?page=track',page==='track']
+    ];
+    header.insertAdjacentHTML('beforeend','<nav class="sh-shop-nav" aria-label="Shop navigation"><div class="sh-shop-nav-inner">'+items.map(([label,href,active])=>'<a href="'+href+'"'+(active?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div></nav>');
+  }
+  const shopRow=header.querySelector('.sh-shop-nav-inner');
+  if(shopRow){
+    const active=shopRow.querySelector('[aria-current="page"]');
+    if(active)shopRow.scrollLeft=Math.max(0,active.offsetLeft-shopRow.offsetLeft-shopRow.clientWidth/2+active.offsetWidth/2);
+  }
   const tools=header.querySelector('.sh-tools');
   tools.prepend(header.querySelector('.language-picker'));
   footer.insertAdjacentHTML('afterbegin',`<div class="sh-footgrid"><div>${logo}<a href="tel:+17023726399">(702) 372-6399</a><a href="mailto:support@steadyhandsop.com">support@steadyhandsop.com</a></div>
-   <div><strong>Products &amp; Services</strong>${link(['products-services.html','All products &amp; services'])}${['Business Setup','Digital Templates','Marketing & Print','Bundles & Packages'].map(c=>link(['products-services.html?category='+encodeURIComponent(c),c])).join('')}</div>
+   <div><strong>Shop</strong>${link(['products-services.html?page=shop','Shop all products'])}${['Business Setup','Digital Templates','Marketing & Print','Bundles & Packages'].map(c=>link(['products-services.html?category='+encodeURIComponent(c),c])).join('')}</div>
    <div><strong>Websites</strong>${websiteLinks.concat([['references.html','Client References']]).map(link).join('')}</div>
    <div><strong>Company</strong>${groups[1][1].map(link).join('')}</div>
    <div><strong>Support</strong>${link([portal,'Client Portal'])}${link(['faq.html','FAQ'])}${link(['resources.html','Business Resources'])}${link([portal+'#support','Help &amp; Support'])}</div></div>`);
+  if(file==='products-services.html'){
+    footer.querySelector('.sh-footgrid').innerHTML=`<div>${logo}<p class="sh-shop-footer-copy">Everything your business needs to start, grow, and operate.</p><a href="tel:+17023726399">(702) 372-6399</a></div>
+    <div><strong>Shop</strong><a href="products-services.html?page=shop">All products</a><a href="products-services.html?page=saved">Saved items</a><a href="products-services.html#cart">Shopping cart</a></div>
+    <div><strong>Support</strong><a href="products-services.html?page=track">Track an order</a><a href="faq.html">Help center</a><button type="button" data-sh-terms-open aria-haspopup="dialog" aria-controls="sh-terms-overlay">Store policies</button><a href="products-services.html?page=custom">Custom requests</a></div>
+    <div><strong>Steady Hands</strong><a href="index.html">Main website</a><a href="${portal}">Client portal</a><a href="mailto:support@steadyhandsop.com">Email us</a></div>`;
+  }
   const nav=header.querySelector('.sh-nav'),toggle=header.querySelector('.sh-hamb');
   function collapse(){
     header.querySelectorAll('.sh-disclose').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true});

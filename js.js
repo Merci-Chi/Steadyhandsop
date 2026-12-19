@@ -43,7 +43,7 @@
     },
     faq: {
       eyebrow: 'COMMON QUESTIONS', title: 'Where do I start?',
-      description: 'Browse Products & Services to compare offerings, view prices, and request a consultation or purchase digital templates.',
+      description: 'Browse the Shop to compare offerings, view prices, and request a consultation or purchase digital templates.',
       list: ['Use search and category filters to find what you need', 'Purchase digital templates through your client portal', 'Request a quote for customized products and professional services']
     },
     about: {

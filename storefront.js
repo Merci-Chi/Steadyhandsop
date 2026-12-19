@@ -18,7 +18,7 @@
   let activeCategory = 'All', savedOnly = false, toastTimer;
   const dlg = $('#shop-dialog'), grid = $('#shop-grid');
   const iconNames = {collection:'layer-group',telephone:'phone',envelope:'envelope',globe:'globe','cloud-check':'cloud-arrow-up',search:'magnifying-glass','geo-alt-fill':'location-dot','box-seam':'box',heart:'heart','heart-fill':'heart',gift:'gift',cart3:'cart-shopping','arrow-right':'arrow-right'};
-  const icon = (name) => '<i class="fa-solid fa-'+(iconNames[name]||'circle-info')+'" aria-hidden="true"></i>';
+  const icon = (name) => name==='heart'||name==='heart-fill'?'<span class="sh-heart-glyph" aria-hidden="true">'+(name==='heart-fill'?'♥':'♡')+'</span>':'<i class="fa-solid fa-'+(iconNames[name]||'circle-info')+'" aria-hidden="true"></i>';
   const included = p => p?.includes?.length?p.includes:[p?.id];
   const priority = ['new-business:Website Development','hosting-standard','new-business:Premium business cards','invoice','new-business:State entity filing assistance (LLC / Corp)','starter-bundle','new-business:Custom business domain registration','html-signature'];
   const labelPrice = p => p.price_cents == null ? 'Request a quote' : (p.price_label?p.price_label+' ':'')+money(p.price_cents)+(p.type==='Subscription'?'/mo':'');
@@ -38,7 +38,12 @@
   const sheet = (p,cols) => '<div class="art-sheet"><strong>'+escape(p.label)+'</strong>'+table(cols,5)+'</div>';
   function preview(p) {
     let html='',k=p.art;
-    if(p.type==='Digital bundle') html='<div class="art-bundle">'+paper('INVOICE',lines(4),'art-bundle-back')+paper('BUSINESS',lines(4),'art-bundle-mid')+'<div class="art-bundle-front">'+icon('collection')+'<strong>'+escape(p.label)+'</strong><small>'+p.includes.length+' templates</small></div></div>';
+    if(p.type==='Digital bundle'){
+      const kind=p.id==='documents-bundle'?'documents':p.id==='branding-bundle'?'branding':'starter';
+      const sampleIds=kind==='documents'?['invoice','estimate','receipt']:kind==='branding'?['letterhead','html-signature','business-card']:['invoice','price-list','business-card'];
+      const samples=sampleIds.map((id,i)=>'<div class="art-bundle-sample sample-'+i+'">'+preview(lookup(id))+'</div>').join('');
+      html='<div class="art-bundle-pack art-bundle-'+kind+'"><div class="art-bundle-fan">'+samples+'</div><div class="art-bundle-cover"><div class="art-bundle-cover-top">'+brand+'<small>STEADY HANDS</small></div><strong>'+escape(p.label)+'</strong><span class="art-bundle-count">'+icon('collection')+' '+p.includes.length+' templates</span></div></div>';
+    }
     else if(['invoice','estimate','receipt'].includes(k)) html=paper(p.label,'<div class="art-meta"><span>Bill to:</span><span>No. 001</span></div>'+lines(2)+table(['Item','Qty','Amount'],3)+'<div class="art-total">TOTAL <b>$ —</b></div>');
     else if(['expense','timesheet','mileage','inventory','job-cost','ledger'].includes(k)) html=sheet(p,({expense:['Date','Details','Cost','Total'],timesheet:['Date','Name','Hours','Total'],mileage:['Date','Trip','Miles','Total'],inventory:['Item','SKU','Stock','Qty'], 'job-cost':['Task','Labor','Cost','Total'],ledger:['Date','Account','Debit','Credit']})[k]);
     else if(k==='business-card') html=businessCard('Your Name');
@@ -71,7 +76,7 @@
     else if(k==='impact') html=paper('COMMUNITY IMPACT',bars(['Q1','Q2','Q3','Q4'],[38,62,76,94])+lines(2)+'<div class="art-pill">Annual impact overview</div>');
     else if(k==='deck') html='<div class="art-deck"><div></div><div><small>YOUR ORGANIZATION</small><strong>Make an impact<br>together.</strong><span>SPONSORSHIP PROPOSAL</span></div></div>';
     else html=paper(p.label,lines(3)+table(['Details','Value'],3));
-    return '<div class="sh-shop-preview art-'+escape(k)+'" aria-hidden="true">'+html+'</div>';
+    return '<div class="sh-shop-preview art-kind-'+escape(k)+'" aria-hidden="true">'+html+'</div>';
   }
   const actionFor = p => p.digital ? (cart.includes(p.id)?'View Cart':'Add to Cart') : p.type==='Subscription'?'View Plans':p.type==='Printed product'?'Customize':'View Service';
   function card(p) {
@@ -82,6 +87,39 @@
   }
   const featured=root.classList.contains('sh-feature');
   const params=new URLSearchParams(location.search);
+  const page=params.get('page')||((params.has('category')||params.has('audience')||params.has('service')||params.has('q'))?'shop':'home');
+  const isHome=page==='home', isUtility=['custom','track'].includes(page);
+  const categoryUrl=name=>'products-services.html?page=shop&category='+encodeURIComponent(name);
+  function renderHome(){
+    const sections=[['#shop-feature-grid',['invoice',priority[2],priority[0],'starter-bundle'].map(lookup).filter(Boolean)],
+      ['#shop-digital-grid',catalog.filter(p=>p.type==='Digital template').slice(0,4)],
+      ['#shop-bundle-grid',catalog.filter(p=>p.type==='Digital bundle')]];
+    for(const [id,items] of sections)$(id).innerHTML=items.map(card).join('');
+    if(!$('#shop-home-categories').children.length){
+      const groups=[['Websites & Hosting','website'],['Business Setup','registration'],['Marketing & Print','business-card'],['Business Operations','calendar'],['Digital Templates','invoice'],['Bundles & Packages','bundle']];
+      $('#shop-home-categories').innerHTML=groups.map(([name,kind])=>{
+        const p=catalog.find(x=>x.art===kind&&x.category===name)||catalog.find(x=>x.art===kind);
+        return '<a href="'+categoryUrl(name)+'">'+preview(p)+'<strong>'+escape(name)+'</strong></a>';
+      }).join('');
+    }
+  }
+  function updatePageTitle(title,subtitle=''){
+    $('#shop-title').textContent=title;
+    $('#shop-subtitle').textContent=subtitle;
+    $('#shop-subtitle').hidden=!subtitle;
+    document.title=title+' | Steady Hands Operations';
+  }
+  function updateShopNav(){
+    const nav=document.querySelector('.sh-shop-nav');
+    if(!nav)return;
+    for(const link of nav.querySelectorAll('a')){
+      const target=new URL(link.href), route=target.searchParams.get('page')||'home';
+      const category=target.searchParams.get('category')||'All';
+      const active=(page==='shop'||page==='saved')?route==='shop'&&!savedOnly&&category===activeCategory:route===page;
+      if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+    }
+  }
+
   const showCategories=document.getElementById('sh-categories');
   if(showCategories){
     const groups=[['Websites & Hosting','website'],['Business Setup','registration'],['Marketing & Print','business-card'],['Business Operations','calendar'],['Digital Templates','invoice'],['Nonprofit Services','donation']];
@@ -96,13 +134,19 @@
       grid.innerHTML=[priority[0],priority[2],'invoice','starter-bundle'].map(lookup).filter(Boolean).map(card).join('');
       return;
     }
+    root.querySelectorAll('[data-shop-count]').forEach(e=>e.textContent=cart.length);
+    updateShopNav();
+    if(isHome){renderHome();return}
+    if(isUtility)return;
     const query=$('#shop-search').value.trim().toLowerCase(),type=$('#shop-type').value,audience=$('#shop-audience').value,range=$('#shop-price').value,sort=$('#shop-sort').value;
     let visible=catalog.filter(p=>(!savedOnly||saved.includes(p.id))&&(activeCategory==='All'||p.category===activeCategory)&&(!type||p.type===type)&&(!audience||p.audience===audience||p.audience==='All businesses')&&(!query||query.split(/\s+/).every(word=>[p.name,p.description,p.category,p.subcategory,p.audience,p.type].join(' ').toLowerCase().includes(word)))&&(!range||(range==='quote'?p.price_cents==null:p.price_cents!=null&&(range==='under10'?p.price_cents<1000:range==='10to25'?p.price_cents>=1000&&p.price_cents<=2500:p.price_cents>2500))));
     if(sort==='az')visible.sort((a,b)=>a.name.localeCompare(b.name));
     if(sort==='low'||sort==='high')visible.sort((a,b)=>a.price_cents==null?b.price_cents==null?0:1:b.price_cents==null?-1:sort==='low'?a.price_cents-b.price_cents:b.price_cents-a.price_cents);
     if(sort==='recommended')visible.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));
     grid.innerHTML=visible.length?visible.map(card).join(''):'<div class="sh-shop-empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>No matching products</h3><p>Try a different search or clear your filters.</p><button class="sh-shop-primary" data-shop-action="reset" type="button">Clear filters</button></div>';
-    $('#shop-results-title').textContent=savedOnly?'Saved products':activeCategory==='All'?'All products & services':activeCategory;
+    const title=savedOnly?'Saved products':activeCategory==='All'?'Shop All':activeCategory;
+    updatePageTitle(title);
+    $('#shop-results-title').textContent=savedOnly?'Saved products':activeCategory==='All'?'All products':activeCategory;
     $('#shop-results-count').textContent=visible.length+' result'+(visible.length===1?'':'s');
     root.querySelectorAll('[data-shop-count]').forEach(e=>e.textContent=cart.length);
     const savedBtn=$('[data-shop-action="saved"]');savedBtn.setAttribute('aria-pressed',String(savedOnly));savedBtn.classList.toggle('active',savedOnly);
@@ -154,7 +198,7 @@
     closeDialog();window.dispatchEvent(new Event('steady-services-changed'));
     window.dispatchEvent(new CustomEvent('steady-open-review',{detail:{notes}}));
   }
-  document.querySelector('.sh-basket')?.addEventListener('click',e=>{
+  for(const basket of document.querySelectorAll('.sh-basket, #sh-foot a[href="products-services.html#cart"]'))basket.addEventListener('click',e=>{
     if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;
     e.preventDefault();
     showCart();
@@ -171,18 +215,27 @@
     else if(a==='consult'&&p)consult(p);
     else if(a==='category'){activeCategory=el.dataset.category;savedOnly=false;render();[...$('#shop-categories').children].find(b=>b.dataset.category===activeCategory)?.focus()}
     else if(a==='saved'){savedOnly=!savedOnly;activeCategory='All';render()}
-    else if(a==='favorite'&&p){saved=saved.includes(p.id)?saved.filter(id=>id!==p.id):[...saved,p.id];write(savedKey,saved);render();[...grid.querySelectorAll('.sh-shop-heart')].find(b=>b.dataset.id===p.id)?.focus();toast(saved.includes(p.id)?'Saved '+p.name:'Removed from saved products')}
+    else if(a==='favorite'&&p){const parentGrid=el.closest('.sh-shop-grid');saved=saved.includes(p.id)?saved.filter(id=>id!==p.id):[...saved,p.id];write(savedKey,saved);render();[...(parentGrid||grid).querySelectorAll('.sh-shop-heart')].find(b=>b.dataset.id===p.id)?.focus();toast(saved.includes(p.id)?'Saved '+p.name:'Removed from saved products')}
     else if(a==='reset'){activeCategory='All';savedOnly=false;for(const id of ['shop-search','shop-type','shop-audience','shop-price'])$('#'+id).value='';$('#shop-sort').value='recommended';render()}
   });
-  root.addEventListener('change',e=>{if(e.target.closest('.sh-shop-filters'))render();if(e.target.matches('#shop-card-quantity,#shop-card-finish'))updateEstimate()});
-  $('#shop-search')?.addEventListener('input',render);
+  root.addEventListener('change',e=>{if(e.target.matches('#shop-card-quantity,#shop-card-finish'))updateEstimate()});
+  $('#shop-filter-form')?.addEventListener('submit',e=>{e.preventDefault();render();});
+
   dlg.addEventListener('click',e=>{if(e.target===dlg)closeDialog()});
   if(!featured){
+    $('#shop-home').hidden=!isHome;
+    $('#shop-listing').hidden=isHome||isUtility;
+    $('#shop-custom').hidden=page!=='custom';
+    $('#shop-track').hidden=page!=='track';
+    $('#shop-support').hidden=isUtility;
+    if(page==='custom')updatePageTitle('Custom Orders');
+    if(page==='track')updatePageTitle('Track Order');
+    savedOnly=page==='saved';
     if(categories.includes(params.get('category')))activeCategory=params.get('category');
     const audience=params.get('audience');
     if(audience&&[...$('#shop-audience').options].some(o=>o.value===audience))$('#shop-audience').value=audience;
     const service=params.get('service');
-    if(service)$('#shop-search').value=service;
+    $('#shop-search').value=service||params.get('q')||'';
     render();
     if(service){
       const p=catalog.find(x=>x.name.toLowerCase()===service.toLowerCase());
