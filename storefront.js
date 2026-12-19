@@ -21,8 +21,8 @@
   const icon = (name) => name==='heart'||name==='heart-fill'?'<span class="sh-heart-glyph" aria-hidden="true">'+(name==='heart-fill'?'♥':'♡')+'</span>':'<i class="fa-solid fa-'+(iconNames[name]||'circle-info')+'" aria-hidden="true"></i>';
   const included = p => p?.includes?.length?p.includes:[p?.id];
   const priority = ['new-business:Website Development','hosting-standard','new-business:Premium business cards','invoice','new-business:State entity filing assistance (LLC / Corp)','starter-bundle','new-business:Custom business domain registration','html-signature'];
-  const labelPrice = p => p.price_cents == null ? 'Request a quote' : (p.price_label?p.price_label+' ':'')+money(p.price_cents)+(p.type==='Subscription'?'/mo':'');
-  const priceNote = p => p.type==='Subscription'?'Monthly subscription':p.digital?'One-time purchase':p.price_cents!=null&&p.art==='business-card'?'100 cards • Standard finish':p.price_cents!=null?'One-time service':'Customized to your business';
+  const labelPrice = p => p.price_cents == null ? 'Request a quote' : money(p.price_cents)+(p.billing_period==='month'?'/mo':p.billing_period==='year'?'/yr':'');
+  const priceNote = p => [p.price_scope, p.billing_period==='month'?'Monthly billing':p.billing_period==='year'?'Annual billing':p.digital?'One-time purchase':'One-time service'].filter(Boolean).join(' · ');
   const lines = (n=3) => '<div class="art-lines">'+Array.from({length:n},()=>'<span></span>').join('')+'</div>';
   const bars = (labels,values) => '<div class="art-bars">'+labels.map((label,i)=>'<div><span style="--bar:'+values[i]+'%"></span><small>'+escape(label)+'</small></div>').join('')+'</div>';
   const table = (columns,rows=4) => '<div class="art-table" style="--cols:'+columns.length+'">'+columns.map(c=>'<b>'+escape(c)+'</b>').join('')+Array.from({length:rows*columns.length},(_,i)=>'<span>'+(i%columns.length===columns.length-1?'—':'')+'</span>').join('')+'</div>';
@@ -149,7 +149,7 @@
     if(sort==='low'||sort==='high')visible.sort((a,b)=>a.price_cents==null?b.price_cents==null?0:1:b.price_cents==null?-1:sort==='low'?a.price_cents-b.price_cents:b.price_cents-a.price_cents);
     if(sort==='recommended')visible.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));
     grid.innerHTML=visible.length?visible.map(card).join(''):'<div class="sh-shop-empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>No matching products</h3><p>Try a different search or clear your filters.</p><button class="sh-shop-primary" data-shop-action="reset" type="button">Clear filters</button></div>';
-    const title=savedOnly?'Saved products':activeCategory==='All'?'Shop All':activeCategory;
+    const title=savedOnly?'Saved products':activeCategory==='All'?'Shop':activeCategory;
     updatePageTitle(title,showOverview?'Everything your business needs to start, grow, and operate.':'');
     $('#shop-results-title').textContent=savedOnly?'Saved products':activeCategory==='All'?'All products':activeCategory;
     $('#shop-results-count').textContent=visible.length+' result'+(visible.length===1?'':'s');
@@ -167,9 +167,9 @@
   function closeDialog(){if(dlg.open)dlg.close()}
   function showDetails(p) {
     const cardOptions=p.art==='business-card'&&!p.digital;
-    const opts=cardOptions?'<div class="sh-shop-option-grid"><label>Quantity<select id="shop-card-quantity"><option value="100">100 cards — $50</option><option value="500">500 cards — $100</option><option value="1000">1,000 cards — $250</option></select></label><label>Finish<select id="shop-card-finish"><option value="Standard">Standard</option><option value="Glossy">Glossy (+$10)</option><option value="Matte">Matte (+$15)</option><option value="Soft touch">Soft touch (+$15)</option></select></label></div><div class="sh-shop-estimate">Estimated print price <strong id="shop-card-estimate">$50.00</strong></div><p class="sh-shop-muted">Request a quote to confirm design, delivery and final pricing.</p>':'';
+    const opts=cardOptions?'<div class="sh-shop-option-grid"><label>Quantity<select id="shop-card-quantity"><option value="100">100 cards — $50</option><option value="500">500 cards — $100</option><option value="1000">1,000 cards — $250</option></select></label><label>Finish<select id="shop-card-finish"><option value="Standard">Standard</option><option value="Glossy">Glossy (+$10)</option><option value="Matte">Matte (+$15)</option><option value="Soft touch">Soft touch (+$15)</option></select></label></div><div class="sh-shop-estimate">Print price <strong id="shop-card-estimate">$50.00</strong></div><p class="sh-shop-muted">Select your quantity and finish; any additional requirements will be confirmed separately.</p>':'';
     const custom=p.booking&&!cardOptions?'<label class="sh-shop-notes">Your requirements (optional)<textarea id="shop-service-notes" rows="3" maxlength="650" placeholder="Tell us what you need..."></textarea></label>':'';
-    let buttons=p.digital?'<button class="sh-shop-primary" data-shop-action="'+(cart.includes(p.id)?'cart':'add')+'" data-id="'+escape(p.id)+'">'+escape(actionFor(p))+'</button>':p.portal?'<a class="sh-shop-primary" href="https://portal.steadyhandsop.com/#'+escape(p.portal)+'">Choose plan in client portal</a>':'<button class="sh-shop-primary" data-shop-action="consult" data-id="'+escape(p.id)+'">'+(cardOptions?'Request print quote':'Request a consultation')+'</button>';
+    let buttons=p.digital?'<button class="sh-shop-primary" data-shop-action="'+(cart.includes(p.id)?'cart':'add')+'" data-id="'+escape(p.id)+'">'+escape(actionFor(p))+'</button>':p.portal?'<a class="sh-shop-primary" href="https://portal.steadyhandsop.com/#'+escape(p.portal)+'">Choose plan in client portal</a>':'<button class="sh-shop-primary" data-shop-action="consult" data-id="'+escape(p.id)+'">'+(cardOptions?'Request print order':'Request a consultation')+'</button>';
     if(p.art==='website')buttons+='<a class="sh-shop-secondary" href="make-site.html">Make Your Site</a>';
     const content='<div class="sh-shop-detail">'+preview(p)+'<div><span class="sh-shop-card-tag">'+escape(p.type)+'</span><p>'+escape(p.description)+'</p><div class="sh-shop-price"><strong>'+escape(labelPrice(p))+'</strong><small>'+escape(priceNote(p))+'</small></div>'+(p.digital?'<p class="sh-shop-muted">Reusable digital product. Sign in to purchase, edit supported fields, and access your templates.</p>':'')+(p.includes?.length?'<h3>Included templates</h3><ul>'+p.includes.map(id=>'<li>'+escape(lookup(id)?.name||id)+'</li>').join('')+'</ul>':'')+opts+custom+'<div class="sh-shop-detail-actions">'+buttons+'</div></div></div>';
     openDialog(p.name,content);
@@ -196,8 +196,8 @@
   }
   function consult(p){
     const selected=read(serviceKey),originalNotes=$('#shop-service-notes')?.value.trim()||'';
-    let notes=originalNotes;
-    if($('#shop-card-quantity'))notes='Print request: '+$('#shop-card-quantity').value+' cards, '+$('#shop-card-finish').value+' finish. Estimated print price: '+$('#shop-card-estimate').textContent+'. Please confirm final pricing.';
+    let notes='Selected service: '+p.name+' — '+labelPrice(p)+'. '+priceNote(p)+'.'+(originalNotes?'\n'+originalNotes:'');
+    if($('#shop-card-quantity'))notes='Print request: '+$('#shop-card-quantity').value+' cards, '+$('#shop-card-finish').value+' finish. Print price: '+$('#shop-card-estimate').textContent+'.'+(originalNotes?'\n'+originalNotes:'');
     if(!selected.includes(p.id))selected.push(p.id);
     if(!write(serviceKey,selected)){toast('Your browser is preventing storage. Please contact us to request a quote.');return}
     closeDialog();window.dispatchEvent(new Event('steady-services-changed'));

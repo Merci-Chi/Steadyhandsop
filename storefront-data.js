@@ -9,10 +9,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "registration",
     "label": "Registration & filing",
-    "price_cents": null,
+    "price_cents": 5000,
     "price_label": "",
     "booking": true,
-    "featured": true
+    "featured": true,
+    "billing_period": "one_time",
+    "price_scope": "One business; filing fees separate"
   },
   {
     "id": "new-business:Federal EIN registration and faxing (IRS)",
@@ -23,10 +25,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "ein",
     "label": "EIN registration",
-    "price_cents": null,
+    "price_cents": 3500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One application"
   },
   {
     "id": "new-business:Local city and county business licensing",
@@ -37,10 +41,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "license",
     "label": "Business licensing",
-    "price_cents": null,
+    "price_cents": 3500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One application; license fees separate"
   },
   {
     "id": "new-business:Custom business domain registration",
@@ -51,10 +57,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "domain",
     "label": "Domain registration",
-    "price_cents": null,
+    "price_cents": 2400,
     "price_label": "",
     "booking": true,
-    "featured": true
+    "featured": true,
+    "billing_period": "year",
+    "price_scope": "Standard .com domain; per year"
   },
   {
     "id": "new-business:Professional business email setup",
@@ -65,10 +73,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "mail",
     "label": "Business email",
-    "price_cents": null,
+    "price_cents": 3500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One mailbox; setup only"
   },
   {
     "id": "new-business:Website Development",
@@ -82,7 +92,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 10000,
     "price_label": "",
     "booking": true,
-    "featured": true
+    "featured": true,
+    "billing_period": "one_time",
+    "price_scope": "Standard informational website"
   },
   {
     "id": "new-business:Google Business Profile setup and verification",
@@ -93,10 +105,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "profile",
     "label": "Business profile",
-    "price_cents": null,
+    "price_cents": 2500,
     "price_label": "",
     "booking": true,
-    "featured": true
+    "featured": true,
+    "billing_period": "one_time",
+    "price_scope": "One business profile"
   },
   {
     "id": "new-business:Premium business cards",
@@ -108,9 +122,11 @@ window.STEADY_STOREFRONT = [
     "art": "business-card",
     "label": "Business cards",
     "price_cents": 5000,
-    "price_label": "From",
+    "price_label": "",
     "booking": true,
-    "featured": true
+    "featured": true,
+    "billing_period": "one_time",
+    "price_scope": "100 standard-finish printed cards"
   },
   {
     "id": "new-business:Dynamic QR code creation",
@@ -121,10 +137,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "qr",
     "label": "Dynamic QR codes",
-    "price_cents": null,
+    "price_cents": 1000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One QR code; platform fees separate"
   },
   {
     "id": "new-business:Grand opening flyers",
@@ -135,10 +153,12 @@ window.STEADY_STOREFRONT = [
     "type": "Printed product",
     "art": "flyer",
     "label": "Grand opening flyers",
-    "price_cents": null,
+    "price_cents": 8000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "100 single-sided flyers"
   },
   {
     "id": "new-business:Launch pamphlets and brochures",
@@ -149,10 +169,12 @@ window.STEADY_STOREFRONT = [
     "type": "Printed product",
     "art": "brochure",
     "label": "Brochures & pamphlets",
-    "price_cents": null,
+    "price_cents": 10000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "50 tri-fold brochures"
   },
   {
     "id": "new-business:Branded stickers and product labels",
@@ -163,10 +185,12 @@ window.STEADY_STOREFRONT = [
     "type": "Printed product",
     "art": "stickers",
     "label": "Stickers & labels",
-    "price_cents": null,
+    "price_cents": 6000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "100 standard 2-inch stickers"
   },
   {
     "id": "new-business:Window decals and signage",
@@ -177,10 +201,12 @@ window.STEADY_STOREFRONT = [
     "type": "Printed product",
     "art": "sign",
     "label": "Window decals & signage",
-    "price_cents": null,
+    "price_cents": 9000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One basic decal up to 12 × 12 inches"
   },
   {
     "id": "existing-business:Appointment setting infrastructure",
@@ -191,10 +217,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "calendar",
     "label": "Appointment setting",
-    "price_cents": null,
+    "price_cents": 10000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One workflow and calendar setup"
   },
   {
     "id": "existing-business:Full website redesign",
@@ -205,10 +233,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "redesign",
     "label": "Website redesign",
-    "price_cents": null,
+    "price_cents": 7500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "Standard informational website"
   },
   {
     "id": "existing-business:Mobile website optimization and speed fix",
@@ -219,10 +249,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "mobile",
     "label": "Mobile optimization",
-    "price_cents": null,
+    "price_cents": 4000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "Standard website"
   },
   {
     "id": "existing-business:Online booking and scheduling integration",
@@ -233,10 +265,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "booking",
     "label": "Online booking",
-    "price_cents": null,
+    "price_cents": 6000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One booking system"
   },
   {
     "id": "existing-business:Google review generation and review-capture QR cards",
@@ -247,10 +281,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "review-card",
     "label": "Review collection",
-    "price_cents": null,
+    "price_cents": 3500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "Review link, QR design and 50 cards"
   },
   {
     "id": "existing-business:Local SEO map ranking optimization",
@@ -261,10 +297,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "search",
     "label": "Local SEO",
-    "price_cents": null,
+    "price_cents": 7500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "month",
+    "price_scope": "Monthly optimization; no ranking guarantee"
   },
   {
     "id": "existing-business:Promotional direct-mail flyers",
@@ -275,10 +313,12 @@ window.STEADY_STOREFRONT = [
     "type": "Printed product",
     "art": "direct-mail",
     "label": "Direct-mail flyers",
-    "price_cents": null,
+    "price_cents": 9000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "100 flyers; postage excluded"
   },
   {
     "id": "existing-business:Service menu and pricing brochure design",
@@ -289,10 +329,12 @@ window.STEADY_STOREFRONT = [
     "type": "Printed product",
     "art": "price-list",
     "label": "Service menu",
-    "price_cents": null,
+    "price_cents": 15000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "Design and 50 printed copies"
   },
   {
     "id": "existing-business:Customer loyalty cards and promotional stickers",
@@ -303,10 +345,12 @@ window.STEADY_STOREFRONT = [
     "type": "Printed product",
     "art": "loyalty",
     "label": "Loyalty cards & stickers",
-    "price_cents": null,
+    "price_cents": 11000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "100 cards and 100 stickers"
   },
   {
     "id": "existing-business:Business email migration and cleanup",
@@ -317,38 +361,44 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "migration",
     "label": "Email migration",
-    "price_cents": null,
+    "price_cents": 5000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One mailbox"
   },
   {
     "id": "existing-business:Bookkeeping",
     "name": "Bookkeeping",
-    "description": "Monthly bookkeeping support to keep business transactions, records, and reports organized. Service scope and any specialized accounting needs are reviewed during consultation.",
+    "description": "Monthly bookkeeping support to keep business transactions, records and reports organized, covering up to 100 transactions per month.",
     "category": "Business Operations",
     "audience": "Existing Businesses",
     "type": "Professional service",
     "art": "ledger",
     "label": "Bookkeeping",
-    "price_cents": null,
+    "price_cents": 15000,
     "price_label": "",
     "booking": true,
-    "featured": true
+    "featured": true,
+    "billing_period": "month",
+    "price_scope": "Up to 100 transactions per month"
   },
   {
     "id": "existing-business:Email Newsletter Design & Management",
     "name": "Email Newsletter Design & Management",
-    "description": "Design and manage branded customer email newsletters, including layouts, updates, announcements and campaign scheduling. One-time or recurring campaigns can be quoted based on frequency, content and list size. Email platform and sending fees, when applicable, are separate.",
+    "description": "Design and manage one branded customer email newsletter campaign, including layout, updates, announcements and scheduling. Email platform and sending fees, when applicable, are separate.",
     "category": "Marketing & Growth",
     "audience": "Existing Businesses",
     "type": "Professional service",
     "art": "newsletter",
     "label": "Email newsletters",
-    "price_cents": null,
+    "price_cents": 4500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One newsletter campaign"
   },
   {
     "id": "existing-business:CRM and lead pipeline setup",
@@ -359,10 +409,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "crm",
     "label": "CRM & lead pipeline",
-    "price_cents": null,
+    "price_cents": 10000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One small-business pipeline"
   },
   {
     "id": "non-profit:Online recurring donation portal setup (Stripe, Apple Pay)",
@@ -373,10 +425,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "donation",
     "label": "Donation portal",
-    "price_cents": null,
+    "price_cents": 12500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One supported payment integration"
   },
   {
     "id": "non-profit:Event donation QR code signage",
@@ -387,10 +441,12 @@ window.STEADY_STOREFRONT = [
     "type": "Printed product",
     "art": "qr-donation",
     "label": "Donation QR signage",
-    "price_cents": null,
+    "price_cents": 2500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One basic printed sign"
   },
   {
     "id": "non-profit:Curated Amazon charity wish list setup",
@@ -401,10 +457,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "wishlist",
     "label": "Charity wish list",
-    "price_cents": null,
+    "price_cents": 3500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One wish list"
   },
   {
     "id": "non-profit:Curated Target charity registry setup",
@@ -415,10 +473,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "registry",
     "label": "Charity registry",
-    "price_cents": null,
+    "price_cents": 3500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "Where available"
   },
   {
     "id": "non-profit:“Sponsor a Need” custom donation landing pages",
@@ -429,10 +489,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "sponsor",
     "label": "Sponsor a Need",
-    "price_cents": null,
+    "price_cents": 7500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One custom page"
   },
   {
     "id": "non-profit:Google for Nonprofits application (Google Ad Grants)",
@@ -443,10 +505,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "ad-grants",
     "label": "Google Ad Grants",
-    "price_cents": null,
+    "price_cents": 5000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "Application assistance; approval not guaranteed"
   },
   {
     "id": "non-profit:Google Workspace for Nonprofits setup",
@@ -457,10 +521,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "workspace",
     "label": "Nonprofit workspace",
-    "price_cents": null,
+    "price_cents": 2500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One organization"
   },
   {
     "id": "non-profit:Canva for Nonprofits setup",
@@ -471,10 +537,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "design",
     "label": "Canva for Nonprofits",
-    "price_cents": null,
+    "price_cents": 3500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One organization"
   },
   {
     "id": "non-profit:Official nonprofit organization website",
@@ -485,10 +553,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "nonprofit-web",
     "label": "Nonprofit website",
-    "price_cents": null,
+    "price_cents": 7500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "Standard informational website"
   },
   {
     "id": "non-profit:Donor appreciation postcards",
@@ -499,10 +569,12 @@ window.STEADY_STOREFRONT = [
     "type": "Printed product",
     "art": "thank-you",
     "label": "Donor postcards",
-    "price_cents": null,
+    "price_cents": 7000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "100 printed postcards"
   },
   {
     "id": "non-profit:Annual community impact one-sheeter",
@@ -513,10 +585,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "impact",
     "label": "Community impact",
-    "price_cents": null,
+    "price_cents": 5000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One designed page"
   },
   {
     "id": "non-profit:Corporate sponsorship pitch deck design",
@@ -527,10 +601,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "deck",
     "label": "Sponsorship pitch deck",
-    "price_cents": null,
+    "price_cents": 8500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "Up to 10 slides"
   },
   {
     "id": "non-profit:Event banners and physical pop-up signage",
@@ -541,10 +617,12 @@ window.STEADY_STOREFRONT = [
     "type": "Printed product",
     "art": "banner",
     "label": "Event signage",
-    "price_cents": null,
+    "price_cents": 11500,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One standard 2 × 4 foot vinyl banner"
   },
   {
     "id": "non-profit:Volunteer sign-up forms and orientation pages",
@@ -555,10 +633,12 @@ window.STEADY_STOREFRONT = [
     "type": "Professional service",
     "art": "volunteer",
     "label": "Volunteer registration",
-    "price_cents": null,
+    "price_cents": 6000,
     "price_label": "",
     "booking": true,
-    "featured": false
+    "featured": false,
+    "billing_period": "one_time",
+    "price_scope": "One form and onboarding page"
   },
   {
     "id": "hosting-standard",
@@ -571,7 +651,10 @@ window.STEADY_STOREFRONT = [
     "label": "Standard hosting",
     "price_cents": 2000,
     "featured": true,
-    "portal": "billing"
+    "portal": "billing",
+    "price_label": "",
+    "billing_period": "month",
+    "price_scope": "Managed hosting; per month"
   },
   {
     "id": "hosting-business",
@@ -583,7 +666,10 @@ window.STEADY_STOREFRONT = [
     "art": "hosting-business",
     "label": "Business hosting",
     "price_cents": 3000,
-    "portal": "billing"
+    "portal": "billing",
+    "price_label": "",
+    "billing_period": "month",
+    "price_scope": "Business backend hosting; per month"
   },
   {
     "id": "invoice",
@@ -598,7 +684,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1000,
     "includes": [],
     "digital": true,
-    "featured": true
+    "featured": true,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "estimate",
@@ -613,7 +701,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1000,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "receipt",
@@ -625,10 +715,12 @@ window.STEADY_STOREFRONT = [
     "type": "Digital template",
     "art": "receipt",
     "label": "Receipt",
-    "price_cents": 800,
+    "price_cents": 1200,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "intake",
@@ -643,7 +735,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1000,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "expense",
@@ -658,7 +752,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1000,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "timesheet",
@@ -673,7 +769,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 800,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "mileage",
@@ -688,7 +786,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 800,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "inventory",
@@ -703,7 +803,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1500,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "job-cost",
@@ -718,7 +820,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1500,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "signature",
@@ -733,7 +837,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1000,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "html-signature",
@@ -748,7 +854,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 2000,
     "includes": [],
     "digital": true,
-    "featured": true
+    "featured": true,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "letterhead",
@@ -763,7 +871,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1000,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "business-card",
@@ -778,7 +888,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1500,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "digital-card",
@@ -793,7 +905,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1500,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "email-responses",
@@ -808,7 +922,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1200,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "thank-you",
@@ -823,7 +939,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 500,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "flyer",
@@ -838,7 +956,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1500,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "price-list",
@@ -853,7 +973,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1200,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "review-card",
@@ -868,7 +990,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 800,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "coupon",
@@ -883,7 +1007,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 800,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "hours",
@@ -898,7 +1024,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 500,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "closure",
@@ -913,7 +1041,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 500,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "loyalty",
@@ -928,7 +1058,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1000,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "appointment",
@@ -943,7 +1075,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 800,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "invitation",
@@ -958,7 +1092,9 @@ window.STEADY_STOREFRONT = [
     "price_cents": 1200,
     "includes": [],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time"
   },
   {
     "id": "documents-bundle",
@@ -977,7 +1113,10 @@ window.STEADY_STOREFRONT = [
       "receipt"
     ],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time",
+    "price_scope": "3 templates"
   },
   {
     "id": "branding-bundle",
@@ -996,7 +1135,10 @@ window.STEADY_STOREFRONT = [
       "business-card"
     ],
     "digital": true,
-    "featured": false
+    "featured": false,
+    "price_label": "",
+    "billing_period": "one_time",
+    "price_scope": "3 templates"
   },
   {
     "id": "starter-bundle",
@@ -1020,6 +1162,9 @@ window.STEADY_STOREFRONT = [
       "review-card"
     ],
     "digital": true,
-    "featured": true
+    "featured": true,
+    "price_label": "",
+    "billing_period": "one_time",
+    "price_scope": "8 templates"
   }
 ];

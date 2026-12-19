@@ -22,13 +22,13 @@
 <link rel="stylesheet" href="legal-dialog.css">
 <link rel="stylesheet" href="storefront.css?v=6">
 <link rel="stylesheet" href="public-shell.css?v=7">
-<script defer src="public-shell.js?v=8"></script>
+<script defer src="public-shell.js?v=9"></script>
 <script defer src="translate.js"></script>
 <script defer src="services-data.js"></script>
 <script defer src="booking-config.js"></script>
 <script defer src="service-review.js?v=4"></script>
-<script defer src="storefront-data.js"></script>
-<script defer src="storefront.js?v=6"></script>
+<script defer src="storefront-data.js?v=2"></script>
+<script defer src="storefront.js?v=7"></script>
 </head>
 <body class="sh-catalog">
 <header id="sh-mast"><div class="language-picker notranslate" translate="no">
@@ -39,7 +39,7 @@
 <section class="sh-shop" id="products-services" aria-labelledby="shop-title">
   <div class="sh-shop-content" id="options">
     <div class="sh-shop-pagehead">
-      <div><h1 id="shop-title">Shop All</h1><p id="shop-subtitle">Everything your business needs to start, grow, and operate.</p></div>
+      <div><h1 id="shop-title">Shop</h1><p id="shop-subtitle">Everything your business needs to start, grow, and operate.</p></div>
       <div class="sh-shop-shortcuts"><a class="sh-shop-secondary" href="?page=saved"><i class="bi bi-heart" aria-hidden="true"></i> Saved</a><button class="sh-shop-secondary" data-shop-action="cart" type="button"><i class="bi bi-cart3" aria-hidden="true"></i> Cart <span data-shop-count>0</span></button></div>
     </div>
     <div id="shop-home" hidden>
@@ -60,7 +60,7 @@
           <label class="sh-shop-filter-search"><span>Search</span><input type="search" id="shop-search" placeholder="Search products" autocomplete="off"></label>
           <label><span>Type</span><select id="shop-type"><option value="">All types</option><option>Professional service</option><option>Printed product</option><option>Subscription</option><option>Digital template</option><option>Digital bundle</option></select></label>
           <label><span>For</span><select id="shop-audience"><option value="">All businesses</option><option>New Businesses</option><option>Existing Businesses</option><option>Non Profits</option></select></label>
-          <label><span>Price range</span><select id="shop-price"><option value="">Any price</option><option value="under10">Under $10</option><option value="10to25">$10–$25</option><option value="25plus">Over $25</option><option value="quote">Request a quote</option></select></label>
+          <label><span>Price range</span><select id="shop-price"><option value="">Any price</option><option value="under10">Under $10</option><option value="10to25">$10–$25</option><option value="25plus">Over $25</option></select></label>
           <label><span>Sort</span><select id="shop-sort"><option value="recommended">Featured</option><option value="az">Name A–Z</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
           <button class="sh-shop-primary" type="submit">Apply filters</button>
           <button class="sh-shop-saved" type="button" data-shop-action="saved" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i> Saved</button>
