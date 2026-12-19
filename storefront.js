@@ -87,8 +87,8 @@
   }
   const featured=root.classList.contains('sh-feature');
   const params=new URLSearchParams(location.search);
-  const page=params.get('page')||((params.has('category')||params.has('audience')||params.has('service')||params.has('q'))?'shop':'home');
-  const isHome=page==='home', isUtility=['custom','track'].includes(page);
+  const page=params.get('page')==='home'?'shop':params.get('page')||'shop';
+  const isUtility=['custom','track'].includes(page);
   const categoryUrl=name=>'products-services.html?page=shop&category='+encodeURIComponent(name);
   function renderHome(){
     const sections=[['#shop-feature-grid',['invoice',priority[2],priority[0],'starter-bundle'].map(lookup).filter(Boolean)],
@@ -113,7 +113,7 @@
     const nav=document.querySelector('.sh-shop-nav');
     if(!nav)return;
     for(const link of nav.querySelectorAll('a')){
-      const target=new URL(link.href), route=target.searchParams.get('page')||'home';
+      const target=new URL(link.href), route=target.pathname.endsWith('/index.html')?'main-home':target.searchParams.get('page')||'shop';
       const category=target.searchParams.get('category')||'All';
       const active=(page==='shop'||page==='saved')?route==='shop'&&!savedOnly&&category===activeCategory:route===page;
       if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
@@ -136,16 +136,21 @@
     }
     root.querySelectorAll('[data-shop-count]').forEach(e=>e.textContent=cart.length);
     updateShopNav();
-    if(isHome){renderHome();return}
     if(isUtility)return;
     const query=$('#shop-search').value.trim().toLowerCase(),type=$('#shop-type').value,audience=$('#shop-audience').value,range=$('#shop-price').value,sort=$('#shop-sort').value;
+    const showOverview=page==='shop'&&!savedOnly&&activeCategory==='All'&&!query&&!type&&!audience&&!range&&sort==='recommended';
+    const overview=$('#shop-home');
+    const wasVisible=!overview.hidden;
+    overview.hidden=!showOverview;
+    if(showOverview)renderHome();
+    if(wasVisible&&!showOverview)window.scrollTo(0,0);
     let visible=catalog.filter(p=>(!savedOnly||saved.includes(p.id))&&(activeCategory==='All'||p.category===activeCategory)&&(!type||p.type===type)&&(!audience||p.audience===audience||p.audience==='All businesses')&&(!query||query.split(/\s+/).every(word=>[p.name,p.description,p.category,p.subcategory,p.audience,p.type].join(' ').toLowerCase().includes(word)))&&(!range||(range==='quote'?p.price_cents==null:p.price_cents!=null&&(range==='under10'?p.price_cents<1000:range==='10to25'?p.price_cents>=1000&&p.price_cents<=2500:p.price_cents>2500))));
     if(sort==='az')visible.sort((a,b)=>a.name.localeCompare(b.name));
     if(sort==='low'||sort==='high')visible.sort((a,b)=>a.price_cents==null?b.price_cents==null?0:1:b.price_cents==null?-1:sort==='low'?a.price_cents-b.price_cents:b.price_cents-a.price_cents);
     if(sort==='recommended')visible.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));
     grid.innerHTML=visible.length?visible.map(card).join(''):'<div class="sh-shop-empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>No matching products</h3><p>Try a different search or clear your filters.</p><button class="sh-shop-primary" data-shop-action="reset" type="button">Clear filters</button></div>';
     const title=savedOnly?'Saved products':activeCategory==='All'?'Shop All':activeCategory;
-    updatePageTitle(title);
+    updatePageTitle(title,showOverview?'Everything your business needs to start, grow, and operate.':'');
     $('#shop-results-title').textContent=savedOnly?'Saved products':activeCategory==='All'?'All products':activeCategory;
     $('#shop-results-count').textContent=visible.length+' result'+(visible.length===1?'':'s');
     root.querySelectorAll('[data-shop-count]').forEach(e=>e.textContent=cart.length);
@@ -223,8 +228,8 @@
 
   dlg.addEventListener('click',e=>{if(e.target===dlg)closeDialog()});
   if(!featured){
-    $('#shop-home').hidden=!isHome;
-    $('#shop-listing').hidden=isHome||isUtility;
+    $('#shop-home').hidden=true;
+    $('#shop-listing').hidden=isUtility;
     $('#shop-custom').hidden=page!=='custom';
     $('#shop-track').hidden=page!=='track';
     $('#shop-support').hidden=isUtility;

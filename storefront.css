@@ -324,3 +324,6 @@
 .sh-shop-category-grid .art-kind-calendar .art-calendar-paper{min-width:0;width:90%}
 .sh-shop-nav-inner:focus-within{scrollbar-color:#a3bfde #112b52}
 @media(max-width:450px){.sh-heart-glyph{font-size:21px}.sh-shop-heart.is-saved .sh-heart-glyph{font-size:16px}.sh-shop-category-grid .art-bundle-cover{right:11%}}
+
+/* Keep the full-catalog anchor below both sticky navigation rows. */
+.sh-catalog #shop-listing{scroll-margin-top:62px}
