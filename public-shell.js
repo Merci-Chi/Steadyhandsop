@@ -9,7 +9,7 @@
   const websiteLinks = [['make-site.html','Make Your Site'],['website-preview.html','Website Previews'],['pricing.html','Website Pricing']];
   const groups = [
     ['Resources', [['resources.html','Business Resources'],['business-license-steps.html','Business License Steps'],['resources.html#jurisdiction','Jurisdiction Lookup'],['resources.html#checklist','Application Checklist'],...websiteLinks,['faq.html','Frequently Asked Questions']]],
-    ['About', [['about.html','About Steady Hands'],['references.html','Client References'],['contact.html','Contact Us'],['#consultation','Book a Consultation']]]
+    ['About', [['about.html','About Steady Hands'],['references.html','Client References'],['#consultation','Book a Consultation']]]
   ];
   const link = ([url,label]) => url === '#consultation'
     ? '<button type="button" data-open-review>'+label+'</button>'

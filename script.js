@@ -643,7 +643,7 @@ document.querySelectorAll('[data-plan]').forEach(button => button.addEventListen
     const link=e.target.closest('a,button');
     if(!link) return;
     const href=link.getAttribute('href')||'';
-    if(href==='contact.html') return;
+    if(link.closest('#sh-contact-widget') || link.hasAttribute('data-open-quick-contact')) return;
     const text=(link.textContent||'').trim().replace(/\s+/g,' ');
     if(/^Contact Us(?:\s*→)?$/i.test(text) || link.dataset.action==='contact-us'){
       e.preventDefault();

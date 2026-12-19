@@ -42,6 +42,12 @@
     }
   };
   tab.addEventListener('click', () => setOpen(true));
+  document.addEventListener('click', e => {
+    const trigger = e.target.closest('[data-open-quick-contact]');
+    if (!trigger || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setOpen(true);
+  });
   close.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', e => { if (open && e.key === 'Escape' && widget.contains(document.activeElement)) { e.preventDefault(); setOpen(false); } });
   function updatePreview() {
