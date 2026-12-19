@@ -168,8 +168,15 @@
   function showDetails(p) {
     const cardOptions=p.art==='business-card'&&!p.digital;
     const opts=cardOptions?'<div class="sh-shop-option-grid"><label>Quantity<select id="shop-card-quantity"><option value="100">100 cards — $50</option><option value="500">500 cards — $100</option><option value="1000">1,000 cards — $250</option></select></label><label>Finish<select id="shop-card-finish"><option value="Standard">Standard</option><option value="Glossy">Glossy (+$10)</option><option value="Matte">Matte (+$15)</option><option value="Soft touch">Soft touch (+$15)</option></select></label></div><div class="sh-shop-estimate">Print price <strong id="shop-card-estimate">$50.00</strong></div><p class="sh-shop-muted">Select your quantity and finish; any additional requirements will be confirmed separately.</p>':'';
-    const custom=p.booking&&!cardOptions?'<label class="sh-shop-notes">Your requirements (optional)<textarea id="shop-service-notes" rows="3" maxlength="650" placeholder="Tell us what you need..."></textarea></label>':'';
+    const setup=p.id==='new-business:State entity filing assistance (LLC / Corp)'?'registration':
+      p.id==='new-business:Local city and county business licensing'?'licensing':'';
+    const custom=setup?'<p class="sh-shop-muted"><strong>Your information stays private.</strong> Both options open the signed-in client portal. We never publish your answers on our website. Government filings you approve may become public records.</p>':p.booking&&!cardOptions?'<label class="sh-shop-notes">Your requirements (optional)<textarea id="shop-service-notes" rows="3" maxlength="650" placeholder="Tell us what you need..."></textarea></label>':'';
     let buttons=p.digital?'<button class="sh-shop-primary" data-shop-action="'+(cart.includes(p.id)?'cart':'add')+'" data-id="'+escape(p.id)+'">'+escape(actionFor(p))+'</button>':p.portal?'<a class="sh-shop-primary" href="https://portal.steadyhandsop.com/#'+escape(p.portal)+'">Choose plan in client portal</a>':'<button class="sh-shop-primary" data-shop-action="consult" data-id="'+escape(p.id)+'">'+(cardOptions?'Request print order':'Request a consultation')+'</button>';
+    if(setup){
+      const url='https://portal.steadyhandsop.com/business-setup.html?setup='+setup;
+      buttons='<a rel="noreferrer" class="sh-shop-secondary" href="'+url+'-consult">Request a consultation</a>'+
+        '<a rel="noreferrer" class="sh-shop-primary" href="'+url+'">No thanks, I’m ready <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
+    }
     if(p.art==='website')buttons+='<a class="sh-shop-secondary" href="make-site.html">Make Your Site</a>';
     const content='<div class="sh-shop-detail">'+preview(p)+'<div><span class="sh-shop-card-tag">'+escape(p.type)+'</span><p>'+escape(p.description)+'</p><div class="sh-shop-price"><strong>'+escape(labelPrice(p))+'</strong><small>'+escape(priceNote(p))+'</small></div>'+(p.digital?'<p class="sh-shop-muted">Reusable digital product. Sign in to purchase, edit supported fields, and access your templates.</p>':'')+(p.includes?.length?'<h3>Included templates</h3><ul>'+p.includes.map(id=>'<li>'+escape(lookup(id)?.name||id)+'</li>').join('')+'</ul>':'')+opts+custom+'<div class="sh-shop-detail-actions">'+buttons+'</div></div></div>';
     openDialog(p.name,content);
