@@ -48,7 +48,7 @@
     const who = name.value.trim() || '[your name]';
     const body = message.value.trim() || '[your message]';
     const reply = contact.value.trim() || (preference.value === 'email' ? '[your email address]' : '[your phone number]');
-    preview.value = 'Hey Kiara! This is ' + who + ', I wanted to reach out to you about: ' + body + (/[.!?]$/.test(body) ? '' : '.') + '\n\nThe best way to reach me is by ' + preference.value + ': ' + reply + '.';
+    preview.value = 'Hey Kiara! This is ' + who + ', I wanted to reach out to you about: ' + body + (/[.!?]$/.test(body) ? '' : '.') + '\n\nThe best way to reach me is by ' + preference.value + ': ' + reply + '.\n\nThanks!';
   }
   function updatePreference() {
     const email = preference.value === 'email';
