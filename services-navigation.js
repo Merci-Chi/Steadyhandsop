@@ -9,8 +9,8 @@
     if (!wrapper) continue;
     const link = document.createElement('a');
     link.className = cls;
-    link.href = 'index.html#products-services';
-    link.textContent = 'Products & Services';
+    link.href = 'products-services.html';
+    link.textContent = 'Shop';
     wrapper.replaceWith(link);
   }
   for (const id of ['industries-menu','mobile-industries-menu']) {
