@@ -256,11 +256,6 @@
 .sh-shop-heart.is-saved>.fa-heart{color:#fff}
 
 /* Integrated shop navigation and sectioned storefront. The shared masthead remains unchanged. */
-#sh-mast .sh-shop-nav{background:#112b52;color:#fff;border-top:1px solid #ffffff25;box-shadow:0 3px 8px #071b4024}
-.sh-shop-nav-inner{max-width:1510px;margin:auto;padding:0 clamp(12px,4vw,58px);display:flex;align-items:stretch;gap:clamp(5px,1.2vw,19px);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#55759e #112b52}
-#sh-mast .sh-shop-nav a{display:flex;align-items:center;flex:none;position:relative;white-space:nowrap;padding:15px 8px 13px;color:#eef6ff;text-decoration:none;font:700 clamp(13px,1.08vw,16px)/1.25 Manrope,Arial,sans-serif;border-bottom:3px solid transparent}
-#sh-mast .sh-shop-nav a:is(:hover,:focus-visible,[aria-current="page"]){color:#b5e1ff;border-bottom-color:#79caff}
-#sh-mast .sh-shop-nav a:focus-visible{outline:2px solid #b5e1ff;outline-offset:-3px}
 .sh-catalog .sh-shop [hidden]{display:none!important}
 .sh-catalog .sh-shop{min-height:65vh}
 .sh-catalog .sh-shop-content{padding-top:clamp(23px,3vw,42px)}
@@ -317,12 +312,11 @@
 .sh-shop-cart-row .art-bundle-pack{min-width:165px;height:120px;min-height:0}
 .sh-shop-detail>.art-kind-bundle .art-bundle-pack{max-width:320px}
 @media(max-width:1100px){.sh-shop-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sh-shop-category-grid>a>.sh-shop-preview{height:130px}.sh-shop-category-grid .art-bundle-sample>.sh-shop-preview{height:148px}}
-@media(max-width:790px){.sh-shop-pagehead{align-items:flex-start;gap:12px;flex-wrap:wrap}.sh-shop-shortcuts{flex:0 0 auto}.sh-shop-bundle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-shop-nav-inner{gap:11px;padding-inline:13px}#sh-mast .sh-shop-nav a{padding:12px 5px 10px;font-size:13px}.sh-shop-home-section+.sh-shop-home-section{margin-top:26px}.sh-shop-category-grid{gap:10px}.sh-shop-category-grid>a>.sh-shop-preview{height:120px}.sh-shop-category-grid>a>strong{font-size:13px}}
+@media(max-width:790px){.sh-shop-pagehead{align-items:flex-start;gap:12px;flex-wrap:wrap}.sh-shop-shortcuts{flex:0 0 auto}.sh-shop-bundle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-shop-home-section+.sh-shop-home-section{margin-top:26px}.sh-shop-category-grid{gap:10px}.sh-shop-category-grid>a>.sh-shop-preview{height:120px}.sh-shop-category-grid>a>strong{font-size:13px}}
 @media(max-width:450px){.sh-shop-pagehead{margin-bottom:18px}.sh-shop-pagehead h1{font-size:32px}.sh-shop-home-search{margin-bottom:20px;gap:6px}.sh-shop-home-search .sh-shop-search{padding-inline:10px}.sh-shop-home-search input{font-size:13px!important}.sh-shop-home-search .sh-shop-primary{padding:10px 13px}.sh-shop-category-grid>a>.sh-shop-preview{height:100px;padding:6px}.sh-shop-category-grid>a>strong{font-size:11px;padding:10px 4px}.sh-shop-category-grid .art-bundle-cover{min-width:70px;padding:5px;right:10%}.sh-shop-category-grid .art-bundle-cover>strong{font-size:9px}.sh-shop-category-grid .art-bundle-cover-top small{display:none}.sh-shop-category-grid .art-bundle-count{font-size:7px}.sh-shop-category-grid .art-bundle-fan{inset:3% 1%}.sh-shop-view-all{font-size:12px}.art-bundle-cover{min-width:84px;padding:7px 6px}.art-bundle-cover>strong{font-size:11px}.art-bundle-cover-top small{font-size:5px}.art-bundle-count{font-size:8px}.art-bundle-sample>.sh-shop-preview{transform:translate(-50%,-50%) scale(.55)}.sh-shop-pagehead p{font-size:13px}.sh-shop-filters .sh-shop-filter-search{flex-basis:100%}.sh-shop-utility-actions>*{flex:1 1 125px}}
 
 .sh-heart-glyph{font:400 24px/1 Arial,sans-serif;display:block;color:inherit;margin-top:-1px}.sh-shop-heart.is-saved .sh-heart-glyph{color:white;font-size:19px}
 .sh-shop-category-grid .art-kind-calendar .art-calendar-paper{min-width:0;width:90%}
-.sh-shop-nav-inner:focus-within{scrollbar-color:#a3bfde #112b52}
 @media(max-width:450px){.sh-heart-glyph{font-size:21px}.sh-shop-heart.is-saved .sh-heart-glyph{font-size:16px}.sh-shop-category-grid .art-bundle-cover{right:11%}}
 
 /* Keep the full-catalog anchor below both sticky navigation rows. */
