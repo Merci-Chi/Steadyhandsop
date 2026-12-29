@@ -36,3 +36,6 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)hideCursor()});
 
 const url=new URL('./'+encodeURIComponent(site)+'/',location.href);fetch(url,{method:'HEAD',credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Unavailable');frame.src=url.href;frame.hidden=false;status.hidden=true;approve.hidden=false;contact.hidden=false;document.title=site+' | Steady Hands Preview'}).catch(()=>{status.textContent='This website preview could not be loaded. Please contact Steady Hands.'})})();
+
+/* Steady Hands shared support reporting (safe diagnostic categories only). */
+;(()=>{if(window.SHSupport||window.__shSupportLoading)return;window.__shSupportLoading=true;const s=document.createElement('script');s.src='/support-reporter.js?v=20261229-support-v1';s.async=true;s.onerror=()=>{window.__shSupportLoading=false};(document.head||document.documentElement)?.appendChild?.(s)})();
