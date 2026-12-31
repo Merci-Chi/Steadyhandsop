@@ -115,3 +115,7 @@
 }
 
 .sh-gr-dialog-prev{grid-column:1;grid-row:1}.sh-gr-dialog-position{grid-column:2;grid-row:1}.sh-gr-dialog-next{grid-column:3;grid-row:1}
+
+/* The full card is an opening surface; links and the Read more button retain their own actions. */
+.sh-gr-card{cursor:pointer}
+@media(hover:hover) and (pointer:fine){.sh-gr-card:hover{border-color:#a9c6e5;box-shadow:0 5px 19px #17375f12}}

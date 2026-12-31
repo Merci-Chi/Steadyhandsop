@@ -61,6 +61,17 @@ function card(r,clone=false){
  const article=el('article','sh-gr-card'),person=reviewPerson(r),content=el('div','sh-gr-content');
  const body=el('blockquote','',r.body);body.translate=false;const more=el('button','sh-gr-more','Read more');more.type='button';more.addEventListener('click',()=>showFull(r));
  content.append(body,more);const services=servicesBlock(r),footer=siteFooter(r);if(services)content.append(services);if(footer)content.append(footer);article.append(person,content);
+ // Open from any non-interactive area without hijacking independent links or horizontal swipes.
+ let pressAt=null,moved=false;
+ article.addEventListener('pointerdown',e=>{pressAt={x:e.clientX,y:e.clientY};moved=false;});
+ article.addEventListener('pointermove',e=>{if(pressAt&&Math.hypot(e.clientX-pressAt.x,e.clientY-pressAt.y)>10)moved=true;},{passive:true});
+ article.addEventListener('pointerup',()=>{pressAt=null;},{passive:true});
+ article.addEventListener('pointercancel',()=>{pressAt=null;moved=true;},{passive:true});
+ article.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.target.closest('a,button,input,select,textarea,[role="button"],[contenteditable]')||(e.detail>0&&moved))return;
+  const selection=window.getSelection();if(selection&&!selection.isCollapsed&&article.contains(selection.anchorNode))return;
+  if(!clone)more.focus({preventScroll:true});showFull(r);
+ });
  if(clone){article.setAttribute('aria-hidden','true');article.querySelectorAll('a,button').forEach(a=>a.tabIndex=-1);}
  return article;
 }
