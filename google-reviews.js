@@ -7,15 +7,29 @@ const config=window.STEADY_HANDS||{},motion=matchMedia('(prefers-reduced-motion:
 let rows=[],count=0,loop=false,step=0,period=0,timer,settle,paused=motion.matches,hover=false,focus=false,scrolling=false,resizeTimer;
 const el=(tag,cl,text)=>{const n=document.createElement(tag);if(cl)n.className=cl;if(text!==undefined)n.textContent=text;return n;};
 function safeLink(raw){try{const s=String(raw||'').trim();if(!s||/\s/.test(s)||(/^[a-z][a-z0-9+.-]*:/i.test(s)&&!/^https?:\/\//i.test(s)))return null;const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password&&u.hostname.includes('.')?u:null;}catch{return null;}}
+function brandVisual(r,avatar){
+ const logo=safeLink(r.logo_url),site=(r.site_urls||[]).map(safeLink).find(Boolean);
+ if(!logo||logo.protocol!=='https:')return avatar;
+ const wrap=el(site?'a':'span','sh-gr-logo');
+ if(site){wrap.href=site.href;wrap.target='_blank';wrap.rel='noopener noreferrer';wrap.setAttribute('aria-label','Visit '+(r.business_name||r.author)+' website');}
+ const img=el('img');img.alt=site?'':(r.business_name||r.author)+' logo';img.width=72;img.height=72;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+ img.addEventListener('error',()=>wrap.replaceChildren(avatar),{once:true});img.src=logo.href;wrap.append(img);return wrap;
+}
+function servicesBlock(r){
+ if(!Array.isArray(r.services)||!r.services.length)return null;
+ const box=el('div','sh-gr-services'),label=el('strong','','Services provided'),list=el('ul','');
+ for(const item of r.services){if(typeof item==='string'&&item.trim())list.append(el('li','',item));}
+ if(!list.childElementCount)return null;box.append(label,list);return box;
+}
 function stars(n){const s=el('span','sh-gr-stars','★'.repeat(n)+'☆'.repeat(5-n));s.setAttribute('role','img');s.setAttribute('aria-label',n+' out of 5 stars');return s;}
 function showFull(r){dialog.querySelector('h3').textContent=r.author;dialog.querySelector('.sh-gr-dialog-body').textContent=r.body;dialog.showModal();}
 dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 function card(r,clone=false){
  const article=el('article','sh-gr-card'),person=el('div','sh-gr-person'),avatar=el('span','sh-gr-avatar',r.author.split(/\s+/).map(s=>s[0]).slice(0,2).join('').toUpperCase()),author=el('div','sh-gr-author'),name=el('h3','',r.author),date=el('time','',new Date(r.reviewed_on+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}));date.dateTime=r.reviewed_on;name.translate=false;avatar.setAttribute('aria-hidden','true');
- author.append(name,date);person.append(avatar,author);const body=el('blockquote','',r.body);body.translate=false;const more=el('button','sh-gr-more','Read more');more.type='button';more.addEventListener('click',()=>showFull(r));more.hidden=true;
+ author.append(name);if(r.business_name&&r.business_name!==r.author){const company=el('span','sh-gr-business',r.business_name);company.translate=false;author.append(company);}author.append(date);person.append(brandVisual(r,avatar),author);const body=el('blockquote','',r.body);body.translate=false;const more=el('button','sh-gr-more','Read more');more.type='button';more.addEventListener('click',()=>showFull(r));more.hidden=true;
  const footer=el('div','sh-gr-footer');footer.append(el('span','sh-gr-source','Google review'));const links=el('div','sh-gr-sites');
  for(const raw of r.site_urls||[]){const u=safeLink(raw);if(!u)continue;const a=el('a','',u.hostname.replace(/^www\./,'')+(u.pathname==='/'?'':u.pathname)+' ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.title=u.href;links.append(a);}
- if(links.childElementCount)footer.append(links);article.append(person,stars(r.rating),body,more,footer);
+ if(links.childElementCount)footer.append(links);article.append(person,stars(r.rating),body,more);const services=servicesBlock(r);if(services)article.append(services);article.append(footer);
  if(clone){article.setAttribute('aria-hidden','true');article.querySelectorAll('a,button').forEach(a=>a.tabIndex=-1);}
  return article;
 }
@@ -42,7 +56,7 @@ motion.addEventListener?.('change',()=>{paused=motion.matches;setPause();autopla
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(rows.length)render();},160);});
 async function load(){
  try{
-  const url=new URL('/rest/v1/sh_website_reviews',config.supabaseUrl);url.search=new URLSearchParams({select:'author,reviewed_on,rating,body,site_urls',published:'eq.true',order:'sort_order.asc,reviewed_on.desc,id.asc'});
+  const url=new URL('/rest/v1/sh_website_reviews',config.supabaseUrl);url.search=new URLSearchParams({select:'author,reviewed_on,rating,body,site_urls,business_name,logo_url,services',published:'eq.true',order:'sort_order.asc,reviewed_on.desc,id.asc'});
   let offset=0;for(;;){url.searchParams.set('offset',offset);url.searchParams.set('limit',100);const answer=await fetch(url,{headers:{apikey:config.supabaseAnonKey,Authorization:'Bearer '+config.supabaseAnonKey},cache:'no-store'});if(!answer.ok)throw Error('Reviews unavailable');const data=await answer.json();if(!Array.isArray(data))throw Error('Invalid reviews');rows.push(...data);if(data.length<100)break;offset+=data.length;}
   if(!rows.length){track.replaceChildren(el('p','sh-gr-status','See our reviews on Google.'));return;}
   const average=(rows.reduce((n,r)=>n+r.rating,0)/rows.length).toFixed(1);rating.replaceChildren(el('strong','',average),stars(Math.round(Number(average))),el('span','',rows.length+' displayed Google review'+(rows.length===1?'':'s')));
