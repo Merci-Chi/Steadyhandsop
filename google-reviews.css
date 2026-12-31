@@ -69,3 +69,49 @@
 .sh-gr-sites{padding-top:6px;max-height:none;overflow:visible;gap:4px}
 .sh-gr-sites a{max-width:100%;font-size:11.5px;line-height:1.4}
 @media(max-width:630px){.sh-gr-card{grid-template-columns:minmax(80px,29%) minmax(0,1fr)}.sh-gr-person{padding:12px 5px}.sh-gr-logo,.sh-gr-person .sh-gr-avatar{width:60px;height:60px}.sh-gr-content{padding:12px 10px}}
+
+/* The original rounded-square logo shape, on a clean white backing. */
+.sh-gr-logo{border-radius:9px;background:#fff;border:1px solid #e1eaf5;padding:5px}
+.sh-gr-logo img{object-fit:contain}
+/* Full review: same split identity rail, unabridged copy, persistent navigation. */
+.sh-gr-dialog{box-sizing:border-box;width:min(92vw,860px);max-width:92vw;max-height:85vh;max-height:85dvh;border-radius:18px;padding:0;overflow:hidden}
+.sh-gr-dialog-shell{position:relative;display:flex;flex-direction:column;max-height:85vh;max-height:85dvh;touch-action:pan-y pinch-zoom}
+.sh-gr-dialog-layout{display:grid;grid-template-columns:minmax(148px,24%) minmax(0,1fr);align-items:stretch;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sh-gr-dialog-person{display:flex;min-width:0;background:#edf5ff}
+.sh-gr-dialog-person .sh-gr-person{width:100%;gap:10px;padding:30px 15px 24px}
+.sh-gr-dialog-person .sh-gr-logo{width:100px;height:100px;border-radius:12px;padding:8px}
+.sh-gr-dialog-person .sh-gr-author h3{font-size:16px;line-height:1.3}
+.sh-gr-dialog-person .sh-gr-business{font-size:13px;line-height:1.4}
+.sh-gr-dialog-person .sh-gr-stars{font-size:20px;letter-spacing:1px}
+.sh-gr-dialog-person time{font-size:12px}
+.sh-gr-dialog-content{min-width:0;display:flex;flex-direction:column;gap:18px;padding:28px 55px 24px 25px}
+.sh-gr-dialog-body{margin:0;padding:0;border:0;font:600 15px/1.7 Manrope,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:#344d6b}
+.sh-gr-dialog-details{display:grid;gap:12px}
+.sh-gr-dialog-details:empty{display:none}
+.sh-gr-dialog-details .sh-gr-services{margin:0;padding-top:12px;gap:7px}
+.sh-gr-dialog-details .sh-gr-services strong{font-size:13px}
+.sh-gr-dialog-details .sh-gr-services li{font-size:12px;padding:5px 8px}
+.sh-gr-dialog-details .sh-gr-footer{padding:0}
+.sh-gr-dialog-details .sh-gr-sites{padding-top:10px}
+.sh-gr-dialog-details .sh-gr-sites a{font-size:13px}
+.sh-gr-dialog-close{position:absolute;z-index:1;right:12px;top:12px;display:grid;place-items:center;width:34px;height:34px;border:1px solid #dce9f7;border-radius:9px;background:#fff;color:#174986;cursor:pointer;font:600 25px/1 Arial,sans-serif}
+.sh-gr-dialog-close:hover{background:#e5effc}
+.sh-gr-dialog-nav{flex:none;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:12px;padding:10px 18px;border-top:1px solid #dbe7f4;background:#f8fbff}
+.sh-gr-dialog-position{text-align:center;color:#49627d;font:700 12px/1.4 Manrope,Arial,sans-serif}
+.sh-gr-dialog button:focus-visible,.sh-gr-dialog-layout:focus-visible{outline:2px solid #174986;outline-offset:-3px}
+@media(max-width:630px){
+ .sh-gr-dialog{width:94vw;max-width:94vw}
+ .sh-gr-dialog-layout{grid-template-columns:minmax(0,1fr)}
+ .sh-gr-dialog-person .sh-gr-person{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px 12px;text-align:left;border-right:0;border-bottom:1px solid #dbe7f4;padding:14px 50px 14px 14px;align-items:center}
+ .sh-gr-dialog-person .sh-gr-logo{grid-row:1/span 3;width:64px;height:64px;border-radius:9px;padding:5px}
+ .sh-gr-dialog-person .sh-gr-author h3{font-size:14px}
+ .sh-gr-dialog-person .sh-gr-business{font-size:12px;margin-top:2px}
+ .sh-gr-dialog-person .sh-gr-stars{font-size:15px;letter-spacing:.3px}
+ .sh-gr-dialog-person time{font-size:11px}
+ .sh-gr-dialog-content{padding:16px;gap:14px}
+ .sh-gr-dialog-body{font-size:14px;line-height:1.6}
+ .sh-gr-dialog-nav{grid-template-columns:36px minmax(0,1fr) 36px;padding:9px 12px}
+ .sh-gr-dialog-nav .sh-gr-arrow{width:36px;height:36px;font-size:27px}
+}
+
+.sh-gr-dialog-prev{grid-column:1;grid-row:1}.sh-gr-dialog-position{grid-column:2;grid-row:1}.sh-gr-dialog-next{grid-column:3;grid-row:1}
