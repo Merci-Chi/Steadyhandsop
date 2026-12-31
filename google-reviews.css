@@ -1,0 +1,22 @@
+/* Google Business Profile reviews — local, responsive cards. */
+.sh-google-reviews{background:linear-gradient(120deg,#edf6ff,#f9fcff);color:var(--sh-ink,#102c56)}
+.sh-gr-header{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.sh-gr-rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;color:#425b7b;font-weight:600;font-size:15px}
+.sh-gr-rating strong{font-size:31px;line-height:1;color:#102c56;letter-spacing:-.04em}
+.sh-gr-stars{display:inline-block;color:#b87500;font-size:20px;letter-spacing:2px;line-height:1.2;white-space:nowrap}
+.sh-gr-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sh-gr-actions .sh-btn,.sh-gr-view{gap:8px}
+.sh-gr-view{display:inline-flex;align-items:center;justify-content:center;color:#174986;border:1px solid #b8cde6;border-radius:11px;padding:12px 18px;font:800 15px/1.35 Manrope,Arial,sans-serif;text-decoration:none;background:white}
+.sh-gr-view:hover{background:#e5effc}
+.sh-gr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.sh-gr-card{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:13px;min-width:0;background:#fff;border:1px solid #d3e3f4;border-radius:19px;box-shadow:0 5px 19px #17375f09;padding:clamp(19px,2.1vw,30px)}
+.sh-gr-person{display:flex;align-items:center;gap:12px;min-width:0;width:100%}
+.sh-gr-avatar{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:#e2efff;color:#174986;font-size:15px;font-weight:800}
+.sh-gr-author{min-width:0}
+.sh-gr-author h3{color:#102c56;font-size:16px;font-weight:800;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.sh-gr-author time{display:block;margin-top:3px;font-size:13px;color:#566981}
+.sh-gr-card blockquote{margin:0;padding:0;border:0;color:#344d6b;font:600 15px/1.7 Manrope,Arial,sans-serif;overflow-wrap:anywhere}
+.sh-gr-source{margin-top:auto;padding-top:10px;color:#566981;font-size:13px;font-weight:700}
+.sh-google-reviews a:focus-visible{outline:3px solid #174986;outline-offset:3px}
+@media(max-width:980px){.sh-gr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:630px){.sh-gr-grid{grid-template-columns:minmax(0,1fr);gap:12px}.sh-gr-header{gap:16px;margin-bottom:20px}.sh-gr-actions{width:100%;gap:8px}.sh-gr-actions>a{flex:1;text-align:center;padding:12px 9px;font-size:13px}.sh-gr-rating{font-size:13px;gap:8px}}

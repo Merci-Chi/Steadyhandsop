@@ -25,7 +25,7 @@
   const menu = groups.map(([name,items],i)=>`<div class="sh-group"><button type="button" aria-expanded="false" aria-controls="sh-links-${i}" class="sh-disclose ${items.some(([url])=>file===url)?'sh-here':''}">${name}<i class="bi bi-chevron-down" aria-hidden="true"></i></button><div class="sh-links" id="sh-links-${i}" hidden>${items.map(link).join('')}</div></div>`).join('');
   header.insertAdjacentHTML('afterbegin',`<div class="sh-bar">${brand}
     <div class="sh-nav" role="navigation" aria-label="Main navigation" id="sh-nav">
-      ${link(['index.html','Home'])}${productsDropdown}${menu}
+      ${link(['index.html','Home'])}${productsDropdown}${menu}${link(['index.html#reviews','Reviews'])}
       <a class="sh-mobile-portal" href="${portal}">Client Portal</a>
     </div>
     <div class="sh-tools"><a class="sh-basket" aria-label="Shopping cart" href="products-services.html#cart"><i class="bi bi-cart3" aria-hidden="true"></i><span hidden></span></a>
@@ -62,7 +62,7 @@
   footer.insertAdjacentHTML('afterbegin',`<div class="sh-footgrid"><div>${logo}<a href="tel:+17023726399">(702) 372-6399</a><a href="mailto:support@steadyhandsop.com">support@steadyhandsop.com</a></div>
    <div><strong>Shop</strong>${link(['products-services.html?page=shop','Shop all products'])}${['Business Setup','Digital Templates','Marketing & Print','Bundles & Packages'].map(c=>link(['products-services.html?category='+encodeURIComponent(c),c])).join('')}</div>
    <div><strong>Websites</strong>${websiteLinks.concat([['references.html','Client References']]).map(link).join('')}</div>
-   <div><strong>Company</strong>${groups[1][1].map(link).join('')}</div>
+   <div><strong>Company</strong>${groups[1][1].map(link).join('')}${link(['index.html#reviews','Reviews'])}</div>
    <div><strong>Support</strong>${link([portal,'Client Portal'])}${link(['faq.html','FAQ'])}${link(['resources.html','Business Resources'])}${link([portal+'#support','Help &amp; Support'])}</div></div>`);
   if(file==='products-services.html'){
     footer.querySelector('.sh-footgrid').innerHTML=`<div>${logo}<p class="sh-shop-footer-copy">Everything your business needs to start, grow, and operate.</p><a href="tel:+17023726399">(702) 372-6399</a></div>
