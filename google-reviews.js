@@ -26,10 +26,10 @@ function showFull(r){dialog.querySelector('h3').textContent=r.author;dialog.quer
 dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 function card(r,clone=false){
  const article=el('article','sh-gr-card'),person=el('div','sh-gr-person'),avatar=el('span','sh-gr-avatar',r.author.split(/\s+/).map(s=>s[0]).slice(0,2).join('').toUpperCase()),author=el('div','sh-gr-author'),name=el('h3','',r.author),date=el('time','',new Date(r.reviewed_on+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}));date.dateTime=r.reviewed_on;name.translate=false;avatar.setAttribute('aria-hidden','true');
- author.append(name);if(r.business_name&&r.business_name!==r.author){const company=el('span','sh-gr-business',r.business_name);company.translate=false;author.append(company);}author.append(date);person.append(brandVisual(r,avatar),author);const body=el('blockquote','',r.body);body.translate=false;const more=el('button','sh-gr-more','Read more');more.type='button';more.addEventListener('click',()=>showFull(r));more.hidden=true;
- const footer=el('div','sh-gr-footer');footer.append(el('span','sh-gr-source','Google review'));const links=el('div','sh-gr-sites');
+ author.append(name);if(r.business_name&&r.business_name!==r.author){const company=el('span','sh-gr-business',r.business_name);company.translate=false;author.append(company);}person.append(brandVisual(r,avatar),author,stars(r.rating),date);const content=el('div','sh-gr-content');const body=el('blockquote','',r.body);body.translate=false;const more=el('button','sh-gr-more','Read more');more.type='button';more.addEventListener('click',()=>showFull(r));more.hidden=true;
+ const footer=el('div','sh-gr-footer');const links=el('div','sh-gr-sites');
  for(const raw of r.site_urls||[]){const u=safeLink(raw);if(!u)continue;const a=el('a','',u.hostname.replace(/^www\./,'')+(u.pathname==='/'?'':u.pathname)+' ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.title=u.href;links.append(a);}
- if(links.childElementCount)footer.append(links);article.append(person,stars(r.rating),body,more);const services=servicesBlock(r);if(services)article.append(services);article.append(footer);
+ content.append(body,more);const services=servicesBlock(r);if(services)content.append(services);if(links.childElementCount){footer.append(links);content.append(footer);}article.append(person,content);
  if(clone){article.setAttribute('aria-hidden','true');article.querySelectorAll('a,button').forEach(a=>a.tabIndex=-1);}
  return article;
 }
@@ -59,7 +59,7 @@ async function load(){
   const url=new URL('/rest/v1/sh_website_reviews',config.supabaseUrl);url.search=new URLSearchParams({select:'author,reviewed_on,rating,body,site_urls,business_name,logo_url,services',published:'eq.true',order:'sort_order.asc,reviewed_on.desc,id.asc'});
   let offset=0;for(;;){url.searchParams.set('offset',offset);url.searchParams.set('limit',100);const answer=await fetch(url,{headers:{apikey:config.supabaseAnonKey,Authorization:'Bearer '+config.supabaseAnonKey},cache:'no-store'});if(!answer.ok)throw Error('Reviews unavailable');const data=await answer.json();if(!Array.isArray(data))throw Error('Invalid reviews');rows.push(...data);if(data.length<100)break;offset+=data.length;}
   if(!rows.length){track.replaceChildren(el('p','sh-gr-status','See our reviews on Google.'));return;}
-  const average=(rows.reduce((n,r)=>n+r.rating,0)/rows.length).toFixed(1);rating.replaceChildren(el('strong','',average),stars(Math.round(Number(average))),el('span','',rows.length+' displayed Google review'+(rows.length===1?'':'s')));
+  const average=(rows.reduce((n,r)=>n+r.rating,0)/rows.length).toFixed(1);rating.replaceChildren(el('strong','',average),stars(Math.round(Number(average))),el('span','',rows.length+' Google review'+(rows.length===1?'':'s')));
   render();
  }catch(e){track.replaceChildren(el('p','sh-gr-status','Reviews are temporarily unavailable here. You can still view them on Google.'));console.warn('Website reviews:',e);}
 }
